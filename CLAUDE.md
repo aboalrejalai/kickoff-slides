@@ -1,0 +1,28 @@
+# CLAUDE.md
+
+`AGENTS.md` is a symlink to this file: edit only this one.
+
+## Project
+
+Kickoff Slides: an open-source agent skill that turns a topic, an article or an existing deck into a cinematic 1920x1080 HTML presentation (Arabic RTL first, English supported). Owner: Mohammed Abo Alrejal. Forked from TurkiHassan/nevermind-slides (MIT); read `SKILL.md` for the workflow and `references/` for the runtime contract.
+
+## Layout
+
+- `SKILL.md`: the workflow agents follow. `scripts/deck_helper.py`: every command (plan-lint, scaffold, audit-deck, check, install, edit).
+- `resources/engine/nm-runtime/`: the motion runtime (data-* attributes, no hand-written JS in decks).
+- `editor/`: Kickoff Slides Studio source; its build is `resources/nm-studio/nm-studio.mjs` and must stay in sync (`cd editor && npm run build`, then copy `dist/nm-studio.mjs`).
+- `examples/showcase/`: reference deck that must pass all gates.
+
+## Checks
+
+- `python3 -m unittest discover -s tests/python`
+- `cd editor && npx tsc --noEmit -p . && npx vitest run`
+- `cd tests/runtime && npm install && npm test` (Playwright)
+
+## Rules
+
+- Versions: every set of changes raises the last number (`0.0.2`, …) in `README.md`, `SKILL.md` (`metadata.version` and the title), `editor/package.json`, `VERSION` in `editor/src/cli/nm-studio.ts` (then rebuild the bundle), the version test in `editor/test/cli/cli.test.ts` and `CHANGELOG.md` in the same commit.
+- Git: commit and push to `main` after every change.
+- Keep the `nm-` prefix and the runtime contract stable; new slide types go in as new layouts or presets, not breaking changes.
+- Keep the upstream copyright line in `LICENSE`. Only ship fonts and assets whose license allows redistribution; record each in `THIRD_PARTY_NOTICES.md`.
+- Replies to the owner: Arabic, short and practical.
