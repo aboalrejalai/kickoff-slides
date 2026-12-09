@@ -16,8 +16,8 @@ const haveAttention = existsSync(fixturePath(ATTENTION));
 describe('nm-studio version', () => {
   it('reports the tag-ready package version', () => {
     const result = cli(['--version']);
-    expect(result).toEqual(expect.objectContaining({ code: 0, stdout: '0.0.1\n', stderr: '' }));
-    expect(JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version).toBe('0.0.1');
+    expect(result).toEqual(expect.objectContaining({ code: 0, stdout: '0.0.2\n', stderr: '' }));
+    expect(JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version).toBe('0.0.2');
   });
 });
 

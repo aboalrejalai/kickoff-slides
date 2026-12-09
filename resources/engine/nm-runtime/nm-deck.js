@@ -1868,7 +1868,8 @@
     grid: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
     full: '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
     help: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>',
-    edit: '<svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>'
+    edit: '<svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
+    pdf: '<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>'
   };
   var MODE_ORDER = ['morph-and-zoom', 'morph-only', 'classic'];
   // Chrome strings in the deck's language: Arabic for lang="ar" (and any RTL deck), English otherwise.
@@ -1876,7 +1877,7 @@
     ar: {
       modes: { 'morph-and-zoom': 'الحركة: تحويل وتقريب بالأسهم', 'morph-only': 'الحركة: تحويل فقط (التقريب بالنقر)', 'classic': 'الحركة: انتقال كلاسيكي' },
       nav: 'التحكم في الشرائح', prev: 'السابق', next: 'التالي', camera: 'الكاميرا (Z)', cameraOverview: 'الكاميرا: نظرة عامة', motion: 'نمط الحركة',
-      font: 'الخط', overview: 'نظرة شاملة (O)', edit: 'تعديل النصوص (E)', full: 'ملء الشاشة (F)', keys: 'اختصارات المفاتيح (?)', keysTitle: 'اختصارات المفاتيح',
+      font: 'الخط', overview: 'نظرة شاملة (O)', edit: 'تعديل النصوص (E)', full: 'ملء الشاشة (F)', pdf: 'حفظ PDF (P)', pdfLabel: 'حفظ PDF', keys: 'اختصارات المفاتيح (?)', keysTitle: 'اختصارات المفاتيح',
       help: ['الخطوة أو الشريحة التالية', 'الخطوة أو الشريحة السابقة', 'تخطي الخطوات', 'الشريحة الأولى أو الأخيرة', 'نظرة شاملة على الشرائح',
         'تقريب الكاميرا أو إلغاؤه', 'إلغاء التقريب أو الإغلاق', 'ملء الشاشة', 'شاشة سوداء', 'تعديل النصوص مباشرة', 'هذه القائمة'],
       editBadge: 'وضع التعديل: اضغط E للخروج', section: 'قسم ', zoom: 'تقريب ', step: 'الخطوة ', steps: 'الخطوات: ', sections: ' أقسام', overviewGrid: 'نظرة شاملة على الشرائح'
@@ -1884,7 +1885,7 @@
     en: {
       modes: { 'morph-and-zoom': 'Motion: morph and zoom with the arrows', 'morph-only': 'Motion: morph only (zoom on click)', 'classic': 'Motion: classic transitions' },
       nav: 'Slide controls', prev: 'Previous', next: 'Next', camera: 'Camera (Z)', cameraOverview: 'Camera: overview', motion: 'Motion mode',
-      font: 'Font', overview: 'Overview (O)', edit: 'Edit text (E)', full: 'Full screen (F)', keys: 'Keyboard shortcuts (?)', keysTitle: 'Keyboard shortcuts',
+      font: 'Font', overview: 'Overview (O)', edit: 'Edit text (E)', full: 'Full screen (F)', pdf: 'Save PDF (P)', pdfLabel: 'Save PDF', keys: 'Keyboard shortcuts (?)', keysTitle: 'Keyboard shortcuts',
       help: ['Next step or slide', 'Previous step or slide', 'Skip steps', 'First or last slide', 'Overview of all slides',
         'Zoom the camera in or out', 'Release zoom or close', 'Full screen', 'Black screen', 'Edit text in place', 'This list'],
       editBadge: 'Edit mode: press E to leave', section: 'Section ', zoom: 'Zoom ', step: 'Step ', steps: 'Steps: ', sections: ' sections', overviewGrid: 'Overview of all slides'
@@ -1926,6 +1927,8 @@
         nav.appendChild(el('span', 'nm-sep')); nav.appendChild(fb);
       }
       nav.appendChild(el('span', 'nm-sep'));
+      nav.appendChild(btn('nmPdfBtn', 'nm-pdf', ICON.pdf, T.pdfLabel, T.pdf));
+      nav.appendChild(el('span', 'nm-sep'));
       nav.appendChild(btn('nmOverviewBtn', 'nm-icon', ICON.grid, null, T.overview));
       nav.appendChild(btn('nmEditBtn', 'nm-icon', ICON.edit, null, T.edit));
       nav.appendChild(btn('nmFullBtn', 'nm-icon', ICON.full, null, T.full));
@@ -1945,6 +1948,7 @@
     bind('nmEditBtn', function () { toggleEdit(); });
     bind('nmFullBtn', function () { toggleFullscreen(); });
     bind('nmHelpBtn', function () { toggleHelp(); });
+    bind('nmPdfBtn', function () { savePdf(); });
 
     var prog = document.querySelector('.nm-progress');
     if (!prog) { prog = el('div', 'nm-progress', '<i></i>'); body.appendChild(prog); }
@@ -1959,6 +1963,7 @@
        ['<kbd>Z</kbd>', T.help[5]],
        ['<kbd>Esc</kbd>', T.help[6]],
        ['<kbd>F</kbd>', T.help[7]],
+       ['<kbd>P</kbd>', T.pdf],
        ['<kbd>B</kbd>', T.help[8]],
        ['<kbd>E</kbd>', T.help[9]],
        ['<kbd>?</kbd>', T.help[10]]].map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') +
@@ -2048,6 +2053,15 @@
   }
   function toggleHelp(force) { body.classList.toggle('nm-help-open', force); }
   function toggleBlack(force) { body.classList.toggle('nm-black', force); }
+  // Save as PDF: reopen the deck in print mode (all slides, all steps shown, one slide per 1920x1080 page)
+  // and open the browser's print dialog there; choose «Save as PDF». After printing it returns to the slide.
+  function savePdf() {
+    var u = new URL(location.href);
+    u.searchParams.set('nm-print', '');
+    u.searchParams.set('nm-pdf', '1');
+    u.hash = '';
+    location.href = u.toString();
+  }
   function toggleFullscreen() {
     if (document.fullscreenElement) document.exitFullscreen && document.exitFullscreen();
     else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(function () {});
@@ -2232,6 +2246,7 @@
     switch (code) {
       case 'KeyO': case 'KeyG': e.preventDefault(); openOverview(); return;
       case 'KeyF': e.preventDefault(); toggleFullscreen(); return;
+      case 'KeyP': e.preventDefault(); savePdf(); return;
       case 'KeyB': case 'Period': e.preventDefault(); toggleBlack(); return;
       case 'KeyE': e.preventDefault(); toggleEdit(); return;
       case 'KeyZ': e.preventDefault(); resetZoomOrStep(); return;
@@ -2302,6 +2317,17 @@
   /* ------------------------------------------------------------------------
      20. Print / audit mode (?nm-print): all slides stacked, all steps entered
      ------------------------------------------------------------------------ */
+  function autoPrint() {
+    var back = new URL(location.href);
+    back.searchParams.delete('nm-print');
+    back.searchParams.delete('nm-pdf');
+    var title = document.title;
+    window.addEventListener('afterprint', function () { document.title = title; location.replace(back.toString()); });
+    var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    fontsReady.then(function () {
+      requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(function () { window.print(); }, 300); }); });
+    });
+  }
   function setupPrint() {
     document.documentElement.classList.add('nm-print-root');
     body.classList.add('nm-print');
@@ -2436,6 +2462,7 @@
     slides.forEach(function (s) { S(s).all = readSteps(s); computeSteps(s); });
     if (PRINT) {
       setupPrint();
+      if (params.has('nm-pdf')) autoPrint();
     } else {
       setupChrome();
       setupInput();

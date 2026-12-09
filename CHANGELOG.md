@@ -6,7 +6,14 @@ All notable changes to Kickoff Slides, newest first. Every set of changes raises
 
 | Version | Date | Highlights |
 | :--- | :--- | :--- |
+| [0.0.2](#002) | 2026-12-09 | «حفظ PDF» button (and P key) in every deck. |
 | [0.0.1](#001) | 2026-12-06 | First release: full fork of nevermind-slides renamed to Kickoff Slides. |
+
+## 0.0.2
+
+- Runtime (`nm-deck.js`): a «حفظ PDF» / «Save PDF» button in the control bar and the **P** key. It reopens the deck in print mode (`?nm-print&nm-pdf=1`: all slides, all steps entered, one 1920x1080 page per slide), waits for fonts, opens the print dialog, and returns to the slide after printing. Listed in the `?` help.
+- `nm-deck.css`: print keeps backgrounds and colours (`print-color-adjust: exact`).
+- Checked: the showcase prints to 14 pages and a 13-slide deck to 13 pages at 1440x810 pt (1920x1080 px).
 
 ## 0.0.1
 

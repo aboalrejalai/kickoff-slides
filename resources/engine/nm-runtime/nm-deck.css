@@ -398,7 +398,7 @@ body.nm-print .deck-controls, body.nm-print #controlsHotzone, body.nm-print .nm-
 body.nm-print .nm-help, body.nm-print .nm-badge, body.nm-print .nm-blackout { display: none !important; }
 @page { size: 1920px 1080px; margin: 0; }
 @media print {
-  html, body { width: 1920px !important; height: auto !important; overflow: visible !important; }
+  html, body { width: 1920px !important; height: auto !important; overflow: visible !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .deck-viewport { position: static !important; overflow: visible !important; }
   .deck-stage { position: static !important; transform: none !important; height: auto !important; overflow: visible !important; }
   .deck-stage > .slide { position: relative !important; visibility: visible !important; opacity: 1 !important; margin: 0 !important; break-after: page; }

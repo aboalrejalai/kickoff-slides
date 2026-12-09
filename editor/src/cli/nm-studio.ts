@@ -23,7 +23,7 @@ const USAGE = `usage:
   nm-studio notes done <deck.html> <note-id>
   nm-studio export <deck.html> --format <html|pdf|png|pptx|pptx-editable> --out <path> [--allow-remote]
   nm-studio edit <deck.html> [--port N] [--no-open]`;
-const VERSION = '0.0.1';
+const VERSION = '0.0.2';
 
 class UsageError extends Error {}
 

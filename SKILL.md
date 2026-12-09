@@ -4,13 +4,13 @@ description: "Transforms research papers, technical articles, or complex topics 
 user-invocable: true
 compatibility: codex, claude-code, opencode, antigravity
 metadata:
-  version: "0.0.1"
+  version: "0.0.2"
   author: "Mohammed Abo Alrejal"
   upstream: "TurkiHassan/nevermind-slides (MIT)"
   opencode/slash: "true"
 ---
 
-# Kickoff Slides (`kickoff-slides`) v0.0.1
+# Kickoff Slides (`kickoff-slides`) v0.0.2
 
 `<SKILL_DIR>` is the folder containing this file. Everything is bundled inside it: fonts with a redistributable license (`resources/fonts/`; Thmanyah and ZIAN are not bundled, see below), the motion runtime (`resources/engine/nm-runtime/`), the `anatomy` isometric engine (`resources/engine/anatomy/`), the layout presets the editor offers (`resources/layout-presets/`), templates (`resources/templates/`) and the Kickoff Slides Studio editor (`resources/nm-studio/nm-studio.mjs`).
 
@@ -275,7 +275,7 @@ python3 "<SKILL_DIR>/scripts/image_fetch.py" credits --project "<project_dir>" -
 1. `audit-deck`: `"passed": true`. It checks emojis, fonts, assets, vocabulary of every `data-*` value (with suggestions), morph pairing, step numbering, detail templates, anatomy briefs, credits, and hand-written navigation.
 2. `check`: opens the deck in headless Chrome, walks every slide and step, and reports text outside the stage, clipped or overlapping text, small text, low contrast, broken images, unloaded fonts, leftover morph ghosts, empty frames, broken Arabic joins, unisolated Latin runs, widows, dense slides, diagrams that use little of their box, nearly empty slides, drifting titles, tables that do not fit and formulas shown as raw TeX. Read `quality.json` in the shots folder: fix every `HOLD`, then the `FIX` items. **Open the contact sheet PNG and look at it.** Fix anything that looks cramped, misaligned or empty, then rerun.
 3. Clean previews: `cleanup-previews --target-dir "<project_dir>"`.
-4. Open the deck (`open-files`) and give a short Arabic summary: slide count, the visual plan, keys (الأسهم للتنقل، O للنظرة العامة، F ملء الشاشة، E تعديل النصوص، ? المساعدة).
+4. Open the deck (`open-files`) and give a short Arabic summary: slide count, the visual plan, keys (الأسهم للتنقل، O للنظرة العامة، F ملء الشاشة، P حفظ PDF، E تعديل النصوص، ? المساعدة).
 5. Offer the visual editor:
    ```bash
    python3 "<SKILL_DIR>/scripts/deck_helper.py" edit --html-path "<deck.html>"

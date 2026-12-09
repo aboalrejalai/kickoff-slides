@@ -4,7 +4,7 @@
 
 | | |
 | :--- | :--- |
-| الإصدار | 0.0.1 (انظر [CHANGELOG](CHANGELOG.md)) |
+| الإصدار | 0.0.2 (انظر [CHANGELOG](CHANGELOG.md)) |
 | المطوّر | محمد أبو الرجال ([@aboalrejalai](https://github.com/aboalrejalai)) |
 | الأصل | مبني على [nevermind-slides](https://github.com/TurkiHassan/nevermind-slides) لـ Turki (رخصة MIT) |
 | الرخصة | MIT، انظر [LICENSE](LICENSE) و[THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md) |
@@ -17,6 +17,10 @@
 >    python3 /tmp/kickoff-slides/scripts/deck_helper.py install
 >    ```
 > 2. Read [`SKILL.md`](./SKILL.md) and follow its workflow without asking the user to run any setup.
+
+### حفظ العرض PDF
+
+كل عرض فيه زر **«حفظ PDF»** في شريط التحكم (أو اضغط **P**): يفتح العرض بكل الشرائح وكل الخطوات ظاهرة، صفحة لكل شريحة بمقاس 1920×1080، ويفتح نافذة الطباعة مباشرة؛ اختر «حفظ كـ PDF». بعد الحفظ يرجع العرض مكانه. نفس الشي بدون زر: أضف `?nm-print` للرابط واطبع.
 
 ### الخطة القادمة
 
