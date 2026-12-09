@@ -1,7 +1,7 @@
 """Representation intelligence (roadmap NM-29, section 16.7): fit, not beauty.
 
 tests/advice/cases.json was written before the rules (commit 85bd181); tests/advice/holdout.json after they were
-frozen (2a93190) and measured once (22/24, see docs/UPSTREAM_ROADMAP.md section 21) before two coverage gaps were closed.
+frozen (2a93190) and measured once (22/24) before two coverage gaps were closed.
 """
 from __future__ import annotations
 

@@ -8,7 +8,7 @@ import { visibleText } from './text-diff.ts';
 import { flattenColors, readTokens } from './tokens.ts';
 
 export interface DeckInfo {
-  kind: 'kickoff' | 'frontend-slides' | 'generic';
+  kind: 'kickoff' | 'preset-deck' | 'generic';
   slides: { id: number; index: number; title: string | null }[];
   tokens: TokenContext;
   fonts: { family: string; weights: number[]; src: string[] }[];
@@ -190,7 +190,7 @@ export function inspectDeck(doc: SourceDoc): DeckInfo {
   const markers = Object.keys(morph).length > 0 || zoomSteps.length > 0 ||
     doc.nodes.some((n) => classList(n).includes('camera-rig') || findAttr(n, 'data-slide') !== undefined) ||
     fonts.some((f) => /thmanyah|komission/i.test(f.family));
-  const kind = slideNodes.length === 0 ? 'generic' : markers ? 'kickoff' : 'frontend-slides';
+  const kind = slideNodes.length === 0 ? 'generic' : markers ? 'kickoff' : 'preset-deck';
   const titleOf = (s: SourceNode): string | null => {
     const h = doc.nodes.find((n) => /^h[1-3]$/.test(n.tag) && isWithin(doc, n.id, s.id));
     if (!h) return null;

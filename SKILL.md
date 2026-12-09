@@ -4,13 +4,12 @@ description: "Transforms research papers, technical articles, or complex topics 
 user-invocable: true
 compatibility: codex, claude-code, opencode, antigravity
 metadata:
-  version: "0.0.2"
+  version: "0.0.3"
   author: "Mohammed Abo Alrejal"
-  upstream: "TurkiHassan/nevermind-slides (MIT)"
   opencode/slash: "true"
 ---
 
-# Kickoff Slides (`kickoff-slides`) v0.0.2
+# Kickoff Slides (`kickoff-slides`) v0.0.3
 
 `<SKILL_DIR>` is the folder containing this file. Everything is bundled inside it: fonts with a redistributable license (`resources/fonts/`; Thmanyah and ZIAN are not bundled, see below), the motion runtime (`resources/engine/nm-runtime/`), the `anatomy` isometric engine (`resources/engine/anatomy/`), the layout presets the editor offers (`resources/layout-presets/`), templates (`resources/templates/`) and the Kickoff Slides Studio editor (`resources/nm-studio/nm-studio.mjs`).
 
@@ -151,7 +150,7 @@ The colours come from the topic's own world (its materials and tools), not from 
 
 ```bash
 python3 "<SKILL_DIR>/scripts/deck_helper.py" theme-derive --plan "<project_dir>/deck.plan.json" \
-  --previews "<project_dir>/.frontend-slides/slide-previews"
+  --previews "<project_dir>/.kickoff-previews/slide-previews"
 ```
 
 1. It reads the plan (title, headlines, `content.entities`; or `--materials "ميناء، بحر"`, `--mood calm|energetic|serious|warm|cool|dark`) and prints three named palettes (light, tinted, dark) with their contrast, all checked: ink 7:1, muted 4.5:1, accents 3:1.

@@ -53,7 +53,7 @@
       "name": "ar-layouts",
       "kind": "plan",
       "source": "tests/corpus/plans/ar-layouts.plan.json",
-      "covers": "the twelve compositions ported from frontend-slides (NM-21) in Arabic, right to left: ledger, keynote, stat-strip, ledger-list, meridian, chapter, plate, triptych, monolith, terminal, staircase, waypoint"
+      "covers": "the twelve compositions based on the layout presets (NM-21) in Arabic, right to left: ledger, keynote, stat-strip, ledger-list, meridian, chapter, plate, triptych, monolith, terminal, staircase, waypoint"
     },
     {
       "name": "en-layouts",

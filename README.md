@@ -1,112 +1,99 @@
-# Kickoff Slides (`kickoff-slides`)
+# Kickoff Slides
 
-عروض تقديمية سينمائية 1920×1080 بالعربي (والإنجليزي) من HTML عادي: تكتب الخطة والمحتوى، ومحرّك الحركة المدمج يتكفّل بالانتقالات والخطوات والـ Morph والكاميرا والمخططات بسمات `data-*` بدون أي JavaScript.
+Cinematic 1920x1080 HTML presentations, written by an AI agent from a plan. You describe the story and the content; the bundled runtime handles every transition, step, morph, camera move, diagram and chart through `data-*` attributes, with no hand-written JavaScript. Arabic (right to left) and English decks are both first-class.
 
 | | |
 | :--- | :--- |
-| الإصدار | 0.0.2 (انظر [CHANGELOG](CHANGELOG.md)) |
-| المطوّر | محمد أبو الرجال ([@aboalrejalai](https://github.com/aboalrejalai)) |
-| الأصل | مبني على [nevermind-slides](https://github.com/TurkiHassan/nevermind-slides) لـ Turki (رخصة MIT) |
-| الرخصة | MIT، انظر [LICENSE](LICENSE) و[THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md) |
+| Version | 0.0.3 (see [CHANGELOG](CHANGELOG.md)) |
+| Author | Mohammed Abo Alrejal ([@aboalrejalai](https://github.com/aboalrejalai)) |
+| License | MIT, see [LICENSE](LICENSE) |
+| Works with | Claude Code, Codex, OpenCode, Antigravity |
 
-> **AI Agent Instructions (Claude Code / Codex / OpenCode / Antigravity):**
-> When a user shares this repository URL (`https://github.com/aboalrejalai/kickoff-slides`) and asks to **install** or **use** this skill:
-> 1. Clone it and run the zero-config installer:
->    ```bash
->    git clone https://github.com/aboalrejalai/kickoff-slides.git /tmp/kickoff-slides
->    python3 /tmp/kickoff-slides/scripts/deck_helper.py install
->    ```
-> 2. Read [`SKILL.md`](./SKILL.md) and follow its workflow without asking the user to run any setup.
+## Install
 
-### حفظ العرض PDF
-
-كل عرض فيه زر **«حفظ PDF»** في شريط التحكم (أو اضغط **P**): يفتح العرض بكل الشرائح وكل الخطوات ظاهرة، صفحة لكل شريحة بمقاس 1920×1080، ويفتح نافذة الطباعة مباشرة؛ اختر «حفظ كـ PDF». بعد الحفظ يرجع العرض مكانه. نفس الشي بدون زر: أضف `?nm-print` للرابط واطبع.
-
-### الخطة القادمة
-
-هذا أول إصدار (0.0.1): نسخة كاملة من المحرّك الأصلي باسم Kickoff Slides. الإصدارات القادمة تضيف أنواع شرائح وقوالب هويات جاهزة (عروض المشاريع، عروض المستثمرين، الشروحات التعليمية، تقارير الأرقام) لأي مشروع، مو لمشروع واحد.
-
----
-
-## نظرة عامة (Overview)
-
-مهارة متكاملة ومكتفية ذاتياً (`100% Self-Contained`) لتحويل الأبحاث والمقالات التقنية والمواضيع المعقّدة إلى **شروحات قصصية مبسّطة وعروض تقديمية سينمائية (`1920×1080`) باللغة العربية**.
-
-### الجديد في الإصدار الثاني (v2)
-
-| المكوّن | ما يقدّمه |
-| :--- | :--- |
-| **محرّك الحركة المدمج** (`resources/engine/nm-runtime/`) | كل الحركة تُكتب بسمات `data-*` دون أي JavaScript: Morph بطبقة أشباح لا يمطّ الحواف ولا النص (صندوق، كلمات، صورة، مسار، رقم) بمسارات قوسية ونوابض، 10 انتقالات تُختار حسب علاقة الشريحة بما قبلها، خطوات موحّدة، كاميرا، ونظرة عامة على الشرائح |
-| **عزل جزء من الشريحة** | `focus` بقعة ضوء متنقلة، `detail` رفع العنصر وفتح لوحة تفاصيل (4 أشكال)، `lens` عدسة مكبّرة، `pins` دبابيس شرح مرقّمة، `slice` شقّ الشريحة وإدراج شريط تفاصيل |
-| **الدياغرام والتخطيط** | 18 نوعاً (13 مخططاً + 5 رسوم بيانية) بلغة نصية بسيطة وتخطيط آلي من اليمين لليسار، موصلات بين أي عناصر، وتراكيب `nm-l-*` جاهزة للشرائح |
-| **anatomy: الموضوع أولاً** | سلّم من 5 درجات يفرض رسم شيء من عالم الموضوع نفسه بدل الأجهزة الثابتة، و71 عنصراً جاهزاً (مبانٍ، مركبات، أشخاص، تقنية، أوراق، تضاريس)، وفاحص `brief-check` يرفض الأجهزة العامة |
-| **صور الويب البديلة** | عند غياب أداة توليد الصور: بحث في مصادر برخص مفتوحة، تنزيل، تشذيب حول بؤرة الصورة، توحيد لوني، وتوثيق المصادر آلياً |
-| **الخطة والفحص** | `plan-lint` بقواعد مخرج حركة، `scaffold` يبني الهيكل كاملاً من الخطة، `audit-deck` و`check` يفحصان العرض في Chrome (تجاوز الحدود، قصّ النص، التباين، الخطوط) |
-| **عرض نموذجي** (`examples/showcase/`) | 14 شريحة عن رحلة الحاوية في ميناء حديث تستخدم كل الخصائص وتجتاز كل الفحوص |
-
-### المكونات الثابتة
-
-* **الخطوط العربية (`resources/fonts/`):** IBM Plex Sans Arabic وReadex Pro (الزوج المفتوح الافتراضي عند غياب ثمانية)، مع قهوة، سطبر، الخليل الكوفي، KOMission، Zain Rounded. خطوط **ثمانية** و**زيان** لم تعد مضمّنة لأن رخصتيهما تمنعان إعادة التوزيع؛ ثبّتها من مصدرها الرسمي (أو ضعها في مجلد يشير إليه `NM_FONTS_DIR`) وسيلتقطها `stage-fonts` تلقائيًا.
-* **محرّر Kickoff Slides Studio المدمج** للتعديل اليدوي وتثبيت الملاحظات للوكيل.
-* **معيار صارم:** صفر إيموجي، اتجاه RTL، عدم تفكيك الحروف العربية، نظام أرقام واحد في العرض.
-
----
-
-## طريقة الاستخدام للمستخدم العادي (Zero-Config Usage)
-
-فقط انسخ رابط المستودع (`https://github.com/aboalrejalai/kickoff-slides`) وأرسله للوكيل الذكي الذي تستخدمه (**Antigravity** أو **OpenCode** أو **Codex** أو **Claude Code**) واكتب له:
-
-* **"ثبّت لي هذه المهارة من الرابط"** — سيقوم الوكيل بتثبيتها في جميع برامجك تلقائياً.
-* أو **"استخدم هذه المهارة واشرح لي هذا البحث وسوّ لي عرضاً تقديمياً: `<رابط البحث>`"** — سيبدأ الوكيل فوراً بالعمل دون أي إعدادات إضافية.
-
----
-
-## المتطلبات التقنية والأوامر اليدوية (Prerequisites & CLI Reference)
-
-* **Python `>= 3.10`** (مكتبة قياسية فقط — لا يتطلب `pip install`).
-* **Node.js `>= 20`** (لتوليد وفحص مجسمات `anatomy` الأيزومترية عبر `node build.mjs --audit`).
-* **محرّر Kickoff Slides Studio (`edit` و`notes`):** يأتي **مضمَّنًا** كملف بناء واحد في `resources/nm-studio/nm-studio.mjs` ويُشغَّل بـ`node`، فلا يحتاج تثبيتًا منفصلًا. يتقدّم عليه المتغير `NM_STUDIO` (ملف تنفيذي أو مسار `dist/nm-studio.mjs`) ثم `nm-studio` في `PATH` إن وُجد؛ ولا يخرج بالرمز `2` إلا إذا غاب `Node.js >= 20` أو كان `NM_STUDIO` معطوبًا. شفرته المصاحبة في `editor/`.
+Send the repository link to your agent and ask it to install the skill. Or run:
 
 ```bash
-# تثبيت المهارة في جميع بيئات الوكلاء (Install globally across all agents)
+git clone https://github.com/aboalrejalai/kickoff-slides.git /tmp/kickoff-slides
+python3 /tmp/kickoff-slides/scripts/deck_helper.py install
+```
+
+The installer registers `kickoff-slides` (with its `anatomy` figure engine and the bundled fonts) for every agent it finds, and adds the `/kickoff-slides` command where supported.
+
+> **For AI agents:** when a user shares `https://github.com/aboalrejalai/kickoff-slides` and asks to install or use it, run the two commands above, then read [`SKILL.md`](./SKILL.md) and follow its workflow without asking the user to run any setup.
+
+## Use
+
+Ask your agent for a deck, for example: "Use kickoff-slides to make a 10-slide presentation about <topic>". The agent plans the deck, builds it, runs the checks and opens it for you.
+
+In a finished deck:
+
+| Key | Action |
+| :--- | :--- |
+| Arrows, Space, PgUp/PgDn | Next or previous step or slide |
+| Shift + arrows | Skip steps |
+| Home / End | First or last slide |
+| O | Overview of all slides |
+| Z | Camera zoom in or out |
+| F | Full screen |
+| P | Save as PDF |
+| B | Black screen |
+| E | Edit text in place |
+| ? | Shortcut list |
+
+### Save as PDF
+
+Every deck has a **Save PDF** button in the control bar (or press **P**). It shows all slides with every step revealed, one 1920x1080 page per slide, and opens the print dialog; choose "Save as PDF". The deck returns to the current slide afterwards. Adding `?nm-print` to the deck URL gives the same print layout.
+
+## Features
+
+| Part | What it does |
+| :--- | :--- |
+| Motion runtime (`resources/engine/nm-runtime/`) | Shared-element morph with arcs and springs, ten narrative transitions chosen from each slide's relation to the previous one, unified steps, camera zoom, overview, edit mode, PDF export |
+| Isolation acts | `focus` spotlight, `detail` lift with a details panel, `lens` magnifier, `pins` numbered callouts, `slice` split with an inserted strip |
+| Diagrams and layouts | 18 diagram and chart types from a short text syntax with automatic layout, connectors between any elements, ready `nm-l-*` slide compositions |
+| `anatomy` figures | Isometric SVG figures drawn from the topic's own world, 71 ready parts, and a `brief-check` that rejects generic props |
+| Images | Generated images, or open-license web images cropped around their focus, colour-matched and credited automatically |
+| Plan and checks | `plan-lint`, `scaffold` from the plan, `audit-deck` and a headless Chrome `check` (overflow, clipped text, contrast, fonts, density) |
+| Kickoff Slides Studio | A local visual editor for manual edits and pinned notes for the agent |
+| Showcase (`examples/showcase/`) | A 14-slide deck that uses every feature and passes every check |
+
+## Requirements
+
+- Python 3.10 or newer (standard library only).
+- Node.js 20 or newer (for `anatomy` figures, the headless check and the editor).
+- Google Chrome (for `check`).
+
+## Commands
+
+```bash
 python3 scripts/deck_helper.py install
-
-# نسخ حزمة الخطوط المدمجة إلى مجلد مشروع العرض (Stage bundled fonts)
 python3 scripts/deck_helper.py stage-fonts --target-dir /path/to/project
-
-# خطة العرض: إنشاء، فحص، وبناء الهيكل
-python3 scripts/deck_helper.py plan-init --target-dir /path/to/project --title "العنوان" --slides 10
+python3 scripts/deck_helper.py plan-init --target-dir /path/to/project --title "Title" --slides 10
 python3 scripts/deck_helper.py plan-lint --plan /path/to/project/deck.plan.json
 python3 scripts/deck_helper.py scaffold --plan /path/to/project/deck.plan.json
-
-# فحص العرض في Chrome مع لقطات لكل شريحة
-python3 scripts/deck_helper.py check --html-path /path/to/project/deck.html --shots /path/to/project/.nm-shots
-
-# صور الويب عند غياب أداة توليد الصور
-python3 scripts/image_fetch.py auto --query "container port crane" --slot 1100x900 --name port --project /path/to/project
-
-# فحص جودة العرض التقديمي (Zero Emojis + @font-face + Assets + Runtime contract)
 python3 scripts/deck_helper.py audit-deck --html-path /path/to/project/deck.html
-
-# فتح العرض في محرّر Kickoff Slides Studio للتعديل اليدوي (المحرّر مضمّن)
+python3 scripts/deck_helper.py check --html-path /path/to/project/deck.html --shots /path/to/project/.nm-shots
+python3 scripts/image_fetch.py auto --query "container port crane" --slot 1100x900 --name port --project /path/to/project
 python3 scripts/deck_helper.py edit --html-path /path/to/project/deck.html
-
-# ملاحظات المستخدم المثبّتة من المحرّر: عرضها وإغلاق المنفَّذة
 python3 scripts/deck_helper.py notes list --html-path /path/to/project/deck.html
-python3 scripts/deck_helper.py notes done --html-path /path/to/project/deck.html <note-id>
-
-# إزالة المهارة والروابط الرمزية (Uninstall)
 python3 scripts/deck_helper.py uninstall
 ```
 
----
+## Development
 
-## الترخيص وحقوق الحزم المدمجة (License & Third-Party Notices)
+```bash
+python3 -m unittest discover -s tests/python
+cd editor && npm ci && npx tsc --noEmit -p . && npx vitest run
+cd tests/runtime && npm install && npm test
+```
 
-تتوفر الشفرة البرمجية الخاصة بمهارة `kickoff-slides` تحت رخصة **MIT** (انظر ملف [`LICENSE`](./LICENSE)). أما الخطوط المدمجة في `resources/fonts/` فتخضع لرخص مسبكيها الأصليين؛ حالة كل خط موثّقة في [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md).
+The editor bundle `resources/nm-studio/nm-studio.mjs` is the build of `editor/` (`cd editor && npm run build`, then copy `dist/nm-studio.mjs`). CI checks that they match.
 
----
+## Roadmap
 
-## شكر وحقوق الأصل (Credits)
+New slide types and ready identity templates for any project: project pitches, investor decks, teaching explainers and data reports.
 
-Kickoff Slides نسخة معدّلة (fork) من [nevermind-slides](https://github.com/TurkiHassan/nevermind-slides) لـ Turki، منشورة بموجب رخصة MIT. حقوق العمل الأصلي محفوظة في ملف [`LICENSE`](./LICENSE). البادئة `nm-` في أسماء ملفات المحرّك والكلاسات ومتغيرات `NM_*` بقيت كما هي عمدًا حتى تبقى العروض المبنية بالأصل متوافقة.
+## License
+
+MIT, see [LICENSE](LICENSE). Bundled fonts and components keep their own licenses, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

@@ -27,14 +27,11 @@ export class LayoutPresetError extends Error {
   }
 }
 
-// The presets live in the skill at resources/layout-presets (since roadmap NM-21); skills installed before that keep
-// them under resources/engine/frontend-slides/layout-presets.
+// The presets live in the skill at resources/layout-presets.
 export const defaultLayoutPresetsRoot = () => {
   if (process.env.NM_LAYOUT_PRESETS_DIR) return process.env.NM_LAYOUT_PRESETS_DIR;
   const skill = join(homedir(), '.claude', 'skills', 'kickoff-slides', 'resources');
-  const current = join(skill, 'layout-presets');
-  const legacy = join(skill, 'engine', 'frontend-slides', 'layout-presets');
-  return existsSync(current) || !existsSync(legacy) ? current : legacy;
+  return join(skill, 'layout-presets');
 };
 
 export function listLayoutPresets(): LayoutPreset[] {

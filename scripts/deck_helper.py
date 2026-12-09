@@ -23,7 +23,7 @@ Subcommands:
                     (Zero Emojis, @font-face declarations, existing URL-decoded asset/font paths,
                     1920x1080 stage + hidden controls structure, motion graphics presence,
                     and embedded `anatomy` SVG checks).
-  cleanup-previews  Remove temporary `.frontend-slides/slide-previews/` files
+  cleanup-previews  Remove temporary `.kickoff-previews/slide-previews/` files
                     after the user approves the final deck.
   open-files        Open one or more HTML files in the user's default browser across
                     macOS, Windows, and Linux.
@@ -216,8 +216,8 @@ def cmd_install(args: argparse.Namespace) -> int:
         alias_target = root / "research-to-motion-slides"
         _safe_symlink_or_copy(source_root, alias_target, overwrite=True)
 
-        # Ensure the bundled companion skill `anatomy` is also available globally (the frontend-slides bundle was
-        # retired in roadmap NM-21: its layouts live in nm-layout.css, its layout presets in resources/layout-presets)
+        # Ensure the bundled companion skill `anatomy` is also available globally (layouts live in nm-layout.css,
+        # editor layout presets in resources/layout-presets)
         bundled_anatomy = source_root / "resources" / "engine" / "anatomy"
         if bundled_anatomy.exists():
             _safe_symlink_or_copy(bundled_anatomy, root / "anatomy", overwrite=False)
@@ -1953,7 +1953,7 @@ def _composition(layout: str, has_visual: bool, visual_is_graphic: bool, n_body:
     return comp, attrs
 
 
-# Compositions ported from frontend-slides layout presets (NM-21, nm-layout.css): how scaffold fills them.
+# Compositions in nm-layout.css (NM-21): how scaffold fills them.
 PORTED_LAYOUTS = ("ledger", "keynote", "stat-strip", "ledger-list", "meridian", "chapter", "plate", "triptych",
                   "monolith", "terminal", "staircase", "waypoint")
 
@@ -3185,18 +3185,18 @@ def cmd_check(args: argparse.Namespace) -> int:
 def cmd_cleanup_previews(args: argparse.Namespace) -> int:
     target_dir = Path(args.target_dir).expanduser().resolve()
     output_path = Path(args.output).expanduser().resolve()
-    frontend_slides_dir = target_dir / ".frontend-slides"
-    previews_dir = frontend_slides_dir / "slide-previews"
+    previews_root = target_dir / ".kickoff-previews"
+    previews_dir = previews_root / "slide-previews"
     removed = False
 
     if previews_dir.exists():
         shutil.rmtree(previews_dir)
         removed = True
-        # Remove parent .frontend-slides only if it is now completely empty
-        if frontend_slides_dir.exists() and not any(frontend_slides_dir.iterdir()):
-            frontend_slides_dir.rmdir()
-    elif frontend_slides_dir.exists() and not any(frontend_slides_dir.iterdir()):
-        frontend_slides_dir.rmdir()
+        # Remove parent .kickoff-previews only if it is now completely empty
+        if previews_root.exists() and not any(previews_root.iterdir()):
+            previews_root.rmdir()
+    elif previews_root.exists() and not any(previews_root.iterdir()):
+        previews_root.rmdir()
         removed = True
 
     result = {
@@ -3353,7 +3353,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_clean = subparsers.add_parser(
         "cleanup-previews",
-        help="Remove temporary .frontend-slides/slide-previews/ files after final deck approval.",
+        help="Remove temporary .kickoff-previews/slide-previews/ files after final deck approval.",
     )
     p_clean.add_argument("--target-dir", required=True, help="Target project directory.")
     p_clean.add_argument(

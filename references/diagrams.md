@@ -381,7 +381,7 @@ Put one composition class next to `nm-slide-pad` on the rig's child. Never posit
 | `nm-l-compare` | optional header, then two sides |
 | `nm-l-steps` | optional `nm-head`, then 2-6 steps (auto-numbered) |
 
-Twelve more compositions, ported from the frontend-slides layout presets (MIT) and rewritten with logical properties. `scaffold` fills them from the plan when `layout` names them; a body item may carry its parts separated by ` | ` (value | label, date | title | description).
+Twelve more compositions, based on the editor's layout presets and written with logical properties. `scaffold` fills them from the plan when `layout` names them; a body item may carry its parts separated by ` | ` (value | label, date | title | description).
 
 | Class | Children | Good for |
 |---|---|---|

@@ -222,9 +222,8 @@
 .nm-gap-wide:is(.nm-l-bento-3, .nm-l-bento-4, .nm-l-bento-5, .nm-l-bento-6, .nm-l-cards-2, .nm-l-cards-3, .nm-l-cards-4) { row-gap: 88px; }
 
 /* =============================================================================================================
-   Compositions ported from the layout presets of zarazhangrui/frontend-slides (MIT, Copyright (c) 2025 Zara
-   Zhang; the presets themselves are kept in resources/layout-presets for the editor, roadmap NM-21). Rewritten for
-   Kickoff: logical properties (right to left is native), no Tailwind, the deck's own tokens and Arabic type
+   Compositions based on the editor's layout presets (resources/layout-presets; license and copyright in
+   THIRD_PARTY_NOTICES.md). Written for Kickoff: logical properties (right to left is native), no Tailwind, the deck's own tokens and Arabic type
    sizes (body 28px or more, labels 24px). Preset of origin in each heading.
    ============================================================================================================= */
 

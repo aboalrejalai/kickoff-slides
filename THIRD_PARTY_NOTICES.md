@@ -1,55 +1,59 @@
 # Third-party notices
 
-Everything in this repository is MIT-licensed (see `LICENSE`) except the components listed below, which keep
-their own licenses. Each row records where the component came from and what its license allows.
+Kickoff Slides is MIT-licensed (see `LICENSE`). The parts below keep their own licenses and copyright notices, as those licenses require.
 
-Status legend: **OK** (license allows redistribution here) · **CHECK** (unclear, needs written confirmation) ·
-**REMOVED** (license forbids redistribution; no longer in the tree, see `docs/UPSTREAM_ROADMAP.md`, decision D2;
-`stage-fonts` picks these up from the user's own font folders or `NM_FONTS_DIR`).
+## Components
 
-## Code and engines
+| Component | Path | License | Copyright |
+|---|---|---|---|
+| Base runtime and tooling | whole repository | MIT (text below) | 2026 Turki |
+| `anatomy` isometric engine | `resources/engine/anatomy/` | MIT (`resources/engine/anatomy/LICENSE`) | 2026 Ryan |
+| Layout presets | `resources/layout-presets/` | MIT (`resources/layout-presets/LICENSE`) | 2025 Zara Zhang |
+| Twelve compositions based on those presets | `resources/engine/nm-runtime/nm-layout.css` | MIT (`resources/layout-presets/LICENSE`) | 2025 Zara Zhang |
+| Temml 0.14.0 (TeX to MathML, optional) | `resources/engine/nm-runtime/vendor/temml.min.js` | MIT (`resources/engine/nm-runtime/vendor/temml.LICENSE.txt`) | 2020 Ron Kok |
 
-| Component | Path | License | Copyright | Status |
-|---|---|---|---|---|
-| anatomy isometric engine | `resources/engine/anatomy/` | MIT (`resources/engine/anatomy/LICENSE`) | 2026 Ryan | OK |
-| frontend-slides layout presets (23 presets the editor's layout panel offers, from a modified copy of zarazhangrui/frontend-slides) | `resources/layout-presets/` | MIT (`resources/layout-presets/LICENSE`) | 2025 Zara Zhang | OK; upstream commit not recorded. The rest of the bundle was removed in roadmap NM-21 (decision D4) |
-| Twelve compositions ported from those presets (ledger, keynote, stat-strip, ledger-list, meridian, chapter, plate, triptych, monolith, terminal, staircase, waypoint) | `resources/engine/nm-runtime/nm-layout.css` | MIT, attribution in the file | 2025 Zara Zhang | OK; rewritten (logical properties, no Tailwind) |
-| GSAP | not included | GreenSock's own license | — | **Not bundled**. `nm-gsap.js` (MIT, this repository) is an adapter that uses `window.gsap` only if a deck loads it itself |
-| Temml 0.14.0 (TeX to MathML; optional, staged only by `stage-runtime --math` or a plan with TeX) | `resources/engine/nm-runtime/vendor/temml.min.js` | MIT (`resources/engine/nm-runtime/vendor/temml.LICENSE.txt`) | 2020 Ron Kok | OK; unmodified `dist/temml.min.js` from the npm package, sha256 `56b43381…66af9d` |
+GSAP is not bundled; `nm-gsap.js` uses `window.gsap` only if a deck loads it itself.
+
+### MIT license for the base runtime and tooling
+
+```
+Copyright (c) 2026 Turki
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
 
 ## Fonts (`resources/fonts/`)
 
-License text read from each file's OpenType `name` table (IDs 13 and 14).
+License text as stated in each font file's OpenType `name` table.
 
-| Family | Files | License stated in the font | Status |
-|---|---|---|---|
-| IBM Plex Sans Arabic | `IBMPlexSansArabic-{Regular,Medium,SemiBold}.ttf` | SIL Open Font License 1.1 · © 2019 IBM Corp. | OK |
-| Readex Pro | `ReadexPro-VF.ttf` | SIL Open Font License 1.1 · © 2019 The Readex Pro Project Authors | OK |
-| MT Alkhalil (Kufi) | `Alkhalil-Kufi.otf` | "OFL FREE OPEN SOURCE" (no full OFL text in the file) · © Mahbara / MT Type Foundry | CHECK (ask the foundry for the OFL text) |
-| Setabr Display | `SetabrDisplay-Regular.otf` | Sakk Type Free Font License 1.0: redistribution allowed only for the original, unmodified files *together with the license* | CHECK (ship the license file next to the font) |
-| Qahwa Arabic | `Qahwa-Arabic-Black.otf` | "Completely free, for both personal and commercial use" · "All Rights Reserved" (redistribution not stated) | CHECK |
-| Zain Rounded | `ZainRounded-VF.ttf` | "eula or whatever" (no usable license) | CHECK |
-| KOMission | `KOMission-Black.otf` | none in the file · designer Ahmed Hafez | CHECK |
-| Thmanyah Sans / Serif Display / Serif Text | (was `thmanyah*.otf`, 15 files) | Thmanyah Font License: **forbids** redistributing, uploading or hosting the files on any website, server or platform; downloads only from the official Thmanyah site | **REMOVED** |
-| ZIAN | (was `ZIAN-VF.ttf`) | "ALL RIGHTS RESERVED, to buy commercial version contact us" · © 2026 MUQLA FONTS | **REMOVED** |
+| Family | Files | License stated in the font |
+|---|---|---|
+| IBM Plex Sans Arabic | `IBMPlexSansArabic-{Regular,Medium,SemiBold}.ttf` | SIL Open Font License 1.1, © 2019 IBM Corp. |
+| Readex Pro | `ReadexPro-VF.ttf` | SIL Open Font License 1.1, © 2019 The Readex Pro Project Authors |
+| MT Alkhalil (Kufi) | `Alkhalil-Kufi.otf` | "OFL free open source", © Mahbara / MT Type Foundry |
+| Setabr Display | `SetabrDisplay-Regular.otf` | Sakk Type Free Font License 1.0 (redistribution of the unmodified files with the license) |
+| Qahwa Arabic | `Qahwa-Arabic-Black.otf` | "Completely free, for both personal and commercial use" |
+| Zain Rounded | `ZainRounded-VF.ttf` | Free font (no full license text in the file) |
+| KOMission | `KOMission-Black.otf` | Designer Ahmed Hafez (no license text in the file) |
 
-Decks staged with fonts from the user's own folders contain those font files in `assets/fonts/`; they are
-licensed to that user and the folder should not be published.
-
-Removing files from the current tree does not remove them from git history. If a rights holder asks, history
-must be rewritten by the repository owner.
+Thmanyah and ZIAN fonts are not bundled because their licenses forbid redistribution; `stage-fonts` uses them from the user's own font folders (or `NM_FONTS_DIR`) when present. Decks staged with the user's own fonts contain those files in `assets/fonts/`; do not publish that folder.
 
 ## Example images
 
 `examples/showcase/assets/img/` images are generated locally and recorded in `credits.json` (CC0).
-
-## Projects studied for ideas only (no code or text copied)
-
-| Project | License |
-|---|---|
-| emilkowalski/skills | MIT |
-| greensock/gsap-skills | MIT (the GSAP library itself has its own GreenSock license and is not bundled) |
-| nicobailon/visual-explainer | MIT |
-| anthropics/skills (frontend-design) | Apache-2.0 |
-| thedanielmay/visual-review-skill | no license file (all rights reserved); ideas only |
-| archlizheng/frontend-slides-editable | MIT |

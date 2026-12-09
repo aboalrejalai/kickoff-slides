@@ -16876,7 +16876,7 @@ function inspectDeck(doc) {
   const scripts = doc.nodes.filter((n) => n.tag === "script" && /tailwind/i.test(findAttr(n, "src")?.value ?? ""));
   const tailwind = scripts.some((n) => /^(https?:)?\/\//i.test(findAttr(n, "src").value)) ? "cdn" : scripts.length ? "local" : "none";
   const markers = Object.keys(morph).length > 0 || zoomSteps.length > 0 || doc.nodes.some((n) => classList(n).includes("camera-rig") || findAttr(n, "data-slide") !== void 0) || fonts.some((f) => /thmanyah|komission/i.test(f.family));
-  const kind = slideNodes.length === 0 ? "generic" : markers ? "kickoff" : "frontend-slides";
+  const kind = slideNodes.length === 0 ? "generic" : markers ? "kickoff" : "preset-deck";
   const titleOf = (s) => {
     const h = doc.nodes.find((n) => /^h[1-3]$/.test(n.tag) && isWithin(doc, n.id, s.id));
     if (!h) return null;
@@ -17771,7 +17771,7 @@ function uiFontsDir() {
 }
 
 // src/server/layout-presets.ts
-import { existsSync as existsSync3, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { homedir as homedir2 } from "node:os";
 import { join as join3 } from "node:path";
 var CATALOG = [
@@ -17810,9 +17810,7 @@ var LayoutPresetError = class extends Error {
 var defaultLayoutPresetsRoot = () => {
   if (process.env.NM_LAYOUT_PRESETS_DIR) return process.env.NM_LAYOUT_PRESETS_DIR;
   const skill = join3(homedir2(), ".claude", "skills", "kickoff-slides", "resources");
-  const current2 = join3(skill, "layout-presets");
-  const legacy = join3(skill, "engine", "frontend-slides", "layout-presets");
-  return existsSync3(current2) || !existsSync3(legacy) ? current2 : legacy;
+  return join3(skill, "layout-presets");
 };
 function listLayoutPresets() {
   return CATALOG.map((preset) => ({ ...preset }));
@@ -20390,7 +20388,7 @@ var USAGE = `usage:
   nm-studio notes done <deck.html> <note-id>
   nm-studio export <deck.html> --format <html|pdf|png|pptx|pptx-editable> --out <path> [--allow-remote]
   nm-studio edit <deck.html> [--port N] [--no-open]`;
-var VERSION = "0.0.2";
+var VERSION = "0.0.3";
 var UsageError = class extends Error {
 };
 function parseArgs(argv) {

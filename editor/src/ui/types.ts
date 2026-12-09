@@ -51,7 +51,7 @@ export interface ExportJob {
 }
 
 export interface DeckInfo {
-  kind: 'kickoff' | 'frontend-slides' | 'generic';
+  kind: 'kickoff' | 'preset-deck' | 'generic';
   slides: SlideInfo[];
   tokens: { colors: string[]; fontSizes: string[]; fontFamilies: string[] };
   fonts: { family: string; weights: number[]; src: string[] }[];
