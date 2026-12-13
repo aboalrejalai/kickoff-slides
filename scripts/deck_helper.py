@@ -502,7 +502,7 @@ BASE_LAYOUTS = (
     "cards-2", "cards-3", "cards-4", "rail", "quote", "stat-row", "compare", "steps",
     "cover", "split-rev", "hero", "stat", "cards", "diagram", "timeline", "center", "list",
 )
-RUNTIME_JS_ORDER = ("nm-deck.js", "nm-focus.js", "nm-diagram.js", "nm-table.js", "nm-math.js")
+RUNTIME_JS_ORDER = ("nm-pptx.js", "nm-deck.js", "nm-focus.js", "nm-diagram.js", "nm-table.js", "nm-math.js")
 RUNTIME_CSS_ORDER = ("nm-deck.css", "nm-focus.css", "nm-diagram.css", "nm-media.css", "nm-layout.css", "nm-table.css", "nm-math.css")
 # Optional converter for data-tex (decision D3: native MathML is the default). Staged by stage-runtime --math, or by
 # scaffold when the plan holds TeX; never loaded from the network.

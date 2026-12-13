@@ -135,3 +135,28 @@ test('every page size reaches the file: A4 landscape, story, square', async (t) 
     assert.match(z['ppt/presentation.xml'], new RegExp(`sldSz cx="12192000" cy="${cy}"`));
   }
 });
+
+test('the author links are in the bar, fit every width, and can be turned off', async (t) => {
+  const page = await open(t, deck);
+  assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('.nm-author')].map((a) => [a.href, a.target, a.nextElementSibling.id])),
+    [['https://www.linkedin.com/in/aboalrejal/', '_blank', ''], ['https://aboalrejal.com/', '_blank', 'nmHelpBtn']]);
+  for (const f of [deck, exam]) {
+    const p = await open(t, f);
+    for (const width of [1440, 1024, 768, 375]) {
+      await p.setViewportSize({ width, height: 800 });
+      const r = await p.evaluate(() => { const b = document.querySelector('.deck-controls').getBoundingClientRect(); return [b.left, b.right]; });
+      assert.ok(r[0] >= 0 && r[1] <= width, `${width}: ${r}`);
+    }
+  }
+  const off = await open(t, build('off.html', deckHtml('<section class="slide"><h1>س</h1></section>').replace('</head>', '<meta name="nm-credits" content="off"></head>')));
+  assert.equal(await off.locator('.nm-author').count(), 0);
+});
+
+test('a deck that does not link nm-pptx.js still has the button and loads it on click', async (t) => {
+  const nm = join(root, 'resources', 'engine', 'nm-runtime'), file = join(dir, 'plain.html');
+  mkdirSync(join(dir, 'assets', 'nm'), { recursive: true });
+  for (const f of ['nm-deck.css', 'nm-deck.js', 'nm-pptx.js']) copyFileSync(join(nm, f), join(dir, 'assets', 'nm', f));
+  writeFileSync(file, '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="assets/nm/nm-deck.css"></head><body dir="rtl"><div class="deck-viewport"><main class="deck-stage" id="deckStage"><section class="slide"><h1>عنوان</h1></section></main></div><script src="assets/nm/nm-deck.js"></script></body></html>');
+  const z = await save(await open(t, file));
+  assert.match(z['ppt/slides/slide1.xml'], /عنوان/);
+});

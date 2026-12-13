@@ -1917,15 +1917,20 @@
     help: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>',
     edit: '<svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
     pdf: '<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
-    pptx: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4M8 21h8M10 13V8h2.5a1.75 1.75 0 0 1 0 3.5H10"/></svg>'
+    linkedin: '<svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>',
+    site: '<svg viewBox="128.7 128.7 492.7 492.7"><path fill-rule="evenodd" d="M617.5 326.5L617.5 319.2L518.1 253.8L617.5 188.3L617.5 132.5L319.2 132.5L253.8 231.9L188.3 132.5L132.5 132.5L132.5 430.8L231.9 496.2L132.5 561.7L132.5 617.5L430.8 617.5L496.2 518.1L561.7 617.5L617.5 617.5ZM181 198.5L253.8 297.4L326.5 198.5L326.5 375L181 375ZM569 375L569 551.5L496.2 452.6L423.5 551.5L423.5 375ZM551.5 181L452.6 253.8L551.5 326.5L375 326.5L375 181ZM297.4 496.2L198.5 423.5L375 423.5L375 569L198.5 569ZM297.4 496.2 "/></svg>'
   };
+  // The author's links in the bar; <meta name="nm-credits" content="off"> leaves them out of a deck.
+  var CREDITS = [['linkedin', 'https://www.linkedin.com/in/aboalrejal/'], ['site', 'https://aboalrejal.com']];
+  // Where a linked engine lives: nm-pptx.js is next to it. Empty when the engine is inside the page.
+  var ENGINE_SRC = (document.currentScript && document.currentScript.src || '').replace(/[?#].*$/, '');
   var MODE_ORDER = ['morph-and-zoom', 'morph-only', 'classic'];
   // Chrome strings in the deck's language: Arabic for lang="ar" (and any RTL deck), English otherwise.
   var UI_TEXT = {
     ar: {
       modes: { 'morph-and-zoom': 'الحركة: تحويل وتقريب بالأسهم', 'morph-only': 'الحركة: تحويل فقط (التقريب بالنقر)', 'classic': 'الحركة: انتقال كلاسيكي' },
       nav: 'التحكم في الشرائح', prev: 'السابق', next: 'التالي', camera: 'الكاميرا (Z)', cameraOverview: 'الكاميرا: نظرة عامة', motion: 'نمط الحركة',
-      font: 'الخط', overview: 'نظرة شاملة (O)', edit: 'تعديل النصوص (E)', full: 'ملء الشاشة (F)', pdf: 'حفظ PDF (P)', pdfLabel: 'حفظ PDF', pptx: 'تحميل PowerPoint قابل للتعديل', pptxLabel: 'PowerPoint', pptxBusy: 'يجهّز الملف…', keys: 'اختصارات المفاتيح (?)', keysTitle: 'اختصارات المفاتيح',
+      font: 'الخط', overview: 'نظرة شاملة (O)', edit: 'تعديل النصوص (E)', full: 'ملء الشاشة (F)', pdf: 'حفظ PDF (P)', pdfLabel: 'حفظ PDF', pptx: 'تحميل PowerPoint قابل للتعديل', pptxLabel: 'PowerPoint', pptxBusy: 'يجهّز الملف…', pptxMissing: 'تعذّر تحميل أداة PowerPoint (nm-pptx.js) من مجلد العرض.', pptxLinked: 'نزل الملف، لكن بعض الصور ما دخلته لأن العرض مفتوح كملف مرتبط بمجلد. اطلب العرض كملف واحد ليطلع كاملًا.', linkedin: 'محمد أبو الرجال على LinkedIn', site: 'موقع محمد أبو الرجال', keys: 'اختصارات المفاتيح (?)', keysTitle: 'اختصارات المفاتيح',
       help: ['الخطوة أو الشريحة التالية', 'الخطوة أو الشريحة السابقة', 'تخطي الخطوات', 'الشريحة الأولى أو الأخيرة', 'نظرة شاملة على الشرائح',
         'تقريب الكاميرا أو إلغاؤه', 'إلغاء التقريب أو الإغلاق', 'ملء الشاشة', 'شاشة سوداء', 'تعديل النصوص مباشرة', 'هذه القائمة'],
       sheet: {
@@ -1937,7 +1942,7 @@
     en: {
       modes: { 'morph-and-zoom': 'Motion: morph and zoom with the arrows', 'morph-only': 'Motion: morph only (zoom on click)', 'classic': 'Motion: classic transitions' },
       nav: 'Slide controls', prev: 'Previous', next: 'Next', camera: 'Camera (Z)', cameraOverview: 'Camera: overview', motion: 'Motion mode',
-      font: 'Font', overview: 'Overview (O)', edit: 'Edit text (E)', full: 'Full screen (F)', pdf: 'Save PDF (P)', pdfLabel: 'Save PDF', pptx: 'Download an editable PowerPoint', pptxLabel: 'PowerPoint', pptxBusy: 'Preparing…', keys: 'Keyboard shortcuts (?)', keysTitle: 'Keyboard shortcuts',
+      font: 'Font', overview: 'Overview (O)', edit: 'Edit text (E)', full: 'Full screen (F)', pdf: 'Save PDF (P)', pdfLabel: 'Save PDF', pptx: 'Download an editable PowerPoint', pptxLabel: 'PowerPoint', pptxBusy: 'Preparing…', pptxMissing: 'The PowerPoint tool (nm-pptx.js) could not be loaded from the deck folder.', pptxLinked: 'The file was downloaded, but some pictures are missing because this deck links files in a folder. Ask for the deck as one file to get them all.', linkedin: 'Mohammed Abo Alrejal on LinkedIn', site: 'Mohammed Abo Alrejal, website', keys: 'Keyboard shortcuts (?)', keysTitle: 'Keyboard shortcuts',
       help: ['Next step or slide', 'Previous step or slide', 'Skip steps', 'First or last slide', 'Overview of all slides',
         'Zoom the camera in or out', 'Release zoom or close', 'Full screen', 'Black screen', 'Edit text in place', 'This list'],
       sheet: {
@@ -1985,11 +1990,21 @@
       }
       nav.appendChild(el('span', 'nm-sep'));
       nav.appendChild(btn('nmPdfBtn', 'nm-pdf', ICON.pdf, T.pdfLabel, T.pdf));
-      if (NM.pptx) nav.appendChild(btn('nmPptxBtn', 'nm-pptx', ICON.pptx, T.pptxLabel, T.pptx));
+      if (NM.pptx || ENGINE_SRC) nav.appendChild(btn('nmPptxBtn', 'nm-pptx', ICON.pdf, T.pptxLabel, T.pptx));
       nav.appendChild(el('span', 'nm-sep'));
       nav.appendChild(btn('nmOverviewBtn', 'nm-icon', ICON.grid, null, T.overview));
       nav.appendChild(btn('nmEditBtn', 'nm-icon', ICON.edit, null, T.edit));
       nav.appendChild(btn('nmFullBtn', 'nm-icon', ICON.full, null, T.full));
+      var credits = document.querySelector('meta[name="nm-credits"]');
+      if (!credits || credits.content !== 'off') {
+        nav.appendChild(el('span', 'nm-sep'));
+        CREDITS.forEach(function (c) {
+          var a = el('a', 'nm-btn nm-icon nm-author', ICON[c[0]]);
+          a.href = c[1]; a.target = '_blank'; a.rel = 'noopener'; a.title = T[c[0]];
+          a.setAttribute('aria-label', T[c[0]]);
+          nav.appendChild(a);
+        });
+      }
       nav.appendChild(btn('nmHelpBtn', 'nm-icon', ICON.help, null, T.keys));
       body.appendChild(nav);
     }
@@ -2160,13 +2175,22 @@
   }
   // PowerPoint is written from the live page (nm-pptx.js), so edits made here are in the file.
   function savePptx() {
-    if (!NM.pptx) return;
+    if (!NM.pptx && !ENGINE_SRC) return;
     if (body.classList.contains('nm-editing')) toggleEdit(false);
     var b = document.getElementById('nmPptxBtn'), label = b && b.querySelector('span');
     if (b) b.disabled = true;
     if (label) label.textContent = T.pptxBusy;
     var done = function () { if (b) b.disabled = false; if (label) label.textContent = T.pptxLabel; };
-    setTimeout(function () { NM.pptx.download().then(done, function (e) { done(); window.console && console.error(e); window.alert(String(e && e.message || e)); }); }, 30);
+    var tool = NM.pptx ? Promise.resolve() : new Promise(function (ok, no) {
+      var s = document.createElement('script');
+      s.src = ENGINE_SRC.replace(/[^\/]*$/, 'nm-pptx.js');
+      s.onload = ok; s.onerror = function () { no(new Error(T.pptxMissing)); };
+      document.head.appendChild(s);
+    });
+    setTimeout(function () { tool.then(function () { return NM.pptx.download(); }).then(function () {
+      done();
+      if (NM.pptx.lost) window.alert(T.pptxLinked);
+    }, function (e) { done(); window.console && console.error(e); window.alert(String(e && e.message || e)); }); }, 30);
   }
   NM.slideClone = function (slide, upto) { return thumbOf(slide, { ids: true, upto: upto }); };
   // The steps that put something over the slide (spotlight, pins, detail panel, lens, slice): [{ index, n }]

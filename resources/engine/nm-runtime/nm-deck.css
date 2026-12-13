@@ -234,8 +234,24 @@ html, body {
 .nm-btn.nm-icon { padding: 6px 8px; }
 .nm-btn.nm-pptx { background: rgba(255, 255, 255, 0.14); }
 .nm-btn.nm-pptx:hover { background: rgba(255, 255, 255, 0.26); }
+.nm-btn.nm-author { text-decoration: none; }
+.nm-btn.nm-author svg { fill: currentColor; stroke: none; }
 .nm-btn:disabled { opacity: 0.6; cursor: progress; }
 .nm-sep { width: 1px; height: 18px; background: rgba(255, 255, 255, 0.18); margin: 0 2px; }
+/* a slide deck's bar on narrow windows: labels go first, then the buttons a phone can do without */
+@media (max-width: 1400px) {
+  html:not(.nm-sheet) :is(#cameraStatusLabel, #motionModeLabel, #fontModeLabel) { display: none; }
+}
+@media (max-width: 820px) {
+  html:not(.nm-sheet) .deck-controls { gap: 2px; padding: 6px 8px; }
+  html:not(.nm-sheet) .deck-controls .nm-sep { display: none; }
+  html:not(.nm-sheet) .deck-controls .nm-btn { padding: 8px 6px; }
+  html:not(.nm-sheet) :is(#prevBtn, #nextBtn) span { display: none; }
+}
+@media (max-width: 620px) {
+  html:not(.nm-sheet) :is(#motionModeBtn, #cameraStatusBtn, #fontToggleBtn, #nmFullBtn, #nmHelpBtn, #nmOverviewBtn) { display: none; }
+  html:not(.nm-sheet) :is(.nm-pdf, .nm-pptx) svg { display: none; }
+}
 #slideCounter { font-variant-numeric: tabular-nums; padding: 0 6px; opacity: 0.9; direction: ltr; unicode-bidi: isolate; }
 .nm-progress {
   position: fixed;
@@ -422,10 +438,13 @@ html.nm-sheet .nm-btn.nm-pdf { background: #fff; color: #1b1a17; }
 html.nm-sheet .nm-btn[aria-pressed="true"] { background: rgba(255, 255, 255, 0.2); }
 html.nm-sheet .deck-viewport.nm-scroll { overflow: auto; }
 html.nm-sheet .nm-progress { display: none; }
-@media (max-width: 620px) {
+@media (max-width: 860px) {
   html.nm-sheet .deck-controls { gap: 2px; }
   html.nm-sheet .nm-sep { display: none; }
   html.nm-sheet .nm-btn { padding: 8px 6px; }
+}
+@media (max-width: 620px) {
+  html.nm-sheet .nm-btn { padding: 8px 4px; }
   html.nm-sheet #slideCounter { padding: 0; }
   html.nm-sheet #prevBtn span, html.nm-sheet #nextBtn span { display: none; }
   html.nm-sheet #nmFullBtn, html.nm-sheet #nmHelpBtn, html.nm-sheet #nmOverviewBtn { display: none; }

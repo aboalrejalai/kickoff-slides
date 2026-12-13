@@ -19,6 +19,7 @@ The single source of truth for how the bundled runtime files fit together. A dec
 | File | Purpose |
 |---|---|
 | `nm-deck.css`, `nm-deck.js` | Core: stage scaling, navigation, step timeline, morph engine, slide transitions, entrances, camera, overview, chrome |
+| `nm-pptx.js` | The PowerPoint button. Linked before `nm-deck.js`; when a deck does not link it, `nm-deck.js` loads it from its own folder on the first click |
 | `nm-focus.css`, `nm-focus.js` | Isolation acts: `focus`, `detail`, `lens`, `pins`, `slice` |
 | `nm-diagram.css`, `nm-diagram.js` | Declarative diagrams, connectors between DOM nodes, small charts |
 | `nm-media.css` | Image frames, focal crop, masks, duotone/grain treatments, slow camera moves |
@@ -28,7 +29,7 @@ The single source of truth for how the bundled runtime files fit together. A dec
 | `vendor/temml.min.js` | Optional, staged only by `stage-runtime --math`: TeX to MathML (Temml, MIT). Never fetched from the network |
 | `scripts/image_fetch.py` | Web image search, download, crop, treat, credits |
 
-Load order in a deck (end of `<body>`): `nm-deck.js`, then plugins in any order, except that `vendor/temml.min.js` comes before `nm-math.js`. CSS in `<head>`. The optional files are linked only by decks that use them; a deck without tables or formulas links exactly the files above.
+Load order in a deck (end of `<body>`): `nm-pptx.js`, `nm-deck.js`, then plugins in any order, except that `vendor/temml.min.js` comes before `nm-math.js`. CSS in `<head>`. The optional files are linked only by decks that use them; a deck without tables or formulas links exactly the files above.
 
 ```html
 <meta name="nm-runtime" content="2">
@@ -37,6 +38,7 @@ Load order in a deck (end of `<body>`): `nm-deck.js`, then plugins in any order,
 <link rel="stylesheet" href="assets/nm/nm-diagram.css">
 <link rel="stylesheet" href="assets/nm/nm-media.css">
 ...
+<script src="assets/nm/nm-pptx.js"></script>
 <script src="assets/nm/nm-deck.js"></script>
 <script src="assets/nm/nm-focus.js"></script>
 <script src="assets/nm/nm-diagram.js"></script>

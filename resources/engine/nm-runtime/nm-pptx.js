@@ -941,7 +941,7 @@
           c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
           c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
           data = bytesOf(c.toDataURL('image/png')); name += 'png';
-        } catch (e) { return null; }
+        } catch (e) { if (!/^data:/.test(src)) api.lost++; return null; }
       }
       this.media.push({ name: name, data: data });
       return (this.seen[src] = name);
@@ -971,6 +971,7 @@
     if (!pages.length || !NM.slideClone) return Promise.reject(new Error('no slides on this page'));
     K = st.sheet ? 9525 : 12192000 / st.w;
     theme = themeOf();
+    api.lost = 0;
     faces = {};
     fontFaces(function (fam, w, src) {
       var m = /url\(["']?(data:[^"')]+)/.exec(src), e = m && eot(bytesOf(m[1]));
@@ -1071,6 +1072,7 @@
 
   var api = NM.pptx = {
     warnings: [],
+    lost: 0, // pictures the browser refused to read: a deck opened from disk that links its pictures
     build: build,
     download: function () {
       return build().then(function (bytes) {

@@ -33,6 +33,8 @@ PDF stays the version to print; text may wrap slightly differently in PowerPoint
 engine, with the PDF and PowerPoint buttons. The original stays as it is. Fonts that are WOFF2 are embedded
 only when the Python that runs it has `fonttools` and `brotli`; otherwise the script prints a note.
 
+The button is in every deck. A deck opened from disk that still links its pictures cannot read them, so the file comes without them and the page says so; pack the deck to get them all.
+
 ## Page sizes
 
 `<meta name="nm-stage">` sets the page for the screen, the PDF and PowerPoint: `A4`, `A4 landscape`, or any

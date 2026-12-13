@@ -6,10 +6,18 @@ All notable changes to Kickoff Slides, newest first. Every set of changes raises
 
 | Version | Date | Highlights |
 | :--- | :--- | :--- |
+| [0.0.5](#005) | 2026-12-13 | PowerPoint button in every deck, author links, bar on small screens. |
 | [0.0.4](#004) | 2026-12-13 | Editable PowerPoint, A4 exams, any page size. |
 | [0.0.3](#003) | 2026-12-09 | English documentation, cleaned notices. |
 | [0.0.2](#002) | 2026-12-09 | Save PDF button and P key in every deck. |
 | [0.0.1](#001) | 2026-12-06 | First release. |
+
+## 0.0.5
+
+- The PowerPoint download button, with a download icon, is in the control bar of every deck, not only of files finished with `build.py`.
+- When a deck links its pictures from a folder and the browser cannot read them, the page now says the PowerPoint file is missing pictures instead of staying silent.
+- Two author links next to the help button: LinkedIn and website. They are not on slides, in the PDF or in PowerPoint; `<meta name="nm-credits" content="off">` removes them.
+- The control bar fits narrow windows and phones.
 
 ## 0.0.4
 

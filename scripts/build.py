@@ -146,6 +146,8 @@ def pack(path, out):
 
     def script(m):
         name = pathlib.PurePosixPath(m.group(1)).name
+        if name in ("nm-sheet.js", "nm-pptx.js"):  # added with nm-deck.js below
+            return ""
         file = next((f for f in (ENGINE / name, ENGINE / "vendor" / name) if f.is_file()), None)
         if not file:
             return m.group(0)

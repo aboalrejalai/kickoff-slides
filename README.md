@@ -6,7 +6,7 @@ The same engine builds print-ready A4 exams and worksheets from photos or text, 
 
 | | |
 | :--- | :--- |
-| Version | 0.0.4 (see [CHANGELOG](CHANGELOG.md)) |
+| Version | 0.0.5 (see [CHANGELOG](CHANGELOG.md)) |
 | Author | Mohammed Abo Alrejal ([@aboalrejalai](https://github.com/aboalrejalai)) |
 | License | MIT, see [LICENSE](LICENSE) |
 | Works with | Claude Code, Codex, OpenCode, Antigravity |
@@ -49,11 +49,17 @@ Send a photo, a scan or the text: "Use kickoff-slides to type up this exam". You
 
 ### PowerPoint
 
-Files finished with `scripts/build.py` have a **PowerPoint** button. It writes the file from the open page, edits included: text, tables, shapes and equations stay editable, shared elements move with Morph, and each spotlight or pin becomes its own slide. Charts arrive as shapes without a data sheet, and blur becomes plain dimming. `build.py deck.html --pack out.html` gives an existing deck the same buttons without changing it.
+Every deck and exam has a **PowerPoint** button. It writes the file from the open page, edits included: text, tables, shapes and equations stay editable, shared elements move with Morph, and each spotlight or pin becomes its own slide. Charts arrive as shapes without a data sheet, and blur becomes plain dimming. `build.py deck.html --pack out.html` gives an existing deck the same buttons without changing it.
+
+Finish a deck with `--pack` before sharing it: a deck that still links its pictures from a folder cannot put them in the PowerPoint file.
 
 ### Page sizes
 
 `1920x1080`, `A4`, `A4 landscape`, or any `WxH` in pixels (story, square, 4:3), the same on screen, in the PDF and in PowerPoint.
+
+### Author links
+
+The control bar has two small links to the author, LinkedIn and website. They never appear on slides, in the PDF or in PowerPoint. `<meta name="nm-credits" content="off">` in the deck removes them.
 
 ### Save as PDF
 
