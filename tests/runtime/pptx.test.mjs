@@ -145,7 +145,8 @@ test('the author links are in the bar, fit every width, and can be turned off', 
     for (const width of [1440, 1024, 768, 375]) {
       await p.setViewportSize({ width, height: 800 });
       const r = await p.evaluate(() => { const b = document.querySelector('.deck-controls').getBoundingClientRect(); return [b.left, b.right]; });
-      assert.ok(r[0] >= 0 && r[1] <= width, `${width}: ${r}`);
+      const spare = width === 375 ? 8 : 0; // fonts differ between systems: keep room on a phone
+      assert.ok(r[0] >= spare && r[1] <= width - spare, `${width}: ${r}`);
     }
   }
   const off = await open(t, build('off.html', deckHtml('<section class="slide"><h1>س</h1></section>').replace('</head>', '<meta name="nm-credits" content="off"></head>')));

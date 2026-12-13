@@ -4,12 +4,12 @@ description: "Builds cinematic HTML presentations and print-ready exams on one e
 user-invocable: true
 compatibility: codex, claude-code, opencode, antigravity
 metadata:
-  version: "0.0.5"
+  version: "0.0.6"
   author: "Mohammed Abo Alrejal"
   opencode/slash: "true"
 ---
 
-# Kickoff Slides (`kickoff-slides`) v0.0.5
+# Kickoff Slides (`kickoff-slides`) v0.0.6
 
 `<SKILL_DIR>` is the folder containing this file. Everything is bundled inside it: fonts with a redistributable license (`resources/fonts/`; Thmanyah and ZIAN are not bundled, see below), the motion runtime (`resources/engine/nm-runtime/`), the `anatomy` isometric engine (`resources/engine/anatomy/`), the layout presets the editor offers (`resources/layout-presets/`), templates (`resources/templates/`) and the Kickoff Slides Studio editor (`resources/nm-studio/nm-studio.mjs`).
 

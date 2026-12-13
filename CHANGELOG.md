@@ -6,11 +6,16 @@ All notable changes to Kickoff Slides, newest first. Every set of changes raises
 
 | Version | Date | Highlights |
 | :--- | :--- | :--- |
+| [0.0.6](#006) | 2026-12-13 | Control bar fits phones with any system font. |
 | [0.0.5](#005) | 2026-12-13 | PowerPoint button in every deck, author links, bar on small screens. |
 | [0.0.4](#004) | 2026-12-13 | Editable PowerPoint, A4 exams, any page size. |
 | [0.0.3](#003) | 2026-12-09 | English documentation, cleaned notices. |
 | [0.0.2](#002) | 2026-12-09 | Save PDF button and P key in every deck. |
 | [0.0.1](#001) | 2026-12-06 | First release. |
+
+## 0.0.6
+
+- The control bar fits phones also when the system font is wider. The edit button is hidden there; the **E** key still works.
 
 ## 0.0.5
 

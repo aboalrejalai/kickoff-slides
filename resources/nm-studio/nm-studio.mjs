@@ -20412,7 +20412,7 @@ var USAGE = `usage:
   nm-studio notes done <deck.html> <note-id>
   nm-studio export <deck.html> --format <html|pdf|png|pptx|pptx-editable> --out <path> [--allow-remote]
   nm-studio edit <deck.html> [--port N] [--no-open]`;
-var VERSION = "0.0.5";
+var VERSION = "0.0.6";
 var UsageError = class extends Error {
 };
 function parseArgs(argv) {

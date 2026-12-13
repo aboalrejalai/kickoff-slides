@@ -6,7 +6,7 @@ The same engine builds print-ready A4 exams and worksheets from photos or text, 
 
 | | |
 | :--- | :--- |
-| Version | 0.0.5 (see [CHANGELOG](CHANGELOG.md)) |
+| Version | 0.0.6 (see [CHANGELOG](CHANGELOG.md)) |
 | Author | Mohammed Abo Alrejal ([@aboalrejalai](https://github.com/aboalrejalai)) |
 | License | MIT, see [LICENSE](LICENSE) |
 | Works with | Claude Code, Codex, OpenCode, Antigravity |

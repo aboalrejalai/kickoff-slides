@@ -249,7 +249,8 @@ html, body {
   html:not(.nm-sheet) :is(#prevBtn, #nextBtn) span { display: none; }
 }
 @media (max-width: 620px) {
-  html:not(.nm-sheet) :is(#motionModeBtn, #cameraStatusBtn, #fontToggleBtn, #nmFullBtn, #nmHelpBtn, #nmOverviewBtn) { display: none; }
+  html:not(.nm-sheet) .deck-controls { font-size: 12px; gap: 0; }
+  html:not(.nm-sheet) :is(#nmEditBtn, #motionModeBtn, #cameraStatusBtn, #fontToggleBtn, #nmFullBtn, #nmHelpBtn, #nmOverviewBtn) { display: none; }
   html:not(.nm-sheet) :is(.nm-pdf, .nm-pptx) svg { display: none; }
 }
 #slideCounter { font-variant-numeric: tabular-nums; padding: 0 6px; opacity: 0.9; direction: ltr; unicode-bidi: isolate; }
@@ -444,7 +445,9 @@ html.nm-sheet .nm-progress { display: none; }
   html.nm-sheet .nm-btn { padding: 8px 6px; }
 }
 @media (max-width: 620px) {
+  html.nm-sheet .deck-controls { font-size: 12px; gap: 0; padding: 6px; }
   html.nm-sheet .nm-btn { padding: 8px 4px; }
+  html.nm-sheet #nmEditBtn { display: none; }
   html.nm-sheet #slideCounter { padding: 0; }
   html.nm-sheet #prevBtn span, html.nm-sheet #nextBtn span { display: none; }
   html.nm-sheet #nmFullBtn, html.nm-sheet #nmHelpBtn, html.nm-sheet #nmOverviewBtn { display: none; }
