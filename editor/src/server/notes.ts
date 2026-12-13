@@ -1,3 +1,4 @@
+import { STAGE } from '../stage.ts';
 import { randomUUID } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
@@ -69,8 +70,8 @@ function validateCreate(input: CreateNoteInput): { text: string; target: AgentNo
   if (!target || !validSlide(target.slide)) throw new NotesError('bad-note-target', 'note target requires a positive slide number');
   if (target.kind === 'area') {
     const { x, y, width, height } = target.rect ?? {} as AreaNoteTarget['rect'];
-    if (![x, y, width, height].every(Number.isFinite) || x < 0 || y < 0 || width <= 0 || height <= 0 || x + width > 1920 || y + height > 1080) {
-      throw new NotesError('bad-note-target', 'area rectangle must be finite, positive and within the 1920 by 1080 stage');
+    if (![x, y, width, height].every(Number.isFinite) || x < 0 || y < 0 || width <= 0 || height <= 0 || x + width > STAGE.w + 1 || y + height > STAGE.h + 1) {
+      throw new NotesError('bad-note-target', `area rectangle must be finite, positive and within the ${Math.round(STAGE.w)} by ${Math.round(STAGE.h)} stage`);
     }
   } else if (target.kind === 'element') {
     if (typeof target.key !== 'string' || !target.key || typeof target.tag !== 'string' || !target.tag || typeof target.role !== 'string' || !target.role || !Array.isArray(target.classes) || !target.classes.every((x) => typeof x === 'string')) {

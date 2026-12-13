@@ -6,6 +6,8 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { addSlideFromPreset, deleteSlide, duplicateSlide, goToSlide, moveSlide } from './actions.ts';
 import { api, thumbnailUrl } from './api.ts';
 import { onPreviewChange } from './events.ts';
+import { STAGE_H, STAGE_W } from './preview.tsx';
+import { STAGE } from '../stage.ts';
 import { Icon } from './icons.tsx';
 import { currentSlide, fihrisCompact, slideCount, slideTitle, t } from './state.ts';
 import { nextBatch, type ThumbState } from './thumb-schedule.ts';
@@ -17,7 +19,8 @@ import type { LayoutPreset } from './types.ts';
 // current slide has one live thumbnail and the remaining entries are title tiles.
 const SLOTS = 1;
 const THUMB_W = 172;
-const SCALE = THUMB_W / 1920;
+const THUMB_H = 96.75;
+const SCALE = Math.min(THUMB_W / STAGE_W, THUMB_H / STAGE_H);
 
 const states = signal<ThumbState[]>([]);
 const frames = new Map<number, HTMLIFrameElement>();
@@ -182,9 +185,10 @@ export function Fihris() {
       <div class="tiles" ref={list} onKeyDown={onKey}>
         {Array.from({ length: n }, (_, i) => <Tile key={i} i={i} observer={observer.current} />)}
       </div>
-      <button type="button" class="add raised-s" onClick={() => setPicker(!picker)} aria-expanded={picker} title={s.addSlide} aria-label={s.addSlide} data-testid="add-slide">
+      {/* the presets are 1920x1080 slides; an exam page is added by duplicating one */}
+      {!STAGE.sheet && <button type="button" class="add raised-s" onClick={() => setPicker(!picker)} aria-expanded={picker} title={s.addSlide} aria-label={s.addSlide} data-testid="add-slide">
         <Icon name="plus" />
-      </button>
+      </button>}
       <div class="slide-actions" role="group" aria-label={s.fihrisLabel}>
         <button type="button" title={s.moveSlideBefore} aria-label={s.moveSlideBefore} onClick={() => void moveSlide(-1)}><Icon name="chevronUp" /></button>
         <button type="button" title={s.moveSlideAfter} aria-label={s.moveSlideAfter} onClick={() => void moveSlide(1)}><Icon name="chevronDown" /></button>

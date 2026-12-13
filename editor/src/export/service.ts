@@ -1,5 +1,6 @@
 // Format-neutral export orchestration. One immutable source snapshot in, one downloadable artifact out. Nothing here
 // writes to the deck directory: the capture document and Chrome profiles live in a private temp directory.
+import { stageOf } from '../stage.ts';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { basename, extname, join } from 'node:path';
@@ -140,6 +141,7 @@ export class ExportService {
       });
       const deck = createPptx({
         editable,
+        stage: stageOf(source),
         slides: numbers.map((n) => ({
           png: pngs.get(n)!,
           texts: boxes.filter((box) => box.slide === n).flatMap((box): PptxText[] => {

@@ -9,7 +9,7 @@
   var NM = window.NM;
   if (!NM || !NM.registerAct) { console.warn('[nm-focus] load nm-deck.js first'); return; }
 
-  var W = 1920, H = 1080, M = 48, SVGNS = 'http://www.w3.org/2000/svg';
+  var STG = (window.NM && NM.stage) || { w: 1920, h: 1080 }, W = STG.w, H = STG.h, M = STG.sheet ? 24 : 48, SVGNS = 'http://www.w3.org/2000/svg';
   var GEO = ['x', 'y', 'width', 'height', 'rx', 'ry'];
   var FE = {
     standard: 'cubic-bezier(.2,0,0,1)', emphasized: 'cubic-bezier(.3,0,0,1)', enter: 'cubic-bezier(0,0,0,1)',

@@ -1,3 +1,4 @@
+import { STAGE } from '../stage.ts';
 import { detectAnchor, moveClasses, resizeClasses, unsupportedReason, type Handle } from '../engine/class-algebra.ts';
 
 export interface ManipulationRect { x: number; y: number; width: number; height: number }
@@ -38,9 +39,9 @@ function shifted(r: ManipulationRect, dx: number, dy: number): ManipulationRect 
 }
 
 function axisSnap(moving: ManipulationRect, others: ManipulationRect[], axis: 'x' | 'y', threshold: number): { adjust: number; guide?: Guide } {
-  const stage = axis === 'x' ? [0, 960, 1920] : [0, 540, 1080];
+  const stage = axis === 'x' ? [0, STAGE.w / 2, STAGE.w] : [0, STAGE.h / 2, STAGE.h];
   const candidates = [
-    ...stage.map((at) => ({ at, span: axis === 'x' ? [0, 1080] : [0, 1920] })),
+    ...stage.map((at) => ({ at, span: axis === 'x' ? [0, STAGE.h] : [0, STAGE.w] })),
     ...others.flatMap((r) => points(r, axis).map((at) => ({
       at,
       span: axis === 'x' ? [Math.min(moving.y, r.y), Math.max(moving.y + moving.height, r.y + r.height)]

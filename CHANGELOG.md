@@ -6,9 +6,18 @@ All notable changes to Kickoff Slides, newest first. Every set of changes raises
 
 | Version | Date | Highlights |
 | :--- | :--- | :--- |
+| [0.0.4](#004) | 2026-12-13 | Editable PowerPoint, A4 exams, any page size. |
 | [0.0.3](#003) | 2026-12-09 | English documentation, cleaned notices. |
 | [0.0.2](#002) | 2026-12-09 | Save PDF button and P key in every deck. |
 | [0.0.1](#001) | 2026-12-06 | First release. |
+
+## 0.0.4
+
+- PowerPoint button: downloads an editable file from the open page, with text, tables, shapes and equations as real objects, embedded fonts and Morph. Each spotlight, pin or detail step becomes its own slide.
+- Exams and worksheets: photos or text become print-ready A4 pages with real math and vector figures (`references/exams.md`).
+- Page sizes: A4 portrait, A4 landscape, and any size in pixels (story, square, 4:3), on screen, in the PDF and in PowerPoint. The Studio editor follows the page size too.
+- `scripts/build.py`: finishes a deck or exam as one offline file with both downloads inside; `--pack` does it for an existing deck without changing it.
+- Save PDF downloads the ready file in one click when the deck was finished with `build.py`, and prints the live page after an edit.
 
 ## 0.0.3
 

@@ -192,7 +192,7 @@ export function inspectDeck(doc: SourceDoc): DeckInfo {
     fonts.some((f) => /thmanyah|komission/i.test(f.family));
   const kind = slideNodes.length === 0 ? 'generic' : markers ? 'kickoff' : 'preset-deck';
   const titleOf = (s: SourceNode): string | null => {
-    const h = doc.nodes.find((n) => /^h[1-3]$/.test(n.tag) && isWithin(doc, n.id, s.id));
+    const h = doc.nodes.find((n) => (/^h[1-3]$/.test(n.tag) || classList(n).includes('section-title')) && isWithin(doc, n.id, s.id));
     if (!h) return null;
     try {
       return visibleText(doc, h.id).replace(/\n/g, ' ') || null;

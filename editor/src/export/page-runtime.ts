@@ -2,7 +2,9 @@
 // (from the URL hash) or all slides, and, for the probe hash, write the measured text boxes into the DOM so the driver
 // can read them from --dump-dom. The deck source is never changed; this exists only in the temporary capture file.
 
-export const CAPTURE_CSS = `
+import { SLIDE_STAGE, stageOf, type Stage } from '../stage.ts';
+
+export const captureCss = (stage: Stage = SLIDE_STAGE): string => `
 *,*::before,*::after{transition:none!important;animation-delay:0s!important;animation-duration:.001s!important;animation-iteration-count:1!important;caret-color:transparent!important}
 .reveal,[data-entrance]{opacity:1!important;transform:none!important}
 .deck-controls,#counter,.deck-hud,.deck-progress,.nm-export-hide{display:none!important}
@@ -10,12 +12,12 @@ html.nm-export-single .slide:not(.active){visibility:hidden!important;opacity:0!
 html.nm-export-single .slide.active{visibility:visible!important;opacity:1!important}
 html.nm-export-notext .slide *:not(svg):not(svg *){color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}
 html.nm-export-notext .slide svg text,html.nm-export-notext .slide svg tspan{fill:transparent!important;stroke:none!important}
-@page{size:1920px 1080px;margin:0}
+@page{size:${stage.sheet ? 'A4 portrait' : `${stage.w}px ${stage.h}px`};margin:0}
 @media print{
-  html,body{width:1920px!important;height:auto!important;margin:0!important;overflow:visible!important;background:none!important}
+  html,body{width:${stage.w}px!important;height:auto!important;margin:0!important;overflow:visible!important;background:none!important}
   .deck-viewport{position:static!important;width:auto!important;height:auto!important;overflow:visible!important}
   .deck-stage{position:static!important;width:auto!important;height:auto!important;transform:none!important}
-  .slide{position:relative!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px!important;height:1080px!important;break-after:page;page-break-after:always;break-inside:avoid}
+  .slide{position:relative!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:${stage.w}px!important;height:${stage.h}px!important;break-after:page;page-break-after:always;break-inside:avoid}
   .slide:last-of-type{break-after:auto;page-break-after:auto}
 }`.trim();
 
@@ -88,6 +90,6 @@ export const CAPTURE_JS = String.raw`
 
 /** Append the capture runtime to a self-contained deck document. */
 export function withCaptureRuntime(html: string): string {
-  const tail = `<style id="nm-export-css">${CAPTURE_CSS}</style><script id="nm-export-js">${CAPTURE_JS.replace(/<\/script/gi, '<\\/script')}</script>`;
+  const tail = `<style id="nm-export-css">${captureCss(stageOf(html))}</style><script id="nm-export-js">${CAPTURE_JS.replace(/<\/script/gi, '<\\/script')}</script>`;
   return /<\/body\s*>/i.test(html) ? html.replace(/<\/body\s*>(?![\s\S]*<\/body\s*>)/i, () => `${tail}</body>`) : `${html}${tail}`;
 }

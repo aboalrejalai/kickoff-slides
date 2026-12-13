@@ -2,6 +2,7 @@
 // layer that turns pointer input into hit tests through __nm.hitLocal, and the overlay layer (hover box, selection
 // box with its role tag) drawn in this document, never inside the deck.
 import { useEffect, useRef, useState } from 'preact/hooks';
+import { STAGE, parseStage, setStage } from '../stage.ts';
 import { commitGesture, goToSlide, select } from './actions.ts';
 import { attachFrame, editLayer, elementByKey, stageRect } from './frame.ts';
 import { digits } from './i18n.ts';
@@ -12,8 +13,10 @@ import { areaTargeting, currentSlide, fitZoom, hover, lang, layoutTick, noteArea
 import type { Handle } from '../engine/class-algebra.ts';
 import { beginTextSession, finishTextSession } from './text-session.ts';
 
-export const STAGE_W = 1920;
-export const STAGE_H = 1080;
+// Read at load from the shell page (see server.ts), before anything is measured.
+if (typeof document !== 'undefined') setStage(parseStage(document.getElementById('app')?.dataset.stage));
+export const STAGE_W = STAGE.w;
+export const STAGE_H = STAGE.h;
 /** Breathing room between the slide and the well's edge at fit zoom. */
 export const WELL_PAD = 64;
 

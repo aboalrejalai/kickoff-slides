@@ -15,6 +15,12 @@ import { buildPreview } from './preview.ts';
 import { checkRequest, checkToken, cookieName, resolveUnder } from './security.ts';
 import { HttpError, Session, type OpsRequest } from './session.ts';
 import { watchDeck } from './watch.ts';
+import { STAGE, setStage, stageOf } from '../stage.ts';
+
+/** Tell the shell page how big the document's stage is (the UI reads it before its first layout). */
+const withStage = (shell: string): string => shell
+  .replace('<div id="app">', `<div id="app" data-stage="${STAGE.sheet ? 'A4' : `${STAGE.w}x${STAGE.h}`}">`)
+  .replace('</head>', `<style>:root{--stage-w:${STAGE.w}px;--stage-h:${STAGE.h}px;--stage-ratio:${STAGE.w / STAGE.h}}</style>\n</head>`);
 import { saveUploadedImage, UploadError } from './uploads.ts';
 import { AgentProposalStore, type AgentProposal, type AgentRunners } from './agent-proposals.ts';
 import { createLocalAgentRunners } from './local-agent-runner.ts';
@@ -124,6 +130,7 @@ export async function startEditorServer(opts: ServerOptions): Promise<RunningSer
   const deckPath = await realpath(resolve(opts.deckPath));
   const root = dirname(deckPath);
   const session = await Session.open(deckPath);
+  setStage(stageOf(session.snapshot().doc.text));
   const notes = await NotesStore.open(deckPath);
   const proposals = new AgentProposalStore(opts.agentRunners ?? createLocalAgentRunners());
   const exportJobs = new ExportJobs(new ExportService(opts.exportDriver ?? createChromiumDriver()));
@@ -181,7 +188,7 @@ export async function startEditorServer(opts: ServerOptions): Promise<RunningSer
     if (method === 'GET' && (path === '/' || path === '/index.html')) {
       if (!authed(req, res, url)) return;
       setCookie(res);
-      return send(res, 200, await shellHtml(), TYPES['.html'], { 'content-security-policy': "frame-ancestors 'self'" });
+      return send(res, 200, withStage(await shellHtml()), TYPES['.html'], { 'content-security-policy': "frame-ancestors 'self'" });
     }
     if (method === 'GET' && (path === '/preview' || path === '/thumbnail')) {
       if (!authed(req, res, url)) return;

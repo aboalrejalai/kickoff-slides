@@ -229,7 +229,7 @@ def cmd_install(args: argparse.Namespace) -> int:
     opencode_cmd_dir.mkdir(parents=True, exist_ok=True)
     cmd_payload = (
         '---\n'
-        'description: "Transforms research papers, technical articles, or complex topics into Arabic story-driven explanations and ambitious, motion-graphic-rich HTML presentations (1920x1080 fixed stage) with upfront style previews, anatomy isometric figures (static/animated), Thmanyah Display + KOMission typography, smooth Morph + Camera Zoom transitions, zero emojis, and live SVG motion graphics."\n'
+        'description: "Transforms research papers, technical articles, or complex topics into Arabic story-driven explanations and ambitious, motion-graphic-rich HTML presentations (1920x1080 fixed stage) with upfront style previews, anatomy isometric figures (static/animated), Thmanyah Display + KOMission typography, smooth Morph + Camera Zoom transitions, zero emojis, and live SVG motion graphics. Also turns photos or text of an exam or worksheet into print-ready A4 pages, with PDF and editable PowerPoint downloads."\n'
         'agent: build\n'
         '---\n'
         'Call skill({ name: "kickoff-slides" }) and follow its workflow phases (Phase 1 optional explanation, Phase 2 upfront content analysis + anatomy proposal + 3 browser style previews, Phase 3 full 1920x1080 Arabic motion deck build, Phase 4 automated audit) to handle $ARGUMENTS.\n'

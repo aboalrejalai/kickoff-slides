@@ -1,8 +1,9 @@
 // Headless Chrome/Chromium behind a small driver interface. The production driver launches a discovered executable
 // without a shell; every path is its own argv entry. Tests inject the process runner or the whole driver.
+import { SLIDE_STAGE, stageOf, type Stage } from '../stage.ts';
 import { spawn, type ChildProcess } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
-import { mkdtemp, rm, stat } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, stat } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -101,12 +102,15 @@ export interface ChromiumOptions {
 
 export const GEOMETRY_MARKER = 'nm-geometry';
 
+/** Stage size of the capture file; the default when it cannot be read (a driver under test). */
+const stageFrom = (file: string): Promise<Stage> => readFile(file, 'utf8').then(stageOf, () => ({ ...SLIDE_STAGE }));
+
 /** Shared browser flags. The profile directory is private to one launch and removed afterwards. */
-export function chromeArgs(profile: string, extra: string[], url: string): string[] {
+export function chromeArgs(profile: string, extra: string[], url: string, stage: Pick<Stage, 'w' | 'h'> = SLIDE_STAGE): string[] {
   return [
     '--headless', '--disable-gpu', '--hide-scrollbars', '--mute-audio', '--no-first-run', '--no-default-browser-check',
     '--disable-extensions', '--disable-background-networking', '--disable-sync', '--disable-component-update',
-    '--force-device-scale-factor=1', '--window-size=1920,1080', '--font-render-hinting=none',
+    '--force-device-scale-factor=1', `--window-size=${Math.ceil(stage.w)},${Math.ceil(stage.h)}`, '--font-render-hinting=none',
     '--virtual-time-budget=6000', '--run-all-compositor-stages-before-draw',
     `--user-data-dir=${profile}`, ...extra, url,
   ];
@@ -125,12 +129,12 @@ export function createChromiumDriver(options: ChromiumOptions = {}): CaptureDriv
     return found;
   };
 
-  const launch = async (extra: string[], url: string): Promise<RunResult> => {
+  const launch = async (extra: string[], url: string, stage?: Stage): Promise<RunResult> => {
     if (closed) throw new ChromiumError('launch-failed', 'The export service is closed.');
     const exe = executable();
     const profile = await mkdtemp(join(tmpRoot, 'nm-export-profile-'));
     try {
-      const result = await run(exe, chromeArgs(profile, extra, url), { timeoutMs });
+      const result = await run(exe, chromeArgs(profile, extra, url, stage), { timeoutMs });
       if (result.timedOut) throw new ChromiumError('timeout', `Chrome did not finish within ${Math.round(timeoutMs / 1000)} seconds.`);
       if (result.code !== 0) throw new ChromiumError('launch-failed', `Chrome exited with code ${result.code}: ${result.stderr.trim().split('\n').slice(-3).join(' ')}`);
       return result;
@@ -150,11 +154,11 @@ export function createChromiumDriver(options: ChromiumOptions = {}): CaptureDriv
       await expectFile(out);
     },
     async png(htmlFile, hash, out) {
-      await launch([`--screenshot=${out}`], `${pathToFileURL(htmlFile).href}#${hash}`);
+      await launch([`--screenshot=${out}`], `${pathToFileURL(htmlFile).href}#${hash}`, await stageFrom(htmlFile));
       await expectFile(out);
     },
     async geometry(htmlFile) {
-      const result = await launch(['--dump-dom'], `${pathToFileURL(htmlFile).href}#nm-probe`);
+      const result = await launch(['--dump-dom'], `${pathToFileURL(htmlFile).href}#nm-probe`, await stageFrom(htmlFile));
       const dom = result.stdout.toString('utf8');
       const match = new RegExp(`<script type="application/json" id="${GEOMETRY_MARKER}">([\\s\\S]*?)</script>`).exec(dom);
       if (!match) throw new ChromiumError('no-output', 'The text probe returned nothing.');

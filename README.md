@@ -2,9 +2,11 @@
 
 Cinematic 1920x1080 HTML presentations, written by an AI agent from a plan. You describe the story and the content; the bundled runtime handles every transition, step, morph, camera move, diagram and chart through `data-*` attributes, with no hand-written JavaScript. Arabic (right to left) and English decks are both first-class.
 
+The same engine builds print-ready A4 exams and worksheets from photos or text, and every file can carry its own one-click PDF and an editable PowerPoint download.
+
 | | |
 | :--- | :--- |
-| Version | 0.0.3 (see [CHANGELOG](CHANGELOG.md)) |
+| Version | 0.0.4 (see [CHANGELOG](CHANGELOG.md)) |
 | Author | Mohammed Abo Alrejal ([@aboalrejalai](https://github.com/aboalrejalai)) |
 | License | MIT, see [LICENSE](LICENSE) |
 | Works with | Claude Code, Codex, OpenCode, Antigravity |
@@ -41,6 +43,18 @@ In a finished deck:
 | E | Edit text in place |
 | ? | Shortcut list |
 
+### Exams and worksheets
+
+Send a photo, a scan or the text: "Use kickoff-slides to type up this exam". You get one HTML file with A4 pages, equations as real math and figures redrawn as vector drawings. It works offline, and its bar saves the PDF or PowerPoint. `assets/example-exam.html` is a complete example.
+
+### PowerPoint
+
+Files finished with `scripts/build.py` have a **PowerPoint** button. It writes the file from the open page, edits included: text, tables, shapes and equations stay editable, shared elements move with Morph, and each spotlight or pin becomes its own slide. Charts arrive as shapes without a data sheet, and blur becomes plain dimming. `build.py deck.html --pack out.html` gives an existing deck the same buttons without changing it.
+
+### Page sizes
+
+`1920x1080`, `A4`, `A4 landscape`, or any `WxH` in pixels (story, square, 4:3), the same on screen, in the PDF and in PowerPoint.
+
 ### Save as PDF
 
 Every deck has a **Save PDF** button in the control bar (or press **P**). It shows all slides with every step revealed, one 1920x1080 page per slide, and opens the print dialog; choose "Save as PDF". The deck returns to the current slide afterwards. Adding `?nm-print` to the deck URL gives the same print layout.
@@ -56,13 +70,15 @@ Every deck has a **Save PDF** button in the control bar (or press **P**). It sho
 | Images | Generated images, or open-license web images cropped around their focus, colour-matched and credited automatically |
 | Plan and checks | `plan-lint`, `scaffold` from the plan, `audit-deck` and a headless Chrome `check` (overflow, clipped text, contrast, fonts, density) |
 | Kickoff Slides Studio | A local visual editor for manual edits and pinned notes for the agent |
+| Exam pages (`references/exams.md`) | A4 components for questions, options, figures and answer space, with a layout check that names clipped pages |
+| PowerPoint and PDF (`scripts/build.py`) | One self-contained file with both downloads inside |
 | Showcase (`examples/showcase/`) | A 14-slide deck that uses every feature and passes every check |
 
 ## Requirements
 
 - Python 3.10 or newer (standard library only).
 - Node.js 20 or newer (for `anatomy` figures, the headless check and the editor).
-- Google Chrome (for `check`).
+- Google Chrome (for `check` and `build.py`).
 
 ## Commands
 
@@ -77,6 +93,8 @@ python3 scripts/deck_helper.py check --html-path /path/to/project/deck.html --sh
 python3 scripts/image_fetch.py auto --query "container port crane" --slot 1100x900 --name port --project /path/to/project
 python3 scripts/deck_helper.py edit --html-path /path/to/project/deck.html
 python3 scripts/deck_helper.py notes list --html-path /path/to/project/deck.html
+python3 scripts/build.py /path/to/exam.html --shots /path/to/shots
+python3 scripts/build.py /path/to/deck.html --pack /path/to/one-file.html
 python3 scripts/deck_helper.py uninstall
 ```
 

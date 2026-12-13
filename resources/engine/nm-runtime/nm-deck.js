@@ -11,9 +11,29 @@
   /* ------------------------------------------------------------------------
      0. Environment, config, global namespace
      ------------------------------------------------------------------------ */
-  var W = 1920, H = 1080;
+  // Stage size from <meta name="nm-stage">: "1920x1080" (slides, the default), "WxH" in CSS px, "A4" or "A4 landscape":
+  // a sheet of 210 x 297 mm (or 297 x 210) in CSS px, so mm and pt on the page print at their real size.
+  var W = 1920, H = 1080, SHEET = false;
+  (function () {
+    var m = document.querySelector('meta[name="nm-stage"]');
+    var v = ((m && m.getAttribute('content')) || '').trim(), x = /^(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)$/i.exec(v);
+    var a4 = /^a4(?:\s+(portrait|landscape))?$/i.exec(v), wide = a4 && /landscape/i.test(a4[1] || '');
+    if (a4) { SHEET = true; W = (wide ? 297 : 210) * 96 / 25.4; H = (wide ? 210 : 297) * 96 / 25.4; }
+    else if (x) { W = parseFloat(x[1]); H = parseFloat(x[2]); }
+    var root = document.documentElement;
+    root.style.setProperty('--nm-w', W + 'px');
+    root.style.setProperty('--nm-h', H + 'px');
+    if (SHEET) root.classList.add('nm-sheet');
+    if (SHEET || W !== 1920 || H !== 1080) {
+      var st = document.createElement('style');
+      st.id = 'nmPageSize';
+      st.textContent = '@page{size:' + (SHEET ? (wide ? 'A4 landscape' : 'A4 portrait') : W + 'px ' + H + 'px') + ';margin:0}';
+      (document.body || document.head).appendChild(st); // after nm-deck.css, whose @page it overrides
+    }
+  })();
   var params = new URLSearchParams(location.search);
   var PRINT = params.has('nm-print');
+  var BARE = params.has('nm-bare'); // the stage alone at 1:1, top left, no controls (screenshots)
   var reduceMQ = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   var speedParam = params.has('nm-speed') ? parseFloat(params.get('nm-speed')) : 1;
   var CONFIG = window.NM_CONFIG || {};
@@ -21,6 +41,7 @@
   var NM = window.NM = window.NM || {};
   var queuedPlugins = Array.isArray(NM._queue) ? NM._queue.slice() : [];
   NM.version = 2;
+  NM.stage = { w: W, h: H, sheet: SHEET };
   NM.speed = (!isFinite(speedParam) || speedParam < 0) ? 1 : speedParam;
   if (reduceMQ.matches || PRINT) NM.speed = 0;
 
@@ -240,6 +261,7 @@
     rtl = dirAttr !== 'ltr';
     var langAttr = (document.documentElement.getAttribute('lang') || document.body.getAttribute('lang') || '').toLowerCase();
     T = rtl || /^ar\b/.test(langAttr) ? UI_TEXT.ar : UI_TEXT.en;
+    if (SHEET) T = Object.assign({}, T, T.sheet);
     MODE_LABEL = T.modes;
 
     slides = $$(':scope > .slide', stage);
@@ -255,6 +277,7 @@
       SS.set(s, { all: [], steps: [], index: 0, active: [], released: false, cam: { tx: 0, ty: 0, k: 1 }, dimmed: [], rig: rig });
     });
 
+    if (SHEET && slides.length) slides[slides.length - 1].classList.add('nm-last');
     overlayLayer = document.getElementById('nmOverlayLayer');
     if (!overlayLayer) { overlayLayer = el('div', 'nm-layer'); overlayLayer.id = 'nmOverlayLayer'; stage.appendChild(overlayLayer); }
     ghostLayer = document.getElementById('nmGhostLayer');
@@ -265,9 +288,33 @@
   function fit() {
     if (PRINT) { stage.style.transform = ''; return; }
     var vw = window.innerWidth, vh = window.innerHeight;
+    if (SHEET) {
+      // a window of exactly one sheet is a screenshot or the Studio's preview: the page alone, at 1:1
+      var bare = BARE || (Math.abs(vw - W) < 2 && Math.abs(vh - H) < 2);
+      document.documentElement.classList.toggle('nm-bare', bare);
+      if (bare) stage.style.transform = 'none'; else fitSheet(vw, vh);
+      return;
+    }
     var s = Math.min(vw / W, vh / H);
     var x = (vw - W * s) / 2, y = (vh - H * s) / 2;
     stage.style.transform = 'translate(' + px(x) + ', ' + px(y) + ') scale(' + s + ')';
+  }
+  // Sheets keep the control bar visible, so the page fits above it. Z (or the zoom button) switches to a large,
+  // scrollable view of the page for reading and editing.
+  var sheetZoom = false, SHEET_BAR = 70;
+  function fitSheet(vw, vh) {
+    var room = vh - SHEET_BAR, whole = Math.min((vw - 24) / W, (room - 24) / H);
+    var s = sheetZoom ? Math.max(whole, Math.min((vw - 24) / W, 1.5)) : whole;
+    var y = sheetZoom ? 12 : Math.max(12, (room - H * s) / 2);
+    stage.style.transform = 'translate(' + px((vw - W * s) / 2) + ', ' + px(y) + ') scale(' + s + ')';
+    viewport.classList.toggle('nm-scroll', sheetZoom);
+  }
+  function toggleSheetZoom(force) {
+    sheetZoom = force != null ? force : !sheetZoom;
+    var b = document.getElementById('sheetZoomBtn');
+    if (b) b.setAttribute('aria-pressed', sheetZoom ? 'true' : 'false');
+    viewport.scrollTop = 0;
+    fit();
   }
   function S(slide) { return SS.get(slide); }
   function rigOf(slide) { return S(slide).rig; }
@@ -1869,7 +1916,8 @@
     full: '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
     help: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>',
     edit: '<svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
-    pdf: '<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>'
+    pdf: '<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+    pptx: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4M8 21h8M10 13V8h2.5a1.75 1.75 0 0 1 0 3.5H10"/></svg>'
   };
   var MODE_ORDER = ['morph-and-zoom', 'morph-only', 'classic'];
   // Chrome strings in the deck's language: Arabic for lang="ar" (and any RTL deck), English otherwise.
@@ -1877,17 +1925,25 @@
     ar: {
       modes: { 'morph-and-zoom': 'الحركة: تحويل وتقريب بالأسهم', 'morph-only': 'الحركة: تحويل فقط (التقريب بالنقر)', 'classic': 'الحركة: انتقال كلاسيكي' },
       nav: 'التحكم في الشرائح', prev: 'السابق', next: 'التالي', camera: 'الكاميرا (Z)', cameraOverview: 'الكاميرا: نظرة عامة', motion: 'نمط الحركة',
-      font: 'الخط', overview: 'نظرة شاملة (O)', edit: 'تعديل النصوص (E)', full: 'ملء الشاشة (F)', pdf: 'حفظ PDF (P)', pdfLabel: 'حفظ PDF', keys: 'اختصارات المفاتيح (?)', keysTitle: 'اختصارات المفاتيح',
+      font: 'الخط', overview: 'نظرة شاملة (O)', edit: 'تعديل النصوص (E)', full: 'ملء الشاشة (F)', pdf: 'حفظ PDF (P)', pdfLabel: 'حفظ PDF', pptx: 'تحميل PowerPoint قابل للتعديل', pptxLabel: 'PowerPoint', pptxBusy: 'يجهّز الملف…', keys: 'اختصارات المفاتيح (?)', keysTitle: 'اختصارات المفاتيح',
       help: ['الخطوة أو الشريحة التالية', 'الخطوة أو الشريحة السابقة', 'تخطي الخطوات', 'الشريحة الأولى أو الأخيرة', 'نظرة شاملة على الشرائح',
         'تقريب الكاميرا أو إلغاؤه', 'إلغاء التقريب أو الإغلاق', 'ملء الشاشة', 'شاشة سوداء', 'تعديل النصوص مباشرة', 'هذه القائمة'],
+      sheet: {
+        nav: 'أدوات الاختبار', prev: 'السابقة', next: 'التالية', sheetZoom: 'تكبير الصفحة (Z)', overview: 'كل الصفحات (O)', overviewGrid: 'كل الصفحات', pdf: 'حفظ PDF للطباعة (P)',
+        help: ['الصفحة التالية', 'الصفحة السابقة', '', 'الصفحة الأولى أو الأخيرة', 'كل الصفحات', 'تكبير الصفحة أو إرجاعها', 'إغلاق', 'ملء الشاشة', '', 'تعديل النصوص مباشرة', 'هذه القائمة']
+      },
       editBadge: 'وضع التعديل: اضغط E للخروج', section: 'قسم ', zoom: 'تقريب ', step: 'الخطوة ', steps: 'الخطوات: ', sections: ' أقسام', overviewGrid: 'نظرة شاملة على الشرائح'
     },
     en: {
       modes: { 'morph-and-zoom': 'Motion: morph and zoom with the arrows', 'morph-only': 'Motion: morph only (zoom on click)', 'classic': 'Motion: classic transitions' },
       nav: 'Slide controls', prev: 'Previous', next: 'Next', camera: 'Camera (Z)', cameraOverview: 'Camera: overview', motion: 'Motion mode',
-      font: 'Font', overview: 'Overview (O)', edit: 'Edit text (E)', full: 'Full screen (F)', pdf: 'Save PDF (P)', pdfLabel: 'Save PDF', keys: 'Keyboard shortcuts (?)', keysTitle: 'Keyboard shortcuts',
+      font: 'Font', overview: 'Overview (O)', edit: 'Edit text (E)', full: 'Full screen (F)', pdf: 'Save PDF (P)', pdfLabel: 'Save PDF', pptx: 'Download an editable PowerPoint', pptxLabel: 'PowerPoint', pptxBusy: 'Preparing…', keys: 'Keyboard shortcuts (?)', keysTitle: 'Keyboard shortcuts',
       help: ['Next step or slide', 'Previous step or slide', 'Skip steps', 'First or last slide', 'Overview of all slides',
         'Zoom the camera in or out', 'Release zoom or close', 'Full screen', 'Black screen', 'Edit text in place', 'This list'],
+      sheet: {
+        nav: 'Exam tools', prev: 'Previous', next: 'Next', sheetZoom: 'Enlarge the page (Z)', overview: 'All pages (O)', overviewGrid: 'All pages', pdf: 'Save PDF for printing (P)',
+        help: ['Next page', 'Previous page', '', 'First or last page', 'All pages', 'Enlarge the page or fit it', 'Close', 'Full screen', '', 'Edit text in place', 'This list']
+      },
       editBadge: 'Edit mode: press E to leave', section: 'Section ', zoom: 'Zoom ', step: 'Step ', steps: 'Steps: ', sections: ' sections', overviewGrid: 'Overview of all slides'
     }
   };
@@ -1920,7 +1976,8 @@
       var mode = btn('motionModeBtn', '', ICON.motion, null, T.motion);
       mode.insertAdjacentHTML('beforeend', '<span id="motionModeLabel"></span>');
       nav.appendChild(prevB); nav.appendChild(counter); nav.appendChild(nextB);
-      nav.appendChild(el('span', 'nm-sep')); nav.appendChild(cam); nav.appendChild(mode);
+      if (SHEET) { nav.appendChild(el('span', 'nm-sep')); nav.appendChild(btn('sheetZoomBtn', 'nm-icon', ICON.zoom, null, T.sheetZoom)); }
+      else { nav.appendChild(el('span', 'nm-sep')); nav.appendChild(cam); nav.appendChild(mode); }
       if (fontModes().length) {
         var fb = btn('fontToggleBtn', '', ICON.font, null, T.font);
         fb.insertAdjacentHTML('beforeend', '<span id="fontModeLabel"></span>');
@@ -1928,6 +1985,7 @@
       }
       nav.appendChild(el('span', 'nm-sep'));
       nav.appendChild(btn('nmPdfBtn', 'nm-pdf', ICON.pdf, T.pdfLabel, T.pdf));
+      if (NM.pptx) nav.appendChild(btn('nmPptxBtn', 'nm-pptx', ICON.pptx, T.pptxLabel, T.pptx));
       nav.appendChild(el('span', 'nm-sep'));
       nav.appendChild(btn('nmOverviewBtn', 'nm-icon', ICON.grid, null, T.overview));
       nav.appendChild(btn('nmEditBtn', 'nm-icon', ICON.edit, null, T.edit));
@@ -1942,6 +2000,7 @@
     bind('prevBtn', function () { prev(); });
     bind('nextBtn', function () { next(); });
     bind('cameraStatusBtn', function () { resetZoomOrStep(); });
+    bind('sheetZoomBtn', function () { toggleSheetZoom(); });
     bind('motionModeBtn', function () { cycleMotionMode(); });
     bind('fontToggleBtn', function () { cycleFontMode(); });
     bind('nmOverviewBtn', function () { toggleOverview(); });
@@ -1949,6 +2008,7 @@
     bind('nmFullBtn', function () { toggleFullscreen(); });
     bind('nmHelpBtn', function () { toggleHelp(); });
     bind('nmPdfBtn', function () { savePdf(); });
+    bind('nmPptxBtn', function () { savePptx(); });
 
     var prog = document.querySelector('.nm-progress');
     if (!prog) { prog = el('div', 'nm-progress', '<i></i>'); body.appendChild(prog); }
@@ -1957,16 +2017,16 @@
     help.innerHTML = '<div class="nm-help-card" role="dialog" aria-label="' + T.keysTitle + '"><h2>' + T.keysTitle + '</h2><dl>' +
       [['<kbd>' + fwd + '</kbd> <kbd>Space</kbd> <kbd>PgDn</kbd>', T.help[0]],
        ['<kbd>' + back + '</kbd> <kbd>PgUp</kbd>', T.help[1]],
-       ['<kbd>Shift</kbd> + <kbd>&larr;</kbd> <kbd>&rarr;</kbd>', T.help[2]],
+       SHEET ? null : ['<kbd>Shift</kbd> + <kbd>&larr;</kbd> <kbd>&rarr;</kbd>', T.help[2]],
        ['<kbd>Home</kbd> <kbd>End</kbd>', T.help[3]],
        ['<kbd>O</kbd> <kbd>G</kbd>', T.help[4]],
        ['<kbd>Z</kbd>', T.help[5]],
        ['<kbd>Esc</kbd>', T.help[6]],
        ['<kbd>F</kbd>', T.help[7]],
        ['<kbd>P</kbd>', T.pdf],
-       ['<kbd>B</kbd>', T.help[8]],
+       SHEET ? null : ['<kbd>B</kbd>', T.help[8]],
        ['<kbd>E</kbd>', T.help[9]],
-       ['<kbd>?</kbd>', T.help[10]]].map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') +
+       ['<kbd>?</kbd>', T.help[10]]].filter(Boolean).map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') +
       '</dl></div>';
     help.addEventListener('click', function () { toggleHelp(false); });
     body.appendChild(help);
@@ -1981,7 +2041,10 @@
 
     var hideT = null;
     var show = function () { clearTimeout(hideT); nav.classList.add('show'); };
-    var hide = function () { clearTimeout(hideT); hideT = setTimeout(function () { nav.classList.remove('show'); }, 500); };
+    if (SHEET) show();
+    var hide = function () { if (SHEET) return; clearTimeout(hideT); hideT = setTimeout(function () { nav.classList.remove('show'); }, 500); };
+    // any mouse movement brings the bar back on a deck, then it leaves the slide alone again
+    if (!SHEET) window.addEventListener('mousemove', function () { show(); if (!nav.matches(':hover')) hideT = setTimeout(function () { nav.classList.remove('show'); }, 2200); });
     hot.addEventListener('mouseenter', show);
     hot.addEventListener('mouseleave', hide);
     nav.addEventListener('mouseenter', show);
@@ -2051,17 +2114,105 @@
     enterItem(slide, it, makeCtx(slide, S(slide).index, 1, false));
     updateHud();
   }
+  // Fingerprint of what the pages say and draw, without runtime or editor attributes.
+  // A deck changes itself while it plays (steps, diagrams, counting numbers), so its fingerprint is taken from the
+  // page as written, before the runtime starts; text edited here marks it as changed.
+  function hashOf(t, h) { for (var i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h; }
+  var written = SHEET ? '' : hashOf([].map.call(document.querySelectorAll('.deck-stage > .slide'), function (s) { return s.innerHTML; }).join('').replace(/\s+/g, ' '), 5381).toString(36), reworded = false;
+  NM.stageHash = function () {
+    if (!SHEET) return written + (reworded ? '-edited' : '');
+    var h = 5381;
+    slides.forEach(function (s) {
+      var c = rigOf(s).cloneNode(true);
+      $$('[contenteditable]', c).forEach(function (e) { e.removeAttribute('contenteditable'); e.removeAttribute('spellcheck'); });
+      var t = c.innerHTML.replace(/ data-nid="[^"]*"/g, '').replace(/\s+/g, ' ');
+      h = hashOf(t, h);
+    });
+    return h.toString(36);
+  };
   function toggleHelp(force) { body.classList.toggle('nm-help-open', force); }
   function toggleBlack(force) { body.classList.toggle('nm-black', force); }
   // Save as PDF: reopen the deck in print mode (all slides, all steps shown, one slide per 1920x1080 page)
   // and open the browser's print dialog there; choose «Save as PDF». After printing it returns to the slide.
+  // Built files: the PDF that build.py embedded downloads in one click. It is a snapshot, so once the page differs from
+  // it (edited here, or saved by the Studio after the last build) the print dialog opens on the live page instead.
   function savePdf() {
+    if (body.classList.contains('nm-editing')) toggleEdit(false);
+    var holder = document.getElementById('pdf-data'), b64 = holder ? holder.textContent.trim() : '';
+    var fresh = b64 && holder.getAttribute('data-of') === NM.stageHash();
+    if (SHEET && !fresh) { window.print(); return; }
+    if (fresh) {
+      var bin = atob(b64), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var a = el('a');
+      a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+      a.download = document.title + '.pdf';
+      a.hidden = true;
+      body.appendChild(a);
+      a.click();
+      return;
+    }
     var u = new URL(location.href);
     u.searchParams.set('nm-print', '');
     u.searchParams.set('nm-pdf', '1');
     u.hash = '';
     location.href = u.toString();
   }
+  // PowerPoint is written from the live page (nm-pptx.js), so edits made here are in the file.
+  function savePptx() {
+    if (!NM.pptx) return;
+    if (body.classList.contains('nm-editing')) toggleEdit(false);
+    var b = document.getElementById('nmPptxBtn'), label = b && b.querySelector('span');
+    if (b) b.disabled = true;
+    if (label) label.textContent = T.pptxBusy;
+    var done = function () { if (b) b.disabled = false; if (label) label.textContent = T.pptxLabel; };
+    setTimeout(function () { NM.pptx.download().then(done, function (e) { done(); window.console && console.error(e); window.alert(String(e && e.message || e)); }); }, 30);
+  }
+  NM.slideClone = function (slide, upto) { return thumbOf(slide, { ids: true, upto: upto }); };
+  // The steps that put something over the slide (spotlight, pins, detail panel, lens, slice): [{ index, n }]
+  NM.focusSteps = function (slide) {
+    return S(slide).steps.map(function (s, i) { return { index: i + 1, n: s.n, over: s.items.some(function (it) { return isTransient(it.act) && it.act !== 'zoom' && it.act !== 'highlight'; }) }; })
+      .filter(function (s) { return s.over; });
+  };
+  /* Those steps as still pictures of the DOM, for exports: Map(slide -> [{ n, page, over }]).
+     The live deck walks through them behind a copy of the current slide, then returns to where it was. */
+  NM.focusFrames = function () {
+    var out = new Map(), jobs = [];
+    slides.forEach(function (s, i) { NM.focusSteps(s).forEach(function (f) { jobs.push({ slide: s, i: i, f: f }); }); });
+    if (!jobs.length || PRINT) return Promise.resolve(out);
+    var at = deck.index, step = S(slides[at]).index, speed = NM.speed, instant = body.classList.contains('nm-instant');
+    var cover = el('div', 'nm-export-cover'), copy = el('div', 'deck-stage');
+    cover.style.cssText = 'position:fixed;inset:0;z-index:99990;overflow:hidden;background:' + getComputedStyle(body).backgroundColor;
+    copy.style.cssText = stage.style.cssText;
+    copy.appendChild(thumbOf(slides[at], { ids: true, upto: (S(slides[at]).steps[step - 1] || { n: step ? Infinity : 0 }).n }));
+    cover.appendChild(copy);
+    body.appendChild(cover);
+    NM.speed = 0;
+    body.classList.add('nm-instant');
+    var still = function (from, to) { // values set by running animations are not in a clone: write them on it
+      var cs = getComputedStyle(from), p = ['opacity', 'transform', 'scale', 'translate', 'visibility'];
+      if (from.ownerSVGElement) p = p.concat('x', 'y', 'width', 'height', 'rx', 'ry', 'stroke-dashoffset');
+      p.forEach(function (k) { var v = cs.getPropertyValue(k); if (v && v !== 'auto') to.style.setProperty(k, v); });
+      for (var i = 0; i < from.children.length; i++) if (to.children[i]) still(from.children[i], to.children[i]);
+    };
+    var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+    return jobs.reduce(function (p, j) {
+      return p.then(function () {
+        go(j.i, { step: j.f.index, instant: true });
+        return wait(90);
+      }).then(function () {
+        if (!overlayLayer.children.length) return;
+        var page = thumbOf(j.slide, { ids: true, upto: j.f.n }), over = overlayLayer.cloneNode(true), a = rigOf(j.slide), b = page.querySelector('.camera-rig');
+        still(overlayLayer, over);
+        if (a && b) { var t = getComputedStyle(a); ['transform', 'scale', 'translate', 'transform-origin'].forEach(function (k) { b.style.setProperty(k, t.getPropertyValue(k)); }); }
+        if (!out.has(j.slide)) out.set(j.slide, []);
+        out.get(j.slide).push({ n: j.f.n, page: page, over: over });
+      });
+    }, Promise.resolve()).finally(function () {
+      go(at, { step: step, instant: true });
+      return wait(60).then(function () { NM.speed = speed; if (!instant) body.classList.remove('nm-instant'); cover.remove(); });
+    }).then(function () { return out; });
+  };
   function toggleFullscreen() {
     if (document.fullscreenElement) document.exitFullscreen && document.exitFullscreen();
     else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(function () {});
@@ -2081,11 +2232,12 @@
           if (!normText(e.textContent)) return;
           e.setAttribute('contenteditable', 'true');
           e.setAttribute('spellcheck', 'false');
+          e.__was = e.textContent;
           edited.push(e);
         });
       });
     } else {
-      edited.forEach(function (e) { e.removeAttribute('contenteditable'); e.removeAttribute('spellcheck'); });
+      edited.forEach(function (e) { if (e.textContent !== e.__was) reworded = true; e.removeAttribute('contenteditable'); e.removeAttribute('spellcheck'); });
       edited = [];
       if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     }
@@ -2096,19 +2248,21 @@
      18. Overview grid (live scaled thumbnails, chosen one grows back)
      ------------------------------------------------------------------------ */
   var overview = null;
-  function thumbOf(slide) {
+  function thumbOf(slide, o) { // o: { ids: keep ids, so rules written for one slide still match, upto: last step shown }
+    o = o || {};
     var c = slide.cloneNode(true);
     c.classList.remove('is-leaving', 'nm-on-top');
     c.classList.add('active', 'visible');
     c.removeAttribute('aria-hidden');
-    c.removeAttribute('id');
+    if (!o.ids) c.removeAttribute('id');
     c.style.transform = ''; c.style.opacity = ''; c.style.clipPath = '';
     $$('*', c).forEach(function (e) {
-      e.removeAttribute('id');
+      if (!o.ids) e.removeAttribute('id');
       e.removeAttribute('contenteditable');
       if (e.classList) rmc(e, 'is-on', 'is-current', 'zoom-focused', 'nm-dim', 'nm-undim', 'nm-highlighted', 'nm-morph-hidden', 'nm-morph-hidden-svg');
       // thumbnails show the slide fully built: every lasting step (reveal, draw) is on, transient acts are not
-      if (e.hasAttribute && e.hasAttribute('data-step') && !isTransient(e.getAttribute('data-act') || 'reveal')) e.classList.add('is-on');
+      if (e.hasAttribute && e.hasAttribute('data-step') && !isTransient(e.getAttribute('data-act') || 'reveal') && !(+e.getAttribute('data-step') > o.upto)) e.classList.add('is-on');
+      if (o.ids && e.classList) rmc(e, 'nm-dg-armed'); // a diagram at rest, not waiting for its entrance
     });
     var rig = c.querySelector('.camera-rig');
     if (rig) rig.style.transform = '';
@@ -2247,9 +2401,9 @@
       case 'KeyO': case 'KeyG': e.preventDefault(); openOverview(); return;
       case 'KeyF': e.preventDefault(); toggleFullscreen(); return;
       case 'KeyP': e.preventDefault(); savePdf(); return;
-      case 'KeyB': case 'Period': e.preventDefault(); toggleBlack(); return;
+      case 'KeyB': case 'Period': if (SHEET) return; e.preventDefault(); toggleBlack(); return;
       case 'KeyE': e.preventDefault(); toggleEdit(); return;
-      case 'KeyZ': e.preventDefault(); resetZoomOrStep(); return;
+      case 'KeyZ': e.preventDefault(); if (SHEET) toggleSheetZoom(); else resetZoomOrStep(); return;
     }
     if (body.classList.contains('nm-editing')) return;
     if (key === 'Escape') { if (release()) e.preventDefault(); return; }

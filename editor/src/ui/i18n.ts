@@ -269,7 +269,7 @@ const en: typeof ar = {
   exportHtml: 'Portable HTML file',
   exportHtmlHint: 'One file that works offline, with images and fonts inside.',
   exportPdf: 'PDF',
-  exportPdfHint: 'One 1920 x 1080 page per slide.',
+  exportPdfHint: 'One page per slide, at its real size.',
   exportPng: 'PNG images',
   exportPngHint: 'One image per slide, in a ZIP when there are several.',
   exportPptx: 'PowerPoint with slide images',

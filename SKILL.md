@@ -1,19 +1,31 @@
 ---
 name: kickoff-slides
-description: "Transforms research papers, technical articles, or complex topics into Arabic story-driven explanations and cinematic 1920x1080 HTML presentations. A bundled runtime does all motion from data-* attributes (shared-element Morph with arcs and springs, ten narrative transitions, camera zoom, isolation acts that lift a part of a slide out to show details, declarative diagrams and charts, data tables, native MathML equations), so the author writes a plan and plain HTML. Includes subject-first anatomy isometric figures drawn from the topic's own world, generated or web-sourced images cropped and toned to the deck, bundled Arabic fonts, zero emojis, and automated plan, audit and headless-Chrome checks."
+description: "Builds cinematic HTML presentations and print-ready exams on one engine, each delivered with one-click PDF and an editable PowerPoint download. Slides: turns a topic, paper, article or existing deck into a story-driven 1920x1080 deck (Arabic RTL or English) with Morph, narrative transitions, spotlight and pin acts, diagrams, charts, tables, equations and isometric figures. Exams: turns photos, scans or text of an exam, worksheet or quiz into A4 pages (portrait or landscape) with real math and redrawn vector figures. Also any other page size (story, square, 4:3). Use for presentations, pitch decks, lessons, PowerPoint files, and for عرض, عرض تقديمي, شرائح, سلايدات, بوربوينت, اختبار, ورقة عمل, واجب, نموذج إجابة, رتّب الاختبار, طباعة الاختبار, even when the user never says HTML or PDF."
 user-invocable: true
 compatibility: codex, claude-code, opencode, antigravity
 metadata:
-  version: "0.0.3"
+  version: "0.0.4"
   author: "Mohammed Abo Alrejal"
   opencode/slash: "true"
 ---
 
-# Kickoff Slides (`kickoff-slides`) v0.0.3
+# Kickoff Slides (`kickoff-slides`) v0.0.4
 
 `<SKILL_DIR>` is the folder containing this file. Everything is bundled inside it: fonts with a redistributable license (`resources/fonts/`; Thmanyah and ZIAN are not bundled, see below), the motion runtime (`resources/engine/nm-runtime/`), the `anatomy` isometric engine (`resources/engine/anatomy/`), the layout presets the editor offers (`resources/layout-presets/`), templates (`resources/templates/`) and the Kickoff Slides Studio editor (`resources/nm-studio/nm-studio.mjs`).
 
 All helper commands: `python3 "<SKILL_DIR>/scripts/deck_helper.py" <command>` (stdlib only; `uv run` also works).
+
+---
+
+## Pick the output first
+
+| The user wants | Stage | Follow |
+|---|---|---|
+| Something to present: a deck, pitch, lesson, or an exam's solution on the board | 1920x1080 (or another size, below) | this file |
+| Something to print for students: exam, quiz, worksheet, homework, answer key. Photos of an exam always mean this | `A4`, or `A4 landscape` | `references/exams.md`, and nothing below this table |
+| A finished deck as one file with PDF and PowerPoint buttons, or an older deck brought to the current engine | unchanged | "One file with PDF and PowerPoint" in Phase 4 |
+
+`<meta name="nm-stage" content="...">` sets the page for the screen, the PDF and PowerPoint: `A4`, `A4 landscape`, or any `WxH` in pixels such as `1920x1080`, `1080x1920` (story), `1080x1080` (square), `1440x1080` (4:3). The plan, the layouts and the gates below are made for 1920x1080; for another size start from `assets/deck-template.html` and check with `build.py --shots`.
 
 ---
 
@@ -57,6 +69,8 @@ Users are usually non-technical. Never ask them to run commands.
 | Diagrams, charts, connectors, `nm-l-*` layouts, type scale | `references/diagrams.md` |
 | Tables, equations, derivations, TeX | `references/tables-and-equations.md` |
 | Images when no generator exists: search, crop, tone, credits | `references/web-images.md` |
+| Exams and worksheets on A4 | `references/exams.md` (then `components.md`, `figures.md` next to it) |
+| What the PowerPoint button writes, page sizes, packing a deck | `references/powerpoint.md` |
 | Runtime contract (API for advanced use only) | `references/runtime-contract.md` |
 | Anatomy: choose the subject | `resources/engine/anatomy/references/subject-first.md` |
 | Anatomy: topic-native props (`scene.mjs`) | `resources/engine/anatomy/references/scene-kit.md` |
@@ -275,7 +289,12 @@ python3 "<SKILL_DIR>/scripts/image_fetch.py" credits --project "<project_dir>" -
 2. `check`: opens the deck in headless Chrome, walks every slide and step, and reports text outside the stage, clipped or overlapping text, small text, low contrast, broken images, unloaded fonts, leftover morph ghosts, empty frames, broken Arabic joins, unisolated Latin runs, widows, dense slides, diagrams that use little of their box, nearly empty slides, drifting titles, tables that do not fit and formulas shown as raw TeX. Read `quality.json` in the shots folder: fix every `HOLD`, then the `FIX` items. **Open the contact sheet PNG and look at it.** Fix anything that looks cramped, misaligned or empty, then rerun.
 3. Clean previews: `cleanup-previews --target-dir "<project_dir>"`.
 4. Open the deck (`open-files`) and give a short Arabic summary: slide count, the visual plan, keys (الأسهم للتنقل، O للنظرة العامة، F ملء الشاشة، P حفظ PDF، E تعديل النصوص، ? المساعدة).
-5. Offer the visual editor:
+5. **One file with PDF and PowerPoint.** Deliver the deck as one self-contained file whose control bar downloads a PDF and an editable PowerPoint:
+   ```bash
+   python3 "<SKILL_DIR>/scripts/build.py" "<deck.html>" --pack "<project_dir>/<slug>.html" --pptx "<scratch>/check.pptx"
+   ```
+   The deck it reads is not changed, so the same command brings an older deck to the current engine. Each spotlight, pin or detail step becomes its own PowerPoint slide joined by Morph. Tell the user once what PowerPoint does not carry: the blur behind a spotlight, drawing and counting motion, and chart data sheets (`references/powerpoint.md`). Animated anatomy `<iframe>` pages stay outside the one file and are left out of PowerPoint; inline the static SVG when the user needs either.
+6. Offer the visual editor:
    ```bash
    python3 "<SKILL_DIR>/scripts/deck_helper.py" edit --html-path "<deck.html>"
    ```

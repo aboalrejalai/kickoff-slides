@@ -22,7 +22,7 @@ template[data-detail-for] { display: none; }
   --nmf-shadow: 0 1px 1px rgba(12, 16, 28, .05), 0 6px 14px -4px rgba(12, 16, 28, .12),
                 0 30px 70px -18px rgba(12, 16, 28, .38);
   --nmf-dim: rgba(10, 13, 22, .46);
-  position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+  position: absolute; left: 0; top: 0; width: var(--nm-w, 1920px); height: var(--nm-h, 1080px);
   pointer-events: none; contain: layout style;
   color: var(--nmf-ink); font-family: var(--nmf-body);
   -webkit-font-smoothing: antialiased;
@@ -30,12 +30,12 @@ template[data-detail-for] { display: none; }
 .nmf * { box-sizing: border-box; }
 .nmf svg { max-width: none; max-height: none; overflow: visible; }
 .nmf-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-.nmf-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.nmf-svg { position: absolute; left: 0; top: 0; width: var(--nm-w, 1920px); height: var(--nm-h, 1080px); }
 
 /* clones (ghost subject, lens view, slice halves): frozen, never interactive */
 .nmf-clone, .nmf-clone * { animation: none !important; transition: none !important; }
 .nmf-clone { pointer-events: none !important; }
-.nmf-ghost, .nmf-half { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.nmf-ghost, .nmf-half { position: absolute; left: 0; top: 0; width: var(--nm-w, 1920px); height: var(--nm-h, 1080px); transform-origin: 0 0; }
 
 /* ---------- veil: dim + blur + desaturate, soft hole drawn by an SVG mask ---------- */
 .nmf-veil {
@@ -43,7 +43,7 @@ template[data-detail-for] { display: none; }
   background: var(--nmf-dim);
   -webkit-backdrop-filter: blur(5px) saturate(.35) brightness(.92);
   backdrop-filter: blur(5px) saturate(.35) brightness(.92);
-  mask-size: 1920px 1080px; mask-repeat: no-repeat;
+  mask-size: var(--nm-w, 1920px) var(--nm-h, 1080px); mask-repeat: no-repeat;
 }
 .nmf-veil-soft { background: rgba(10, 13, 22, .26); -webkit-backdrop-filter: blur(2.5px) saturate(.55); backdrop-filter: blur(2.5px) saturate(.55); }
 

@@ -11,6 +11,8 @@ Kickoff Slides is MIT-licensed (see `LICENSE`). The parts below keep their own l
 | Layout presets | `resources/layout-presets/` | MIT (`resources/layout-presets/LICENSE`) | 2025 Zara Zhang |
 | Twelve compositions based on those presets | `resources/engine/nm-runtime/nm-layout.css` | MIT (`resources/layout-presets/LICENSE`) | 2025 Zara Zhang |
 | Temml 0.14.0 (TeX to MathML, optional) | `resources/engine/nm-runtime/vendor/temml.min.js` | MIT (`resources/engine/nm-runtime/vendor/temml.LICENSE.txt`) | 2020 Ron Kok |
+| PowerPoint export: equation wrapper, Morph markup and right-to-left rules follow PPT Master | `resources/engine/nm-runtime/nm-pptx.js` | MIT (same terms as below) | 2025-2026 Hugo He |
+| PowerPoint export: embedded-font slots follow dom-to-pptx | `resources/engine/nm-runtime/nm-pptx.js` | MIT (same terms as below) | 2025 Atharva Dharmendra Jagtap and dom-to-pptx contributors |
 
 GSAP is not bundled; `nm-gsap.js` uses `window.gsap` only if a deck loads it itself.
 
