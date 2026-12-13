@@ -4,16 +4,17 @@
 
 ## Project
 
-Kickoff Slides: an open-source agent skill that turns a topic, an article or an existing deck into a cinematic 1920x1080 HTML presentation (Arabic right to left and English), and exams into print-ready A4 pages, each with PDF and editable PowerPoint downloads. Owner: Mohammed Abo Alrejal. Read `SKILL.md` for the workflow and `references/` for the runtime contract.
+Kickoff Slides: an open-source agent skill that turns a topic, an article or an existing deck into a cinematic 1920x1080 HTML presentation (Arabic right to left and English), a logo and colours into complete brand guidelines, and exams into print-ready A4 pages, each with PDF and editable PowerPoint downloads. Owner: Mohammed Abo Alrejal. Read `SKILL.md` for the workflow and `references/` for the runtime contract.
 
 ## Layout
 
 - `SKILL.md`: the workflow agents follow. `scripts/deck_helper.py`: every command (plan-lint, scaffold, audit-deck, check, install, edit).
 - `resources/engine/nm-runtime/`: the motion runtime (data-* attributes, no hand-written JS in decks).
 - `scripts/build.py`: embeds fonts, engine and PDF into one file; `--pack` for decks with a linked engine, `--pptx` to save the PowerPoint for checking.
+- `scripts/guidelines.py`: brand guidelines from `brand.json`; `assets/guidelines/catalog.json` is the source of every slide type (then run `guidelines.py docs`), `scripts/guideline_slides.py` draws them.
 - `assets/`: exam and one-file deck templates. `references/exams.md`: the exam workflow.
 - `editor/`: Kickoff Slides Studio source; its build is `resources/nm-studio/nm-studio.mjs` and must stay in sync (`cd editor && npm run build`, then copy `dist/nm-studio.mjs`).
-- `examples/showcase/`: reference deck that must pass all gates.
+- `examples/showcase/`: reference deck that must pass all gates. `examples/brand-guidelines/`: a fictional brand; never put a real client here.
 
 ## Checks
 

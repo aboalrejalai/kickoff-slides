@@ -19,6 +19,8 @@ edits made in the page are in the file. `build.py --pptx out.pptx` saves the sam
 | `<meta name="nm-pptx-theme" content="dk2=067475, accent1=...">` | The theme colours; a matching colour follows the theme |
 | Fonts embedded by `build.py` | Embedded in the file (regular, medium, bold) |
 
+A drawing that runs past a box with hidden overflow is cut at the box edge; text inside it is not.
+
 Not exported: `<canvas>`, `<video>`, `<iframe>`, `<use>`, CSS background pictures, filters (the blur behind a
 spotlight becomes plain dimming), and the camera move of `zoom`. `NM.pptx.warnings` and `build.py --pptx` name what was left out. Charts from `nm-diagram`
 arrive as shapes, not as PowerPoint charts with a data sheet. `data-pptx="skip"` leaves an element out.

@@ -6,12 +6,23 @@ All notable changes to Kickoff Slides, newest first. Every set of changes raises
 
 | Version | Date | Highlights |
 | :--- | :--- | :--- |
+| [0.0.7](#007) | 2026-12-13 | Brand guidelines: 50 slide types, HTML, PDF and PowerPoint. |
 | [0.0.6](#006) | 2026-12-13 | Control bar fits phones with any system font. |
 | [0.0.5](#005) | 2026-12-13 | PowerPoint button in every deck, author links, bar on small screens. |
 | [0.0.4](#004) | 2026-12-13 | Editable PowerPoint, A4 exams, any page size. |
 | [0.0.3](#003) | 2026-12-09 | English documentation, cleaned notices. |
 | [0.0.2](#002) | 2026-12-09 | Save PDF button and P key in every deck. |
 | [0.0.1](#001) | 2026-12-06 | First release. |
+
+## 0.0.7
+
+- Brand guidelines: `scripts/guidelines.py` turns one `brand.json` (logo, colours, font, texts) into a complete guide as HTML, PDF and editable PowerPoint, in Arabic or English, in three looks.
+- 50 slide types in eight chapters, each documented with what is on it, why it exists, what to write and when to leave it out (`references/guideline-slides.md`).
+- Patterns, graphic elements and mock-ups are drawn from the brand's own mark. Contrast is measured with WCAG 2.2.
+- A complete example for a fictional brand, with its finished PDF (`examples/brand-guidelines/`).
+- PowerPoint: drawings inside a box that hides its overflow are now cut at the box edge instead of spilling out.
+- `build.py --pdf FILE` also saves the PDF on disk.
+- The deck check no longer reports false overlaps for fonts with very tall lines.
 
 ## 0.0.6
 

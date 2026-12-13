@@ -351,6 +351,57 @@
     paths.forEach(function (p) { p.forEach(function (s) { for (var i = 1; i < s.length; i += 2) { b[0] = Math.min(b[0], s[i]); b[1] = Math.min(b[1], s[i + 1]); b[2] = Math.max(b[2], s[i]); b[3] = Math.max(b[3], s[i + 1]); } }); });
     return { x: b[0], y: b[1], w: b[2] - b[0], h: b[3] - b[1] };
   }
+  /* drawings inside a box that hides its overflow: PowerPoint has no clipping, so the outline itself is cut */
+  function flatten(path) { // [[x, y]...] per subpath, curves as short lines
+    var subs = [], cur = null, x = 0, y = 0;
+    path.forEach(function (s) {
+      var n = s.length, i, t, u;
+      if (s[0] === 'Z') { if (cur) { cur.closed = true; x = cur[0][0]; y = cur[0][1]; cur = null; } return; }
+      if (s[0] === 'M') { cur = null; x = s[1]; y = s[2]; subs.push(cur = [[x, y]]); return; }
+      if (!cur) subs.push(cur = [[x, y]]);
+      if (n === 7) for (i = 1; i < 16; i++) { t = i / 16; u = 1 - t; cur.push([u * u * u * x + 3 * u * u * t * s[1] + 3 * u * t * t * s[3] + t * t * t * s[5], u * u * u * y + 3 * u * u * t * s[2] + 3 * u * t * t * s[4] + t * t * t * s[6]]); }
+      else if (n === 5) for (i = 1; i < 16; i++) { t = i / 16; u = 1 - t; cur.push([u * u * x + 2 * u * t * s[1] + t * t * s[3], u * u * y + 2 * u * t * s[2] + t * t * s[4]]); }
+      x = s[n - 2]; y = s[n - 1]; cur.push([x, y]);
+    });
+    return subs;
+  }
+  function segs(pts, close) { var r = pts.map(function (p, i) { return [i ? 'L' : 'M', p[0], p[1]]; }); return close ? r.concat([['Z']]) : r; }
+  function clipFill(path, v) { // each ring against the four sides
+    var out = [];
+    flatten(path).forEach(function (ring) {
+      [[0, v.x, 1], [0, v.x + v.w, -1], [1, v.y, 1], [1, v.y + v.h, -1]].forEach(function (e) {
+        var a = e[0], at = e[1], inside = function (p) { return (p[a] - at) * e[2] >= 0; }, next = [];
+        ring.forEach(function (p, i) {
+          var q = ring[(i + ring.length - 1) % ring.length];
+          if (inside(p) !== inside(q)) { var t = (at - q[a]) / (p[a] - q[a]); next.push([q[0] + t * (p[0] - q[0]), q[1] + t * (p[1] - q[1])]); }
+          if (inside(p)) next.push(p);
+        });
+        ring = next;
+      });
+      if (ring.length > 2) out = out.concat(segs(ring, true));
+    });
+    return out;
+  }
+  function clipLine(path, v) { // the parts of each line that stay inside
+    var out = [];
+    flatten(path).forEach(function (pts) {
+      if (pts.closed) pts = pts.concat([pts[0]]);
+      var run = null;
+      for (var i = 1; i < pts.length; i++) {
+        var p = pts[i - 1], q = pts[i], t0 = 0, t1 = 1, dx = q[0] - p[0], dy = q[1] - p[1];
+        [[-dx, p[0] - v.x], [dx, v.x + v.w - p[0]], [-dy, p[1] - v.y], [dy, v.y + v.h - p[1]]].forEach(function (e) {
+          if (!e[0]) { if (e[1] < 0) t1 = -1; return; }
+          var t = e[1] / e[0];
+          if (e[0] < 0) t0 = Math.max(t0, t); else t1 = Math.min(t1, t);
+        });
+        if (t0 >= t1) { run = null; continue; }
+        if (!run || t0 > 0) { run = [[p[0] + t0 * dx, p[1] + t0 * dy]]; out.push(run); }
+        run.push([p[0] + t1 * dx, p[1] + t1 * dy]);
+        if (t1 < 1) run = null;
+      }
+    });
+    return out.reduce(function (a, l) { return a.concat(segs(l)); }, []);
+  }
   function geometry(paths, b, noFill) {
     var w = ext(b.w), h = ext(b.h), P = function (x, y) { return '<a:pt x="' + emu(x - b.x) + '" y="' + emu(y - b.y) + '"/>'; };
     return '<a:custGeom><a:avLst/><a:gdLst/><a:ahLst/><a:cxnLst/><a:rect l="0" t="0" r="r" b="b"/><a:pathLst>' + paths.map(function (p) {
@@ -607,8 +658,14 @@
     },
 
     svg: function (el, op) {
-      var self = this, shapes = [], all = this.rect(el.getBoundingClientRect());
+      var self = this, shapes = [], all = this.rect(el.getBoundingClientRect()), view = null;
       if (all.w < 1 || all.h < 1) return;
+      for (var up = el.parentElement; up && up !== this.host; up = up.parentElement) {
+        if (getComputedStyle(up).overflow === 'visible') continue;
+        var ur = this.rect(up.getBoundingClientRect());
+        view = view ? cut(view, ur) : ur;
+      }
+      if (view && (view.w < 1 || view.h < 1)) return;
       (function visit(node, o) {
         [].forEach.call(node.children, function (c) {
           var t = c.localName, cs = getComputedStyle(c);
@@ -629,6 +686,11 @@
           var sw = num(cs.strokeWidth) * (cs.vectorEffect === 'non-scaling-stroke' ? 1 : k), ln = sc && sw ? line(sw, sc, a * num(cs.strokeOpacity), dash ? 'dashed' : 'solid', cs, dash / (num(cs.strokeWidth) || 1)) : '';
           if (!fill && !ln) return;
           if (!/Z/.test(path.map(function (s) { return s[0]; }).join('')) && path.length === 2) fill = '';
+          var pb = view && bounds([path]);
+          if (view && (pb.x < view.x - 1 || pb.y < view.y - 1 || pb.x + pb.w > view.x + view.w + 1 || pb.y + pb.h > view.y + view.h + 1)) {
+            if (ln) { var cutLine = clipLine(path, view); if (fill && cutLine.length) shapes.push({ el: c, paths: [clipFill(path, view)], fill: fill, ln: '' }); fill = ''; path = cutLine; } else path = clipFill(path, view);
+            if (!path.length) return;
+          }
           var last = shapes[shapes.length - 1]; // a logo is one drawing, not two hundred pieces
           if (last && last.paths && !ln && !last.ln && last.fill === fill && !c.closest('[data-step],[data-morph]')) last.paths.push(path);
           else shapes.push({ el: c, paths: [path], fill: fill, ln: ln });

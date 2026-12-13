@@ -252,8 +252,12 @@ function pageInspect(idx) {
     let box = null;
     for (const n of own) {
       range.selectNodeContents(n);
-      for (const rc of range.getClientRects()) {
-        if (rc.width < 1 || rc.height < 1) continue;
+      // some fonts (Cairo) carry lines far taller than their letters: count 1.5 times the text size at most
+      const tallest = 1.5 * parseFloat(cs(el).fontSize) / toStage({ left: 0, top: 0, width: 1, height: 1 }).h;
+      for (const line of range.getClientRects()) {
+        if (line.width < 1 || line.height < 1) continue;
+        const spare = own.length && el.children.length === 0 ? Math.max(0, line.height - tallest - 0.5) / 2 : 0;
+        const rc = { left: line.left, right: line.right, top: line.top + spare, bottom: line.bottom - spare };
         box = box ? { left: Math.min(box.left, rc.left), top: Math.min(box.top, rc.top), right: Math.max(box.right, rc.right), bottom: Math.max(box.bottom, rc.bottom) } : { left: rc.left, top: rc.top, right: rc.right, bottom: rc.bottom };
       }
     }

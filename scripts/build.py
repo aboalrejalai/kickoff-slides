@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Finish an A4 exam or a slide deck: one self-contained HTML file with its controls and its PDF inside.
 
-    python3 build.py exam.html [--shots DIR] [--pptx FILE]
+    python3 build.py exam.html [--shots DIR] [--pptx FILE] [--pdf FILE]
 
 What it does, in order:
   1. Embeds the fonts and the runtime (only the modules the exam uses) into the file.
   2. Checks the layout in headless Chrome: page count and any page whose
      content is clipped or spills outside the frame.
   3. Renders the PDF in headless Chrome and embeds it in the file, so the
-     "حفظ PDF" button downloads it with one click. No .pdf file is left on disk.
+     "حفظ PDF" button downloads it with one click. --pdf FILE saves a copy on disk too.
   4. With --shots DIR, writes one PNG per page (page-1.png, ...) for review.
   5. With --pptx FILE, saves the PowerPoint that the "PowerPoint" button would
      download, for checking. The button needs no such file: it writes the
@@ -192,6 +192,7 @@ def main():
     ap.add_argument("html")
     ap.add_argument("--shots", help="directory for per-page PNG screenshots")
     ap.add_argument("--pack", metavar="OUT", help="for a deck that links its engine: write it as one new file on the current engine")
+    ap.add_argument("--pdf", help="also save the PDF as a file here")
     ap.add_argument("--pptx", help="also save the PowerPoint file here, for checking")
     args = ap.parse_args()
 
@@ -236,6 +237,9 @@ def main():
         if not pdf.exists():
             sys.exit("build.py: Chrome did not produce a PDF.")
         data = pdf.read_bytes()
+    if args.pdf:
+        pathlib.Path(args.pdf).resolve().write_bytes(data)
+        print("pdf: %s (%d KB)" % (pathlib.Path(args.pdf).resolve(), len(data) // 1024))
     pdf_pages = len(re.findall(rb"/Type\s*/Page[^s]", data))
     write_block(path, html, base64.b64encode(data).decode(), digest.group(1))
 

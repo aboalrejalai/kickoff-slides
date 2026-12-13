@@ -1,0 +1,2265 @@
+{
+ "levels": {
+  "core": "Every guide has it",
+  "recommended": "Most guides have it",
+  "optional": "Add it when the brand needs it"
+ },
+ "chapters": [
+  {
+   "id": "start",
+   "ar": "البداية",
+   "en": "Start"
+  },
+  {
+   "id": "brand",
+   "ar": "العلامة",
+   "en": "The brand"
+  },
+  {
+   "id": "logo",
+   "ar": "الشعار",
+   "en": "Logo"
+  },
+  {
+   "id": "color",
+   "ar": "الألوان",
+   "en": "Colour"
+  },
+  {
+   "id": "type",
+   "ar": "الخطوط",
+   "en": "Typography"
+  },
+  {
+   "id": "visual",
+   "ar": "اللغة البصرية",
+   "en": "Visual language"
+  },
+  {
+   "id": "applications",
+   "ar": "التطبيقات",
+   "en": "Applications"
+  },
+  {
+   "id": "finish",
+   "ar": "النشر والمتابعة",
+   "en": "Delivery"
+  }
+ ],
+ "slides": [
+  {
+   "id": "cover",
+   "chapter": "start",
+   "level": "core",
+   "title": {
+    "ar": "الغلاف",
+    "en": "Cover"
+   },
+   "shows": [
+    "The primary logo, large",
+    "Document title, year and version number",
+    "The mark cropped huge as the only decoration"
+   ],
+   "why": "Names the document and its version, so nobody works from an old copy.",
+   "fields": [
+    {
+     "name": "title",
+     "required": 0,
+     "put": "Document title. Default: Brand guidelines.",
+     "sample": null
+    }
+   ],
+   "text": {
+    "ar": "",
+    "en": ""
+   },
+   "skip": ""
+  },
+  {
+   "id": "contents",
+   "chapter": "start",
+   "level": "core",
+   "title": {
+    "ar": "المحتويات",
+    "en": "Contents"
+   },
+   "shows": [
+    "Every chapter with its page number",
+    "The slides inside each chapter"
+   ],
+   "why": "People open a guide to find one answer. This page gets them there.",
+   "fields": [],
+   "text": {
+    "ar": "",
+    "en": ""
+   },
+   "skip": "The guide has fewer than about ten slides."
+  },
+  {
+   "id": "how-to",
+   "chapter": "start",
+   "level": "recommended",
+   "title": {
+    "ar": "كيف تستخدم الدليل",
+    "en": "How to use this guide"
+   },
+   "shows": [
+    "Who the guide is for",
+    "What is fixed and what is free",
+    "Who to ask when the answer is not here"
+   ],
+   "why": "Tells employees, agencies and printers how strictly to read the rules.",
+   "fields": [
+    {
+     "name": "items",
+     "required": 0,
+     "put": "Three or four {name, text}. Defaults are provided.",
+     "sample": null
+    }
+   ],
+   "text": {
+    "ar": "هذا الدليل مرجع كل من يصمّم أو يكتب أو يطبع باسمنا، من داخل الفريق وخارجه.",
+    "en": "This guide is the reference for everyone who designs, writes or prints in our name, inside the team and out."
+   },
+   "skip": ""
+  },
+  {
+   "id": "divider",
+   "chapter": "start",
+   "level": "recommended",
+   "title": {
+    "ar": "فاصل الفصل",
+    "en": "Chapter divider"
+   },
+   "shows": [
+    "Chapter number and title, full page in a brand colour",
+    "One line on what the chapter settles"
+   ],
+   "why": "Gives the eye a rest and makes the chapters easy to find.",
+   "fields": [
+    {
+     "name": "title",
+     "required": 1,
+     "put": "Chapter title.",
+     "sample": "⟨chapter title⟩"
+    },
+    {
+     "name": "text",
+     "required": 0,
+     "put": "One line.",
+     "sample": null
+    }
+   ],
+   "text": {
+    "ar": "",
+    "en": ""
+   },
+   "skip": ""
+  },
+  {
+   "id": "story",
+   "chapter": "brand",
+   "level": "recommended",
+   "title": {
+    "ar": "القصة",
+    "en": "Our story"
+   },
+   "shows": [
+    "Two or three short paragraphs",
+    "An optional photo of the founder, the place or the product"
+   ],
+   "why": "Designers make better decisions when they know where the brand came from.",
+   "fields": [
+    {
+     "name": "headline",
+     "required": 1,
+     "put": "The story in one line.",
+     "sample": "⟨the story in one line⟩"
+    },
+    {
+     "name": "text",
+     "required": 1,
+     "put": "Up to three short paragraphs (a list).",
+     "sample": [
+      "⟨where it started⟩",
+      "⟨what it does today⟩"
+     ]
+    },
+    {
+     "name": "image",
+     "required": 0,
+     "put": "A photo file.",
+     "sample": null
+    }
+   ],
+   "text": {
+    "ar": "من أين بدأنا، ولماذا نفعل ما نفعل.",
+    "en": "Where we started and why we do what we do."
+   },
+   "skip": ""
+  },
+  {
+   "id": "purpose",
+   "chapter": "brand",
+   "level": "recommended",
+   "title": {
+    "ar": "الغاية",
+    "en": "Purpose"
+   },
+   "shows": [
+    "Mission: what the brand does and for whom",
+    "Vision: what it wants to be true later",
+    "Promise: what a customer can always count on"
+   ],
+   "why": "The test for every later decision: does this serve the purpose?",
+   "fields": [
+    {
+     "name": "items",
+     "required": 1,
+     "put": "Two to four {name, text}, such as Mission, Vision, Promise.",
+     "sample": [
+      {
+       "name": "⟨name 1⟩",
+       "text": "⟨one sentence⟩"
+      },
+      {
+       "name": "⟨name 2⟩",
+       "text": "⟨one sentence⟩"
+      },
+      {
+       "name": "⟨name 3⟩",
+       "text": "⟨one sentence⟩"
+      }
+     ]
+    }
+   ],
+   "text": {
+    "ar": "ما نفعله اليوم، وما نريد الوصول إليه، وما نعد به.",
+    "en": "What we do today, where we are going and what we promise."
+   },
+   "skip": ""
+  },
+  {
+   "id": "values",
+   "chapter": "brand",
+   "level": "recommended",
+   "title": {
+    "ar": "القيم",
+    "en": "Values"
+   },
+   "shows": [
+    "Three to six values, each with one sentence",
+    "The sentence says what people do, not a slogan"
+   ],
+   "why": "Values that describe behaviour can be checked. Single words cannot.",
+   "fields": [
+    {
+     "name": "items",
+     "required": 1,
+     "put": "Three to six {name, text}.",
+     "sample": [
+      {
+       "name": "⟨name 1⟩",
+       "text": "⟨one sentence⟩"
+      },
+      {
+       "name": "⟨name 2⟩",
+       "text": "⟨one sentence⟩"
+      },
+      {
+       "name": "⟨name 3⟩",
+       "text": "⟨one sentence⟩"
+      },
+      {
+       "name": "⟨name 4⟩",
+       "text": "⟨one sentence⟩"
+      }
+     ]
+    }
+   ],
+   "text": {
+    "ar": "ما نلتزم به حين نقرّر ونعمل، لا ما نكتبه على الجدار فقط.",
+    "en": "What we hold to when we decide and work, not only what we write on the wall."
+   },
+   "skip": ""
+  },
+  {
+   "id": "personality",
+   "chapter": "brand",
+   "level": "recommended",
+   "title": {
+    "ar": "الشخصية",
+    "en": "Personality"
+   },
+   "shows": [
+    "Three to five traits",
+    "For each one: what it means, and where it stops"
+   ],
+   "why": "The limit matters as much as the trait: friendly, but not silly.",
+   "fields": [
+    {
+     "name": "items",
+     "required": 1,
+     "put": "Three to five {name, text, not}. `not` is the limit.",
+     "sample": [
+      {
+       "name": "⟨trait 1⟩",
+       "text": "⟨what it means⟩",
+       "not": "⟨where it stops⟩"
+      },
+      {
+       "name": "⟨trait 2⟩",
+       "text": "⟨what it means⟩",
+       "not": "⟨where it stops⟩"
+      },
+      {
+       "name": "⟨trait 3⟩",
+       "text": "⟨what it means⟩",
+       "not": "⟨where it stops⟩"
+      }
+     ]
+    }
+   ],
+   "text": {
+    "ar": "لو كانت العلامة شخصًا، هكذا يتصرّف. ولكل صفة حدّ تقف عنده.",
+    "en": "If the brand were a person, this is how it would behave. Every trait has a limit."
+   },
+   "skip": ""
+  },
+  {
+   "id": "audience",
+   "chapter": "brand",
+   "level": "optional",
+   "title": {
+    "ar": "الجمهور",
+    "en": "Audience"
+   },
+   "shows": [
+    "Two to four groups the brand speaks to",
+    "What each group needs from it"
+   ],
+   "why": "Keeps the work aimed at real people.",
+   "fields": [
+    {
+     "name": "items",
+     "required": 1,
+     "put": "Two to four {name, text, icon}. `icon` is a Lucide name.",
+     "sample": [
+      {
+       "name": "⟨group⟩",
+       "text": "⟨what they need⟩",
+       "icon": "users"
+      },
+      {
+       "name": "⟨group⟩",
+       "text": "⟨what they need⟩",
+       "icon": "users"
+      },
+      {
+       "name": "⟨group⟩",
+       "text": "⟨what they need⟩",
+       "icon": "users"
+      }
+     ]
+    }
+   ],
+   "text": {
+    "ar": "من نخاطب، وما الذي يحتاجه كل منهم منا.",
+    "en": "Who we speak to and what each of them needs from us."
+   },
+   "skip": ""
+  },
+  {
+   "id": "voice",
+   "chapter": "brand",
+   "level": "recommended",
+   "title": {
+    "ar": "الصوت والنبرة",
+    "en": "Voice and tone"
+   },
+   "shows": [
+    "Two to four voice principles",
+    "A real sentence for each: say this, not that"
+   ],
+   "why": "Writers copy examples, not adjectives.",
+   "fields": [
+    {
+     "name": "items",
+     "required": 1,
+     "put": "Two to four {name, say, avoid}. Both are full sentences.",
+     "sample": [
+      {
+       "name": "⟨principle 1⟩",
+       "say": "⟨a sentence we would write⟩",
+       "avoid": "⟨the same thought, written wrong⟩"
+      },
+      {
+       "name": "⟨principle 2⟩",
+       "say": "⟨a sentence we would write⟩",
+       "avoid": "⟨the same thought, written wrong⟩"
+      },
+      {
+       "name": "⟨principle 3⟩",
+       "say": "⟨a sentence we would write⟩",
+       "avoid": "⟨the same thought, written wrong⟩"
+      }
+     ]
+    }
+   ],
+   "text": {
+    "ar": "الصوت ثابت، والنبرة تتغيّر مع الموقف. اقرأ المثال قبل القاعدة.",
+    "en": "The voice stays the same; the tone changes with the moment. Read the example before the rule."
+   },
+   "skip": ""
+  },
+  {
+   "id": "messaging",
+   "chapter": "brand",
+   "level": "optional",
+   "title": {
+    "ar": "الرسائل الأساسية",
+    "en": "Key messages"
+   },
+   "shows": [
+    "The tagline",
+    "One sentence that says what the brand is",
+    "A short paragraph ready to paste in a profile or a press release"
+   ],
+   "why": "Everyone introduces the brand in the same words.",
+   "fields": [
+    {
+     "name": "tagline",
+     "required": 1,
+     "put": "The tagline.",
+     "sample": "⟨tagline⟩"
+    },
+    {
+     "name": "oneLiner",
+     "required": 1,
+     "put": "One sentence.",
+     "sample": "⟨what the brand is, in one sentence⟩"
+    },
+    {
+     "name": "paragraph",
+     "required": 1,
+     "put": "40 to 60 words.",
+     "sample": "⟨ready-to-paste paragraph⟩"
+    }
+   ],
+   "text": {
+    "ar": "نصوص معتمدة، انسخها كما هي.",
+    "en": "Approved copy. Use it as it is."
+   },
+   "skip": ""
+  },
+  {
+   "id": "naming",
+   "chapter": "brand",
+   "level": "recommended",
+   "title": {
+    "ar": "كتابة الاسم",
+    "en": "Writing the name"
+   },
+   "shows": [
+    "The correct spelling in Arabic and in English",
+    "The common wrong spellings, crossed out"
+   ],
+   "why": "The name is written far more often than the logo is drawn.",
+   "fields": [
+    {
+     "name": "right",
+     "required": 1,
+     "put": "One or two correct forms.",
+     "sample": [
+      "⟨Arabic name⟩",
+      "⟨English name⟩"
+     ]
+    },
+    {
+     "name": "wrong",
+     "required": 1,
+     "put": "Two to four wrong forms people really write.",
+     "sample": [
+      "⟨wrong form⟩",
+      "⟨wrong form⟩"
+     ]
+    }
+   ],
+   "text": {
+    "ar": "الاسم يُكتب بصيغة واحدة في كل جملة ومستند، بالعربية وبالإنجليزية.",
+    "en": "The name has one spelling in every sentence and document, in Arabic and in English."
+   },
+   "skip": ""
+  },
+  {
+   "id": "logo",
+   "chapter": "logo",
+   "level": "core",
+   "title": {
+    "ar": "الشعار الأساسي",
+    "en": "Primary logo"
+   },
+   "shows": [
+    "The primary logo alone on a calm background",
+    "Nothing else on the page"
+   ],
+   "why": "Shows the one correct drawing before any rule about it.",
+   "fields": [],
+   "text": {
+    "ar": "هذه النسخة هي الأساس. ابدأ بها دائمًا، ولا تُعد رسم الشعار أو كتابته بخط آخر.",
+    "en": "This is the main version. Start with it, and never redraw it or retype it in another font."
+   },
+   "skip": ""
+  },
+  {
+   "id": "logo-versions",
+   "chapter": "logo",
+   "level": "core",
+   "title": {
+    "ar": "نسخ الشعار",
+    "en": "Logo versions"
+   },
+   "shows": [
+    "Every approved version: primary, horizontal, vertical, mark",
+    "When to use each one"
+   ],
+   "why": "People pick the version that fits the space instead of squeezing the wrong one.",
+   "fields": [],
+   "text": {
+    "ar": "اختر النسخة التي تناسب المساحة، بدل أن تضغط نسخة لا تناسبها.",
+    "en": "Pick the version that fits the space instead of squeezing one that does not."
+   },
+   "skip": "The brand has one logo file only."
+  },
+  {
+   "id": "logo-construction",
+   "chapter": "logo",
+   "level": "optional",
+   "title": {
+    "ar": "بناء الشعار",
+    "en": "Logo construction"
+   },
+   "shows": [
+    "The mark on its real construction grid",
+    "The unit X and what it measures"
+   ],
+   "why": "Proves the proportions and lets a sign maker check a large drawing.",
+   "fields": [
+    {
+     "name": "text",
+     "required": 1,
+     "put": "What the grid and the shapes are. Say only what `mark_grid.py` reports or what is visible.",
+     "sample": "⟨how the mark is built⟩"
+    }
+   ],
+   "text": {
+    "ar": "",
+    "en": ""
+   },
+   "skip": "`mark_grid.py` finds no grid (a mark made of curves has none)."
+  },
+  {
+   "id": "logo-clear-space",
+   "chapter": "logo",
+   "level": "core",
+   "title": {
+    "ar": "مساحة الأمان",
+    "en": "Clear space"
+   },
+   "shows": [
+    "The logo with its empty margin drawn and labelled X",
+    "What X equals"
+   ],
+   "why": "Stops text, edges and other logos from crowding the logo.",
+   "fields": [
+    {
+     "name": "ratio",
+     "required": 0,
+     "put": "X as a share of the logo's height, 0.2 to 1. Default 0.5.",
+     "sample": null
+    }
+   ],
+   "text": {
+    "ar": "اترك حول الشعار مساحة فارغة من كل جهة. لا يدخلها نص ولا صورة ولا حافة.",
+    "en": "Keep this space empty on every side. No text, picture or edge enters it."
+   },
+   "skip": ""
+  },
+  {
+   "id": "logo-min-size",
+   "chapter": "logo",
+   "level": "core",
+   "title": {
+    "ar": "أصغر مقاس",
+    "en": "Minimum size"
+   },
+   "shows": [
+    "Each version at its smallest allowed width",
+    "The width in millimetres for print and pixels for screens"
+   ],
+   "why": "Below this size the details close up and the name cannot be read.",
+   "fields": [
+    {
+     "name": "items",
+     "required": 1,
+     "put": "One {version, print, screen} per version. `version` is primary, horizontal, vertical or mark; widths in mm and px. Test by printing.",
+     "sample": [
+      {
+       "version": "primary",
+       "print": 25,
+       "screen": 120
+      },
+      {
+       "version": "mark",
+       "print": 6,
+       "screen": 24
+      }
+     ]
+    }
+   ],
+   "text": {
+    "ar": "لا تصغّر الشعار عن هذا العرض. إذا ضاقت المساحة فاستخدم الرمز وحده.",
+    "en": "Do not go below these widths. When space is tight, use the mark alone."
+   },
+   "skip": ""
+  },
+  {
+   "id": "logo-colors",
+   "chapter": "logo",
+   "level": "core",
+   "title": {
+    "ar": "الشعار على الخلفيات",
+    "en": "Logo on backgrounds"
+   },
+   "shows": [
+    "The logo on a light, a dark and a brand-colour background",
+    "The one-colour versions, black and white"
+   ],
+   "why": "Shows which file goes on which background.",
+   "fields": [],
+   "text": {
+    "ar": "النسخة الملوّنة على الفاتح، والبيضاء على الداكن. نسخة اللون الواحد للختم والنقش والفاكس.",
+    "en": "Colour version on light, white version on dark. The one-colour version is for stamps, engraving and fax."
+   },
+   "skip": ""
+  },
+  {
+   "id": "logo-placement",
+   "chapter": "logo",
+   "level": "recommended",
+   "title": {
+    "ar": "مكان الشعار",
+    "en": "Logo placement"
+   },
+   "shows": [
+    "The allowed corners on a wide, a tall and a square format",
+    "The preferred corner for right-to-left and left-to-right layouts"
+   ],
+   "why": "The logo lands in the same place across all materials.",
+   "fields": [],
+   "text": {
+    "ar": "الزاوية التي تبدأ منها القراءة هي الأولى: يمين في العربي، ويسار في الإنجليزي. والوسط للأغلفة فقط.",
+    "en": "The corner where reading starts comes first: right in Arabic, left in English. The centre is for covers only."
+   },
+   "skip": ""
+  },
+  {
+   "id": "logo-misuse",
+   "chapter": "logo",
+   "level": "core",
+   "title": {
+    "ar": "أخطاء الشعار",
+    "en": "Logo misuse"
+   },
+   "shows": [
+    "Eight common mistakes drawn on the real logo: stretched, tilted, recoloured, shadowed, outlined, faded, crowded, low contrast"
+   ],
+   "why": "One picture of the mistake works better than a paragraph about it.",
+   "fields": [],
+   "text": {
+    "ar": "لا تعدّل الشعار بأي شكل. هذه أكثر الأخطاء تكرارًا.",
+    "en": "Do not change the logo in any way. These are the most common mistakes."
+   },
+   "skip": ""
+  },
+  {
+   "id": "logo-partners",
+   "chapter": "logo",
+   "level": "optional",
+   "title": {
+    "ar": "الشعار مع الشركاء",
+    "en": "Partner logos"
+   },
+   "shows": [
+    "Our logo beside a partner's, with the divider and the spacing",
+    "The same lockup stacked"
+   ],
+   "why": "Sponsorships and joint work are where logos get misused most.",
+   "fields": [],
+   "text": {
+    "ar": "الشعاران بارتفاع بصري متساوٍ، وبينهما خط رفيع ومسافة تساوي X من كل جهة.",
+    "en": "Both logos have the same visual height, with a thin line between them and X of space on each side."
+   },
+   "skip": "The brand never appears beside other brands."
+  },
+  {
+   "id": "colors",
+   "chapter": "color",
+   "level": "core",
+   "title": {
+    "ar": "لوحة الألوان",
+    "en": "Colour palette"
+   },
+   "shows": [
+    "Every brand colour as a large swatch",
+    "Its name, role, HEX and RGB, plus CMYK and Pantone when known"
+   ],
+   "why": "Exact values. Nobody picks a colour from a screenshot.",
+   "fields": [],
+   "text": {
+    "ar": "انسخ القيم كما هي: HEX وRGB للشاشات، وCMYK وبانتون للطباعة.",
+    "en": "Copy the values as they are: HEX and RGB for screens, CMYK and Pantone for print."
+   },
+   "skip": ""
+  },
+  {
+   "id": "color-scale",
+   "chapter": "color",
+   "level": "recommended",
+   "title": {
+    "ar": "تدرّجات اللون",
+    "en": "Colour scale"
+   },
+   "shows": [
+    "Ten steps of the primary colour, light to dark, with HEX values"
+   ],
+   "why": "Interfaces and charts need tints. Fixed steps stop people inventing their own.",
+   "fields": [],
+   "text": {
+    "ar": "خطوات ثابتة من اللون الأساسي للواجهات والجداول والرسوم. لا تخترع درجة جديدة.",
+    "en": "Fixed steps of the primary colour for interfaces, tables and charts. Do not invent new ones."
+   },
+   "skip": ""
+  },
+  {
+   "id": "color-balance",
+   "chapter": "color",
+   "level": "recommended",
+   "title": {
+    "ar": "توازن الألوان",
+    "en": "Colour balance"
+   },
+   "shows": [
+    "A proportional bar that shows how much of each colour a design uses"
+   ],
+   "why": "The same colours in other amounts look like another brand.",
+   "fields": [
+    {
+     "name": "items",
+     "required": 1,
+     "put": "{color, pct} per colour; `color` is the name of a palette colour; the total is 100.",
+     "sample": [
+      {
+       "color": "⟨palette colour name⟩",
+       "pct": 60
+      },
+      {
+       "color": "⟨palette colour name⟩",
+       "pct": 30
+      },
+      {
+       "color": "⟨palette colour name⟩",
+       "pct": 10
+      }
+     ]
+    }
+   ],
+   "text": {
+    "ar": "النِّسب تقريبية، والعين هي الحكم. لكن اللون الأقل يبقى الأقل في كل تصميم.",
+    "en": "The shares are approximate and the eye decides, but the smallest colour stays the smallest in every design."
+   },
+   "skip": ""
+  },
+  {
+   "id": "color-contrast",
+   "chapter": "color",
+   "level": "core",
+   "title": {
+    "ar": "التباين والوصول",
+    "en": "Contrast and accessibility"
+   },
+   "shows": [
+    "A table of every text and background pair with its measured ratio",
+    "A clear result for each: all text, large text only, or never"
+   ],
+   "why": "Calculated with the WCAG 2.2 formula: 4.5:1 for text, 3:1 for large text and icons.",
+   "fields": [],
+   "text": {
+    "ar": "النسبة محسوبة بمعيار WCAG 2.2. النص العادي يحتاج 4.5 فأكثر، والنص الكبير والأيقونات 3 فأكثر.",
+    "en": "Ratios follow WCAG 2.2. Body text needs 4.5 or more; large text and icons need 3 or more."
+   },
+   "skip": ""
+  },
+  {
+   "id": "typeface",
+   "chapter": "type",
+   "level": "core",
+   "title": {
+    "ar": "الخط",
+    "en": "Typeface"
+   },
+   "shows": [
+    "One family: a large letter, the alphabet and digits, every weight",
+    "Where to get it and its licence"
+   ],
+   "why": "The font name alone is not enough. People need the weights and the source.",
+   "fields": [
+    {
+     "name": "font",
+     "required": 0,
+     "put": "`main`, `display` or `latin`: add one slide per family. Default `main`.",
+     "sample": null
+    },
+    {
+     "name": "glyph",
+     "required": 0,
+     "put": "One or two letters drawn large.",
+     "sample": null
+    },
+    {
+     "name": "note",
+     "required": 0,
+     "put": "What the family is used for.",
+     "sample": null
+    }
+   ],
+   "text": {
+    "ar": "",
+    "en": ""
+   },
+   "skip": ""
+  },
+  {
+   "id": "type-scale",
+   "chapter": "type",
+   "level": "core",
+   "title": {
+    "ar": "تسلسل النصوص",
+    "en": "Type scale"
+   },
+   "shows": [
+    "Every text role, from display to caption, set at its real size",
+    "Size, weight and line height for each"
+   ],
+   "why": "A fixed scale makes any page look like the same brand.",
+   "fields": [
+    {
+     "name": "steps",
+     "required": 0,
+     "put": "{role, size, weight, line, sample} from large to small. Sizes are in px for a 1920 px page. Defaults are provided.",
+     "sample": null
+    }
+   ],
+   "text": {
+    "ar": "كل نص له دور، وكل دور له مقاس. لا تستخدم أكثر من ثلاثة مقاسات في الصفحة.",
+    "en": "Every text has a role and every role has a size. Use at most three sizes on a page."
+   },
+   "skip": ""
+  },
+  {
+   "id": "type-bilingual",
+   "chapter": "type",
+   "level": "recommended",
+   "title": {
+    "ar": "العربي مع الإنجليزي",
+    "en": "Arabic with English"
+   },
+   "shows": [
+    "The same message in both languages, side by side",
+    "Alignment, size match, digits and punctuation rules"
+   ],
+   "why": "Most mistakes in bilingual work come from missing rules here.",
+   "fields": [
+    {
+     "name": "ar",
+     "required": 1,
+     "put": "An Arabic headline.",
+     "sample": "⟨Arabic headline⟩"
+    },
+    {
+     "name": "en",
+     "required": 1,
+     "put": "The same headline in English.",
+     "sample": "⟨English headline⟩"
+    },
+    {
+     "name": "rules",
+     "required": 0,
+     "put": "Three or four short rules. Defaults are provided.",
+     "sample": null
+    }
+   ],
+   "text": {
+    "ar": "لكل لغة اتجاهها ومحاذاتها. لا تترجم حرفيًا، ولا تمدّ الحروف العربية لتملأ السطر.",
+    "en": "Each language keeps its own direction and alignment. Do not stretch Arabic letters to fill a line."
+   },
+   "skip": "The brand writes in one language only."
+  },
+  {
+   "id": "graphic-element",
+   "chapter": "visual",
+   "level": "recommended",
+   "title": {
+    "ar": "العنصر البصري",
+    "en": "Graphic element"
+   },
+   "shows": [
+    "The shape that belongs to the brand, taken from its mark",
+    "How it is cropped, repeated or used as a frame"
+   ],
+   "why": "People should recognise the brand with the logo covered.",
+   "fields": [
+    {
+     "name": "items",
+     "required": 0,
+     "put": "One to three of {kind, name, text}. `kind` is crop, frame, band or file (with `src`). Defaults are provided.",
+     "sample": null
+    }
+   ],
+   "text": {
+    "ar": "شكل واحد مأخوذ من الرمز، يظهر كبيرًا ومقصوصًا. لا تستخدم أكثر من عنصر في التصميم.",
+    "en": "One shape taken from the mark, shown large and cropped. Use one element per design."
+   },
+   "skip": ""
+  },
+  {
+   "id": "pattern",
+   "chapter": "visual",
+   "level": "optional",
+   "title": {
+    "ar": "النقش",
+    "en": "Pattern"
+   },
+   "shows": [
+    "Up to four patterns built from the brand's own mark: turned, bricks, outline, sparse"
+   ],
+   "why": "Fills packaging, backgrounds and fabric without stock ornament.",
+   "fields": [
+    {
+     "name": "kinds",
+     "required": 0,
+     "put": "Any of turned, bricks, outline, sparse. Default: all four.",
+     "sample": null
+    }
+   ],
+   "text": {
+    "ar": "النقش مبني من الرمز نفسه. استخدمه خلفية هادئة، ولا تضع الشعار فوقه مباشرة.",
+    "en": "The pattern is built from the mark itself. Use it as a quiet background and never put the logo directly on it."
+   },
+   "skip": ""
+  },
+  {
+   "id": "photography",
+   "chapter": "visual",
+   "level": "recommended",
+   "title": {
+    "ar": "الصور",
+    "en": "Photography"
+   },
+   "shows": [
+    "Sample photos in the right style, when the brand has them",
+    "What to look for and what to avoid: subject, light, colour, framing"
+   ],
+   "why": "Photos cover more space than any other element.",
+   "fields": [
+    {
+     "name": "do",
+     "required": 1,
+     "put": "Three to five things to look for.",
+     "sample": [
+      "⟨subject⟩",
+      "⟨light⟩",
+      "⟨framing⟩"
+     ]
+    },
+    {
+     "name": "avoid",
+     "required": 1,
+     "put": "Three to five things to avoid.",
+     "sample": [
+      "⟨avoid⟩",
+      "⟨avoid⟩",
+      "⟨avoid⟩"
+     ]
+    },
+    {
+     "name": "images",
+     "required": 0,
+     "put": "Up to three photo files the brand has the right to use.",
+     "sample": null
+    }
+   ],
+   "text": {
+    "ar": "صورة واحدة صادقة أقوى من خمس صور عامة.",
+    "en": "One honest photo says more than five generic ones."
+   },
+   "skip": ""
+  },
+  {
+   "id": "illustration",
+   "chapter": "visual",
+   "level": "optional",
+   "title": {
+    "ar": "الرسوم",
+    "en": "Illustration"
+   },
+   "shows": [
+    "One to three approved illustrations",
+    "Line, colour and subject rules"
+   ],
+   "why": "Keeps drawings from different artists in one family.",
+   "fields": [
+    {
+     "name": "images",
+     "required": 1,
+     "put": "One to three files.",
+     "sample": [
+      "⟨illustration.svg⟩"
+     ]
+    },
+    {
+     "name": "rules",
+     "required": 1,
+     "put": "Two to four rules.",
+     "sample": [
+      "⟨line⟩",
+      "⟨colour⟩"
+     ]
+    }
+   ],
+   "text": {
+    "ar": "كل الرسوم من عائلة واحدة: نفس الخط، ونفس الألوان، ونفس البساطة.",
+    "en": "All illustrations belong to one family: the same line, colours and level of detail."
+   },
+   "skip": "The brand has no illustrations."
+  },
+  {
+   "id": "icons",
+   "chapter": "visual",
+   "level": "recommended",
+   "title": {
+    "ar": "الأيقونات",
+    "en": "Icons"
+   },
+   "shows": [
+    "A set of icons in one style",
+    "The grid, the stroke width and the sizes"
+   ],
+   "why": "Mixed icon styles are the fastest way to look unfinished.",
+   "fields": [
+    {
+     "name": "names",
+     "required": 1,
+     "put": "Eight to eighteen Lucide icon names that fit the brand's work.",
+     "sample": [
+      "house",
+      "phone",
+      "mail",
+      "map-pin",
+      "calendar",
+      "clock",
+      "user",
+      "search"
+     ]
+    },
+    {
+     "name": "stroke",
+     "required": 0,
+     "put": "Stroke width on a 24 px grid. Default 1.75.",
+     "sample": null
+    }
+   ],
+   "text": {
+    "ar": "خط واحد بسماكة واحدة على شبكة 24 بكسل. ولا تخلط الأيقونات الخطية بالمصمتة.",
+    "en": "One line, one stroke width, on a 24 px grid. Do not mix outlined and solid icons."
+   },
+   "skip": ""
+  },
+  {
+   "id": "grid",
+   "chapter": "visual",
+   "level": "recommended",
+   "title": {
+    "ar": "الشبكة والمسافات",
+    "en": "Grid and spacing"
+   },
+   "shows": [
+    "Columns, gutters and margins on a screen, an A4 page and a square post",
+    "The spacing steps"
+   ],
+   "why": "Alignment is what makes separate pieces look related.",
+   "fields": [
+    {
+     "name": "base",
+     "required": 0,
+     "put": "The base spacing unit in px. Default 8.",
+     "sample": null
+    }
+   ],
+   "text": {
+    "ar": "كل المسافات مضاعفات وحدة واحدة. اربط النص والصور بالأعمدة لا بالحدس.",
+    "en": "Every distance is a multiple of one unit. Align text and pictures to the columns."
+   },
+   "skip": ""
+  },
+  {
+   "id": "motion",
+   "chapter": "visual",
+   "level": "optional",
+   "title": {
+    "ar": "الحركة",
+    "en": "Motion"
+   },
+   "shows": [
+    "Three speeds with their use",
+    "Three easing curves with their values",
+    "The reduced-motion rule"
+   ],
+   "why": "Motion is part of the identity on every screen.",
+   "fields": [
+    {
+     "name": "speeds",
+     "required": 0,
+     "put": "Three {name, ms, text}. Defaults are provided.",
+     "sample": null
+    }
+   ],
+   "text": {
+    "ar": "الحركة توضّح ما تغيّر، ثم تختفي. وإذا طلب المستخدم تقليل الحركة فاعرض العنصر في مكانه مباشرة.",
+    "en": "Motion explains what changed, then gets out of the way. When a user asks for less motion, show things in place."
+   },
+   "skip": "The brand has no digital product or video."
+  },
+  {
+   "id": "charts",
+   "chapter": "visual",
+   "level": "optional",
+   "title": {
+    "ar": "الرسوم البيانية",
+    "en": "Charts"
+   },
+   "shows": [
+    "A bar, a line and a share chart in the brand's colours",
+    "Colour order and label rules"
+   ],
+   "why": "Reports and investor decks are full of charts.",
+   "fields": [],
+   "text": {
+    "ar": "الرقم الأهم باللون الأساسي والباقي هادئ. اكتب القيمة على الشكل بدل مفتاح الألوان. الأرقام هنا للتوضيح فقط.",
+    "en": "The number that matters takes the primary colour and the rest stay quiet. Label values directly. Figures here are samples."
+   },
+   "skip": "The brand does not publish data."
+  },
+  {
+   "id": "business-card",
+   "chapter": "applications",
+   "level": "recommended",
+   "title": {
+    "ar": "بطاقة العمل",
+    "en": "Business card"
+   },
+   "shows": [
+    "Front and back at true proportions (90 x 55 mm)",
+    "Where the name, role and contact rows go"
+   ],
+   "why": "The most common printed piece.",
+   "fields": [],
+   "text": {
+    "ar": "المقاس 90 × 55 ملم. وجه للشعار وحده، ووجه للمعلومات.",
+    "en": "90 x 55 mm. One side for the logo alone, one side for the details."
+   },
+   "skip": ""
+  },
+  {
+   "id": "letterhead",
+   "chapter": "applications",
+   "level": "recommended",
+   "title": {
+    "ar": "الورق الرسمي",
+    "en": "Letterhead"
+   },
+   "shows": [
+    "An A4 sheet with the logo, margins and contact line, and an envelope"
+   ],
+   "why": "Letters, quotes and contracts carry the brand into formal places.",
+   "fields": [],
+   "text": {
+    "ar": "ورقة A4 بهوامش 20 ملم. الشعار في بداية القراءة، ومعلومات التواصل في الأسفل.",
+    "en": "A4 with 20 mm margins. The logo sits where reading starts and the contact line at the foot."
+   },
+   "skip": ""
+  },
+  {
+   "id": "email-signature",
+   "chapter": "applications",
+   "level": "optional",
+   "title": {
+    "ar": "توقيع البريد",
+    "en": "Email signature"
+   },
+   "shows": [
+    "The signature inside a message window",
+    "Order of name, role and contact rows"
+   ],
+   "why": "Sent hundreds of times a day, so it has to be right once.",
+   "fields": [],
+   "text": {
+    "ar": "نص حقيقي لا صورة، حتى يُنسخ الرقم ويُقرأ على الجوال.",
+    "en": "Real text, not a picture, so numbers can be copied and it reads well on a phone."
+   },
+   "skip": ""
+  },
+  {
+   "id": "app-icon",
+   "chapter": "applications",
+   "level": "recommended",
+   "title": {
+    "ar": "أيقونة التطبيق",
+    "en": "App icon"
+   },
+   "shows": [
+    "The mark on its icon tile",
+    "The same icon at 180, 64, 32 and 16 px"
+   ],
+   "why": "The smallest place the brand lives. It must still read.",
+   "fields": [],
+   "text": {
+    "ar": "الرمز وحده دون نص. اختبره على 16 بكسل قبل اعتماده.",
+    "en": "The mark alone, without text. Check it at 16 px before you approve it."
+   },
+   "skip": ""
+  },
+  {
+   "id": "social",
+   "chapter": "applications",
+   "level": "recommended",
+   "title": {
+    "ar": "التواصل الاجتماعي",
+    "en": "Social media"
+   },
+   "shows": [
+    "One to three posts in three colour treatments",
+    "The profile picture"
+   ],
+   "why": "Where most people meet the brand first.",
+   "fields": [
+    {
+     "name": "posts",
+     "required": 1,
+     "put": "One to three {headline, text, image}. `image` is optional.",
+     "sample": [
+      {
+       "headline": "⟨headline⟩",
+       "text": "⟨one line⟩"
+      },
+      {
+       "headline": "⟨headline⟩",
+       "text": "⟨one line⟩"
+      },
+      {
+       "headline": "⟨headline⟩",
+       "text": "⟨one line⟩"
+      }
+     ]
+    }
+   ],
+   "text": {
+    "ar": "رسالة واحدة في كل منشور، وثلاث معالجات لونية نبدّل بينها.",
+    "en": "One message per post, and three colour treatments to rotate."
+   },
+   "skip": ""
+  },
+  {
+   "id": "website",
+   "chapter": "applications",
+   "level": "optional",
+   "title": {
+    "ar": "الموقع",
+    "en": "Website"
+   },
+   "shows": [
+    "The home page in a browser and on a phone"
+   ],
+   "why": "Shows type, colour and buttons working together.",
+   "fields": [
+    {
+     "name": "headline",
+     "required": 1,
+     "put": "The page headline.",
+     "sample": "⟨headline⟩"
+    },
+    {
+     "name": "text",
+     "required": 1,
+     "put": "One line under it.",
+     "sample": "⟨one line⟩"
+    },
+    {
+     "name": "cta",
+     "required": 1,
+     "put": "Button label.",
+     "sample": "⟨button⟩"
+    },
+    {
+     "name": "nav",
+     "required": 1,
+     "put": "Three or four menu words.",
+     "sample": [
+      "⟨menu⟩",
+      "⟨menu⟩",
+      "⟨menu⟩"
+     ]
+    }
+   ],
+   "text": {
+    "ar": "عنوان واحد كبير وزر واحد أساسي. اللون الأساسي للزر وحده.",
+    "en": "One large headline and one main button. The primary colour belongs to the button."
+   },
+   "skip": ""
+  },
+  {
+   "id": "presentation",
+   "chapter": "applications",
+   "level": "optional",
+   "title": {
+    "ar": "العروض التقديمية",
+    "en": "Presentations"
+   },
+   "shows": [
+    "Four sample slides: cover, text, number, closing"
+   ],
+   "why": "Teams make decks every week. Give them a pattern to follow.",
+   "fields": [
+    {
+     "name": "headline",
+     "required": 1,
+     "put": "A sample cover headline.",
+     "sample": "⟨headline⟩"
+    },
+    {
+     "name": "point",
+     "required": 1,
+     "put": "A sample sentence.",
+     "sample": "⟨a sentence⟩"
+    },
+    {
+     "name": "number",
+     "required": 1,
+     "put": "A true number and what it measures: {value, label}.",
+     "sample": {
+      "value": "⟨number⟩",
+      "label": "⟨what it measures⟩"
+     }
+    }
+   ],
+   "text": {
+    "ar": "فكرة واحدة في كل شريحة. ابنِ العرض بمهارة kickoff-slides بنفس الألوان والخطوط.",
+    "en": "One idea per slide. Build decks with kickoff-slides in the same colours and fonts."
+   },
+   "skip": ""
+  },
+  {
+   "id": "signage",
+   "chapter": "applications",
+   "level": "optional",
+   "title": {
+    "ar": "اللوحات",
+    "en": "Signage"
+   },
+   "shows": [
+    "A facade sign and a wayfinding totem"
+   ],
+   "why": "Large sizes and long distances need their own rules.",
+   "fields": [
+    {
+     "name": "directions",
+     "required": 1,
+     "put": "Two to four {text, icon}.",
+     "sample": [
+      {
+       "text": "⟨place⟩",
+       "icon": "arrow-left"
+      },
+      {
+       "text": "⟨place⟩",
+       "icon": "arrow-left"
+      },
+      {
+       "text": "⟨place⟩",
+       "icon": "arrow-left"
+      }
+     ]
+    }
+   ],
+   "text": {
+    "ar": "على الواجهة: الشعار وحده. وفي الإرشاد: أيقونة ونص كبير بتباين عالٍ.",
+    "en": "On the facade, the logo alone. For directions, an icon and large text with high contrast."
+   },
+   "skip": "The brand has no physical place."
+  },
+  {
+   "id": "merch",
+   "chapter": "applications",
+   "level": "optional",
+   "title": {
+    "ar": "المطبوعات والهدايا",
+    "en": "Merchandise"
+   },
+   "shows": [
+    "A tote bag, a cup and a badge"
+   ],
+   "why": "Shows how quiet the logo can be on a real object.",
+   "fields": [],
+   "text": {
+    "ar": "لون واحد وعنصر واحد في كل قطعة. القطعة الجميلة تُستخدم، والإعلان يُرمى.",
+    "en": "One colour and one element per item. People keep a nice object and throw away an advert."
+   },
+   "skip": "The brand makes no printed items."
+  },
+  {
+   "id": "mockup",
+   "chapter": "applications",
+   "level": "optional",
+   "title": {
+    "ar": "تطبيق حقيقي",
+    "en": "Real application"
+   },
+   "shows": [
+    "One full-page photo of the identity in use",
+    "A short caption"
+   ],
+   "why": "A real photo is the strongest proof the system works.",
+   "fields": [
+    {
+     "name": "image",
+     "required": 1,
+     "put": "A photo file, 1920 x 1080 or larger.",
+     "sample": "⟨photo.jpg⟩"
+    },
+    {
+     "name": "caption",
+     "required": 1,
+     "put": "What it shows.",
+     "sample": "⟨caption⟩"
+    }
+   ],
+   "text": {
+    "ar": "",
+    "en": ""
+   },
+   "skip": "There is no real photo yet. Never present a render as a real photo."
+  },
+  {
+   "id": "files",
+   "chapter": "finish",
+   "level": "core",
+   "title": {
+    "ar": "الملفات والصيغ",
+    "en": "Files and formats"
+   },
+   "shows": [
+    "A table of file formats and when to use each",
+    "Where the files live"
+   ],
+   "why": "Most wrong logos come from people who could not find the right file.",
+   "fields": [
+    {
+     "name": "location",
+     "required": 1,
+     "put": "The folder or link that holds the brand files.",
+     "sample": "⟨where the files are⟩"
+    },
+    {
+     "name": "items",
+     "required": 0,
+     "put": "{name, format, use} rows. Defaults are provided.",
+     "sample": null
+    }
+   ],
+   "text": {
+    "ar": "خذ الملف من المصدر كل مرة، ولا تنسخه من عرض أو صورة شاشة.",
+    "en": "Take the file from the source every time, never from a deck or a screenshot."
+   },
+   "skip": ""
+  },
+  {
+   "id": "checklist",
+   "chapter": "finish",
+   "level": "recommended",
+   "title": {
+    "ar": "قبل النشر",
+    "en": "Before you publish"
+   },
+   "shows": [
+    "Six to eight yes-or-no questions"
+   ],
+   "why": "The page people print and keep beside the screen.",
+   "fields": [
+    {
+     "name": "items",
+     "required": 0,
+     "put": "Six to eight short questions. Defaults are provided.",
+     "sample": null
+    }
+   ],
+   "text": {
+    "ar": "مرّ على هذه الأسئلة قبل أي نشر أو طباعة. إجابة واحدة بـ«لا» تعني الرجوع للدليل.",
+    "en": "Go through these before anything is published or printed. One “no” means back to the guide."
+   },
+   "skip": ""
+  },
+  {
+   "id": "governance",
+   "chapter": "finish",
+   "level": "recommended",
+   "title": {
+    "ar": "الملكية والاعتماد",
+    "en": "Ownership and approval"
+   },
+   "shows": [
+    "Who owns the guide and who approves exceptions",
+    "What needs approval and what does not",
+    "The version history"
+   ],
+   "why": "A guide without an owner is out of date within a year.",
+   "fields": [
+    {
+     "name": "owner",
+     "required": 1,
+     "put": "Role or name of the owner.",
+     "sample": "⟨owner⟩"
+    },
+    {
+     "name": "approval",
+     "required": 1,
+     "put": "What needs approval.",
+     "sample": "⟨what needs approval⟩"
+    },
+    {
+     "name": "free",
+     "required": 1,
+     "put": "What anyone may do without asking.",
+     "sample": "⟨what does not⟩"
+    },
+    {
+     "name": "versions",
+     "required": 1,
+     "put": "{version, date, note}, newest first.",
+     "sample": [
+      {
+       "version": "1.0",
+       "date": "⟨date⟩",
+       "note": "⟨first issue⟩"
+      }
+     ]
+    }
+   ],
+   "text": {
+    "ar": "شخص واحد مسؤول عن الدليل، وكل تعديل له رقم وتاريخ.",
+    "en": "One person owns the guide, and every change has a number and a date."
+   },
+   "skip": ""
+  },
+  {
+   "id": "closing",
+   "chapter": "finish",
+   "level": "core",
+   "title": {
+    "ar": "الختام",
+    "en": "Closing"
+   },
+   "shows": [
+    "The logo",
+    "Who to contact about the brand"
+   ],
+   "why": "Ends with a person to ask.",
+   "fields": [
+    {
+     "name": "text",
+     "required": 1,
+     "put": "Contact line for brand questions.",
+     "sample": "⟨brand contact⟩"
+    },
+    {
+     "name": "title",
+     "required": 0,
+     "put": "Default: Questions? Ask us.",
+     "sample": null
+    }
+   ],
+   "text": {
+    "ar": "",
+    "en": ""
+   },
+   "skip": ""
+  }
+ ],
+ "labels": {
+  "guide": {
+   "ar": "دليل الهوية",
+   "en": "Brand guidelines"
+  },
+  "version": {
+   "ar": "الإصدار",
+   "en": "Version"
+  },
+  "ask": {
+   "ar": "عندك سؤال؟",
+   "en": "Questions?"
+  },
+  "rgb": {
+   "ar": "RGB",
+   "en": "RGB"
+  },
+  "primary": {
+   "ar": "الأساسي",
+   "en": "Primary"
+  },
+  "horizontal": {
+   "ar": "الأفقي",
+   "en": "Horizontal"
+  },
+  "vertical": {
+   "ar": "العمودي",
+   "en": "Vertical"
+  },
+  "mark": {
+   "ar": "الرمز",
+   "en": "Mark"
+  },
+  "use-primary": {
+   "ar": "الاختيار الأول في كل تصميم",
+   "en": "The first choice in any design"
+  },
+  "use-horizontal": {
+   "ar": "للترويسات والمساحات العريضة",
+   "en": "Headers and wide spaces"
+  },
+  "use-vertical": {
+   "ar": "للمساحات الطولية والمربعة",
+   "en": "Tall and square spaces"
+  },
+  "use-mark": {
+   "ar": "للأيقونات والمساحات الصغيرة",
+   "en": "Icons and small spaces"
+  },
+  "on-light": {
+   "ar": "على الفاتح",
+   "en": "On light"
+  },
+  "on-dark": {
+   "ar": "على الداكن",
+   "en": "On dark"
+  },
+  "on-primary": {
+   "ar": "على اللون الأساسي",
+   "en": "On the primary colour"
+  },
+  "one-black": {
+   "ar": "لون واحد، أسود",
+   "en": "One colour, black"
+  },
+  "one-white": {
+   "ar": "لون واحد، أبيض",
+   "en": "One colour, white"
+  },
+  "x-is": {
+   "ar": "الوحدة X تساوي {v} ارتفاع الشعار",
+   "en": "X = {v} of the logo's height"
+  },
+  "half": {
+   "ar": "نصف",
+   "en": "half"
+  },
+  "quarter": {
+   "ar": "ربع",
+   "en": "a quarter"
+  },
+  "third": {
+   "ar": "ثلث",
+   "en": "a third"
+  },
+  "full": {
+   "ar": "كامل",
+   "en": "all"
+  },
+  "print": {
+   "ar": "الطباعة",
+   "en": "Print"
+  },
+  "screen": {
+   "ar": "الشاشة",
+   "en": "Screen"
+  },
+  "mm": {
+   "ar": "ملم",
+   "en": "mm"
+  },
+  "px": {
+   "ar": "بكسل",
+   "en": "px"
+  },
+  "stretch": {
+   "ar": "لا تمدّه",
+   "en": "Do not stretch"
+  },
+  "tilt": {
+   "ar": "لا تُمله",
+   "en": "Do not tilt"
+  },
+  "recolor": {
+   "ar": "لا تغيّر لونه",
+   "en": "Do not recolour"
+  },
+  "shadow": {
+   "ar": "لا تضف ظلًا",
+   "en": "Do not add a shadow"
+  },
+  "outline": {
+   "ar": "لا تفرّغه",
+   "en": "Do not outline"
+  },
+  "fade": {
+   "ar": "لا تخفّف لونه",
+   "en": "Do not fade"
+  },
+  "crowd": {
+   "ar": "لا تزاحمه",
+   "en": "Do not crowd"
+  },
+  "low": {
+   "ar": "لا تضعه على لون قريب",
+   "en": "Do not blend in"
+  },
+  "partner": {
+   "ar": "شعار الشريك",
+   "en": "Partner logo"
+  },
+  "best": {
+   "ar": "الأفضل",
+   "en": "Best"
+  },
+  "allowed": {
+   "ar": "مسموح",
+   "en": "Allowed"
+  },
+  "cover-only": {
+   "ar": "للأغلفة",
+   "en": "Covers only"
+  },
+  "wide": {
+   "ar": "عريض",
+   "en": "Wide"
+  },
+  "tall": {
+   "ar": "طولي",
+   "en": "Tall"
+  },
+  "square": {
+   "ar": "مربع",
+   "en": "Square"
+  },
+  "say": {
+   "ar": "نقول",
+   "en": "We say"
+  },
+  "avoid": {
+   "ar": "لا نقول",
+   "en": "We do not say"
+  },
+  "right": {
+   "ar": "صحيح",
+   "en": "Right"
+  },
+  "wrong": {
+   "ar": "خطأ",
+   "en": "Wrong"
+  },
+  "do": {
+   "ar": "ابحث عن",
+   "en": "Look for"
+  },
+  "dont": {
+   "ar": "تجنّب",
+   "en": "Avoid"
+  },
+  "but-not": {
+   "ar": "لكن ليس",
+   "en": "But not"
+  },
+  "tagline": {
+   "ar": "الشعار اللفظي",
+   "en": "Tagline"
+  },
+  "one-liner": {
+   "ar": "الجملة التعريفية",
+   "en": "One sentence"
+  },
+  "paragraph": {
+   "ar": "الفقرة التعريفية",
+   "en": "Short paragraph"
+  },
+  "all-text": {
+   "ar": "كل النصوص",
+   "en": "All text"
+  },
+  "large-only": {
+   "ar": "الكبير فقط",
+   "en": "Large only"
+  },
+  "never": {
+   "ar": "لا يُستخدم",
+   "en": "Never"
+  },
+  "text-on": {
+   "ar": "لون النص",
+   "en": "Text colour"
+  },
+  "bg": {
+   "ar": "الخلفية",
+   "en": "Background"
+  },
+  "source": {
+   "ar": "المصدر",
+   "en": "Source"
+  },
+  "licence": {
+   "ar": "الرخصة",
+   "en": "Licence"
+  },
+  "weights": {
+   "ar": "الأوزان",
+   "en": "Weights"
+  },
+  "size": {
+   "ar": "المقاس",
+   "en": "Size"
+  },
+  "line": {
+   "ar": "ارتفاع السطر",
+   "en": "Line height"
+  },
+  "r-display": {
+   "ar": "عنوان رئيسي",
+   "en": "Display"
+  },
+  "r-title": {
+   "ar": "عنوان",
+   "en": "Title"
+  },
+  "r-heading": {
+   "ar": "عنوان فرعي",
+   "en": "Heading"
+  },
+  "r-body": {
+   "ar": "نص",
+   "en": "Body"
+  },
+  "r-caption": {
+   "ar": "تعليق",
+   "en": "Caption"
+  },
+  "s-title": {
+   "ar": "عنوان يقول الفكرة",
+   "en": "A title states the idea"
+  },
+  "s-heading": {
+   "ar": "عنوان فرعي يقسّم النص",
+   "en": "A heading divides the text"
+  },
+  "s-body": {
+   "ar": "نص القراءة هادئ وواضح، وأسطره قصيرة.",
+   "en": "Body text is calm and clear, in short lines."
+  },
+  "s-caption": {
+   "ar": "تعليق قصير تحت صورة أو جدول",
+   "en": "A short note under a picture or table"
+  },
+  "w100": {
+   "ar": "نحيف جدًا",
+   "en": "Thin"
+  },
+  "w200": {
+   "ar": "خفيف جدًا",
+   "en": "ExtraLight"
+  },
+  "w300": {
+   "ar": "خفيف",
+   "en": "Light"
+  },
+  "w400": {
+   "ar": "عادي",
+   "en": "Regular"
+  },
+  "w500": {
+   "ar": "متوسط",
+   "en": "Medium"
+  },
+  "w600": {
+   "ar": "نصف عريض",
+   "en": "SemiBold"
+  },
+  "w700": {
+   "ar": "عريض",
+   "en": "Bold"
+  },
+  "w800": {
+   "ar": "عريض جدًا",
+   "en": "ExtraBold"
+  },
+  "w900": {
+   "ar": "أسود",
+   "en": "Black"
+  },
+  "turned": {
+   "ar": "دوران",
+   "en": "Turned"
+  },
+  "bricks": {
+   "ar": "تراكب",
+   "en": "Bricks"
+  },
+  "p-outline": {
+   "ar": "خطوط",
+   "en": "Outline"
+  },
+  "sparse": {
+   "ar": "متباعد",
+   "en": "Sparse"
+  },
+  "crop": {
+   "ar": "مقصوص كبير",
+   "en": "Large crop"
+  },
+  "frame": {
+   "ar": "إطار",
+   "en": "Frame"
+  },
+  "band": {
+   "ar": "شريط",
+   "en": "Band"
+  },
+  "crop-t": {
+   "ar": "للأغلفة والخلفيات الكبيرة",
+   "en": "Covers and large backgrounds"
+  },
+  "frame-t": {
+   "ar": "لوحة لون تحمل النص",
+   "en": "A colour panel that holds text"
+  },
+  "band-t": {
+   "ar": "لأطراف الصفحات والتغليف",
+   "en": "Page edges and packaging"
+  },
+  "grid24": {
+   "ar": "شبكة 24 بكسل",
+   "en": "24 px grid"
+  },
+  "stroke": {
+   "ar": "سماكة الخط {v}",
+   "en": "Stroke {v}"
+  },
+  "sizes": {
+   "ar": "المقاسات 16، 24، 32، 48",
+   "en": "Sizes 16, 24, 32, 48"
+  },
+  "cols": {
+   "ar": "{n} أعمدة",
+   "en": "{n} columns"
+  },
+  "cols12": {
+   "ar": "{n} عمودًا",
+   "en": "{n} columns"
+  },
+  "gutter": {
+   "ar": "المسافة بين الأعمدة",
+   "en": "Gutter"
+  },
+  "margin": {
+   "ar": "الهامش",
+   "en": "Margin"
+  },
+  "spacing": {
+   "ar": "خطوات المسافة",
+   "en": "Spacing steps"
+  },
+  "post": {
+   "ar": "منشور مربع",
+   "en": "Square post"
+  },
+  "fast": {
+   "ar": "سريعة",
+   "en": "Fast"
+  },
+  "base": {
+   "ar": "أساسية",
+   "en": "Base"
+  },
+  "slow": {
+   "ar": "هادئة",
+   "en": "Slow"
+  },
+  "fast-t": {
+   "ar": "الأزرار والتحويم",
+   "en": "Buttons and hover"
+  },
+  "base-t": {
+   "ar": "الفتح والإغلاق",
+   "en": "Open and close"
+  },
+  "slow-t": {
+   "ar": "دخول العناوين والمشاهد",
+   "en": "Titles and scenes"
+  },
+  "enter": {
+   "ar": "دخول",
+   "en": "Enter"
+  },
+  "move": {
+   "ar": "تنقّل",
+   "en": "Move"
+  },
+  "exit": {
+   "ar": "خروج",
+   "en": "Exit"
+  },
+  "ms": {
+   "ar": "ملّي ثانية",
+   "en": "ms"
+  },
+  "bars": {
+   "ar": "مقارنة",
+   "en": "Compare"
+  },
+  "trend": {
+   "ar": "اتجاه",
+   "en": "Trend"
+  },
+  "share": {
+   "ar": "حصة",
+   "en": "Share"
+  },
+  "front": {
+   "ar": "الوجه",
+   "en": "Front"
+  },
+  "back": {
+   "ar": "الظهر",
+   "en": "Back"
+  },
+  "envelope": {
+   "ar": "الظرف",
+   "en": "Envelope"
+  },
+  "new-message": {
+   "ar": "رسالة جديدة",
+   "en": "New message"
+  },
+  "regards": {
+   "ar": "مع التحية،",
+   "en": "Kind regards,"
+  },
+  "location": {
+   "ar": "مكان الملفات",
+   "en": "Where the files are"
+  },
+  "file": {
+   "ar": "الملف",
+   "en": "File"
+  },
+  "format": {
+   "ar": "الصيغة",
+   "en": "Format"
+  },
+  "when": {
+   "ar": "متى",
+   "en": "When"
+  },
+  "owner": {
+   "ar": "المسؤول",
+   "en": "Owner"
+  },
+  "needs": {
+   "ar": "يحتاج اعتمادًا",
+   "en": "Needs approval"
+  },
+  "free": {
+   "ar": "لا يحتاج اعتمادًا",
+   "en": "No approval needed"
+  },
+  "history": {
+   "ar": "سجل الإصدارات",
+   "en": "Version history"
+  },
+  "date": {
+   "ar": "التاريخ",
+   "en": "Date"
+  },
+  "change": {
+   "ar": "التغيير",
+   "en": "Change"
+  },
+  "facade": {
+   "ar": "الواجهة",
+   "en": "Facade"
+  },
+  "totem": {
+   "ar": "اللوحة الإرشادية",
+   "en": "Wayfinding"
+  },
+  "tote": {
+   "ar": "حقيبة",
+   "en": "Tote bag"
+  },
+  "cup": {
+   "ar": "كوب",
+   "en": "Cup"
+  },
+  "badge": {
+   "ar": "بطاقة تعريف",
+   "en": "Badge"
+  }
+ },
+ "defaults": {
+  "how-to": {
+   "ar": [
+    {
+     "name": "لمن",
+     "text": "للفريق والوكالات والمطابع والشركاء، ولكل من يستخدم اسمنا."
+    },
+    {
+     "name": "الثابت",
+     "text": "الشعار والألوان والخطوط تُستخدم كما هي دون تعديل."
+    },
+    {
+     "name": "المرن",
+     "text": "التكوين والصور والرسالة تتغيّر حسب الموقف داخل الحدود المذكورة."
+    },
+    {
+     "name": "عند الشك",
+     "text": "لم تجد الجواب؟ اسأل مسؤول الهوية قبل النشر."
+    }
+   ],
+   "en": [
+    {
+     "name": "Who it is for",
+     "text": "The team, agencies, printers, partners and anyone who uses our name."
+    },
+    {
+     "name": "What is fixed",
+     "text": "The logo, colours and fonts are used as they are."
+    },
+    {
+     "name": "What is free",
+     "text": "Layout, photos and message change with the situation, inside the limits here."
+    },
+    {
+     "name": "When in doubt",
+     "text": "If the answer is not here, ask the brand owner before you publish."
+    }
+   ]
+  },
+  "type-bilingual": {
+   "ar": [
+    "كل لغة تبدأ من جهتها، ولا توسيط للنصوص الطويلة",
+    "قارن الحجمين بالعين لا بالرقم، فالحروف تختلف في ارتفاعها",
+    "نظام أرقام واحد في المستند كله",
+    "لا تباعد بين الحروف العربية، ولا تمديد"
+   ],
+   "en": [
+    "Each language starts from its own side; long text is never centred",
+    "Match sizes by eye, not by number: letter heights differ",
+    "One digit system in the whole document",
+    "No letter spacing or stretching in Arabic"
+   ]
+  },
+  "files": {
+   "ar": [
+    {
+     "name": "الشعار للشاشات",
+     "format": "SVG",
+     "use": "المواقع والتطبيقات والعروض"
+    },
+    {
+     "name": "الشعار للطباعة",
+     "format": "PDF / EPS",
+     "use": "المطابع واللوحات والتغليف"
+    },
+    {
+     "name": "الشعار كصورة",
+     "format": "PNG",
+     "use": "المستندات المكتبية، بخلفية شفافة"
+    },
+    {
+     "name": "الخطوط",
+     "format": "TTF / OTF",
+     "use": "التثبيت على أجهزة الفريق حسب الرخصة"
+    },
+    {
+     "name": "الألوان",
+     "format": "ASE / JSON",
+     "use": "برامج التصميم والكود"
+    }
+   ],
+   "en": [
+    {
+     "name": "Logo for screens",
+     "format": "SVG",
+     "use": "Websites, apps and decks"
+    },
+    {
+     "name": "Logo for print",
+     "format": "PDF / EPS",
+     "use": "Printers, signs and packaging"
+    },
+    {
+     "name": "Logo as a picture",
+     "format": "PNG",
+     "use": "Office documents, transparent background"
+    },
+    {
+     "name": "Fonts",
+     "format": "TTF / OTF",
+     "use": "Installed on team computers under the licence"
+    },
+    {
+     "name": "Colours",
+     "format": "ASE / JSON",
+     "use": "Design tools and code"
+    }
+   ]
+  },
+  "checklist": {
+   "ar": [
+    "هل الشعار من الملف الأصلي، دون تعديل؟",
+    "هل حوله مساحة الأمان كاملة؟",
+    "هل عرضه أكبر من أصغر مقاس؟",
+    "هل الألوان بقيمها الصحيحة؟",
+    "هل النص مقروء وتباينه كافٍ؟",
+    "هل الخطوط من عائلة العلامة؟",
+    "هل الاسم مكتوب بصيغته المعتمدة؟",
+    "هل راجعه شخص آخر؟"
+   ],
+   "en": [
+    "Is the logo the original file, unchanged?",
+    "Is its clear space empty?",
+    "Is it wider than the minimum size?",
+    "Are the colours the exact values?",
+    "Is the text readable, with enough contrast?",
+    "Are the fonts from the brand family?",
+    "Is the name spelled the approved way?",
+    "Has someone else checked it?"
+   ]
+  }
+ }
+}

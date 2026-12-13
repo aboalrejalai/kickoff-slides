@@ -11,6 +11,7 @@ Kickoff Slides is MIT-licensed (see `LICENSE`). The parts below keep their own l
 | Layout presets | `resources/layout-presets/` | MIT (`resources/layout-presets/LICENSE`) | 2025 Zara Zhang |
 | Twelve compositions based on those presets | `resources/engine/nm-runtime/nm-layout.css` | MIT (`resources/layout-presets/LICENSE`) | 2025 Zara Zhang |
 | Temml 0.14.0 (TeX to MathML, optional) | `resources/engine/nm-runtime/vendor/temml.min.js` | MIT (`resources/engine/nm-runtime/vendor/temml.LICENSE.txt`) | 2020 Ron Kok |
+| Lucide 0.469.0 icons, portions from Feather | `resources/icons/lucide.json` | ISC, and MIT for the Feather portions (`resources/icons/LICENSE`) | Lucide Contributors; 2013-2022 Cole Bemis |
 | PowerPoint export: equation wrapper, Morph markup and right-to-left rules follow PPT Master | `resources/engine/nm-runtime/nm-pptx.js` | MIT (same terms as below) | 2025-2026 Hugo He |
 | PowerPoint export: embedded-font slots follow dom-to-pptx | `resources/engine/nm-runtime/nm-pptx.js` | MIT (same terms as below) | 2025 Atharva Dharmendra Jagtap and dom-to-pptx contributors |
 
@@ -57,5 +58,7 @@ License text as stated in each font file's OpenType `name` table.
 Thmanyah and ZIAN fonts are not bundled because their licenses forbid redistribution; `stage-fonts` uses them from the user's own font folders (or `NM_FONTS_DIR`) when present. Decks staged with the user's own fonts contain those files in `assets/fonts/`; do not publish that folder.
 
 ## Example images
+
+`examples/brand-guidelines/` shows a fictional brand; its logo was drawn for this repository.
 
 `examples/showcase/assets/img/` images are generated locally and recorded in `credits.json` (CC0).

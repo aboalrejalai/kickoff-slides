@@ -161,3 +161,12 @@ test('a deck that does not link nm-pptx.js still has the button and loads it on 
   const z = await save(await open(t, file));
   assert.match(z['ppt/slides/slide1.xml'], /عنوان/);
 });
+
+test('a drawing is cut at the edge of a box that hides its overflow', async (t) => {
+  const html = readFileSync(join(root, 'assets', 'deck-template.html'), 'utf8').replace(/<section[\s\S]*<\/section>/, `<section class="slide"><h1>عنوان</h1>
+    <div style="position:absolute;left:600px;top:400px;width:200px;height:200px;overflow:hidden"><svg viewBox="0 0 400 400" width="400" height="400" style="position:absolute;left:-100px;top:-100px"><circle cx="200" cy="200" r="180" fill="#f00"/><path d="M0 150H400" stroke="#00f" stroke-width="4" fill="none"/></svg></div></section>`);
+  const s = (await save(await open(t, build('cut.html', html))))['ppt/slides/slide1.xml'], px = 6350;
+  const boxes = [...s.matchAll(/<p:sp>(?:(?!<\/p:sp>)[\s\S])*?<a:off x="(-?\d+)" y="(-?\d+)"\/><a:ext cx="(\d+)" cy="(\d+)"\/>(?:(?!<\/p:sp>)[\s\S])*?custGeom/g)].map((m) => m.slice(1, 5).map((v) => v / px));
+  assert.equal(boxes.length, 2);
+  for (const [x, y, w, h] of boxes) assert.ok(x >= 599 && y >= 399 && x + w <= 801 && y + h <= 601, [x, y, w, h].join(' '));
+});

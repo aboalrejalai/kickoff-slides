@@ -2,11 +2,11 @@
 
 Cinematic 1920x1080 HTML presentations, written by an AI agent from a plan. You describe the story and the content; the bundled runtime handles every transition, step, morph, camera move, diagram and chart through `data-*` attributes, with no hand-written JavaScript. Arabic (right to left) and English decks are both first-class.
 
-The same engine builds print-ready A4 exams and worksheets from photos or text, and every file can carry its own one-click PDF and an editable PowerPoint download.
+The same engine builds complete brand guidelines from a logo, colours and a font, and print-ready A4 exams and worksheets from photos or text. Every file can carry its own one-click PDF and an editable PowerPoint download.
 
 | | |
 | :--- | :--- |
-| Version | 0.0.6 (see [CHANGELOG](CHANGELOG.md)) |
+| Version | 0.0.7 (see [CHANGELOG](CHANGELOG.md)) |
 | Author | Mohammed Abo Alrejal ([@aboalrejalai](https://github.com/aboalrejalai)) |
 | License | MIT, see [LICENSE](LICENSE) |
 | Works with | Claude Code, Codex, OpenCode, Antigravity |
@@ -43,6 +43,31 @@ In a finished deck:
 | E | Edit text in place |
 | ? | Shortcut list |
 
+### Brand guidelines
+
+Send your logo, colours and font: "Use kickoff-slides to make our brand guidelines". You get a brand book in Arabic or English as HTML, PDF and an editable PowerPoint. Everything on it is drawn from your own logo and colours, so two brands never get the same guide.
+
+[![Slides from the example guide](examples/brand-guidelines/preview.jpg)](examples/brand-guidelines/brand-guidelines.pdf)
+
+The guide has no fixed number of slides. You choose from 50 types:
+
+| Chapter | Slides |
+| :--- | :--- |
+| Start | Cover, Contents, How to use this guide, Chapter divider |
+| The brand | Our story, Purpose, Values, Personality, Audience, Voice and tone, Key messages, Writing the name |
+| Logo | Primary logo, Logo versions, Logo construction, Clear space, Minimum size, Logo on backgrounds, Logo placement, Logo misuse, Partner logos |
+| Colour | Colour palette, Colour scale, Colour balance, Contrast and accessibility |
+| Typography | Typeface, Type scale, Arabic with English |
+| Visual language | Graphic element, Pattern, Photography, Illustration, Icons, Grid and spacing, Motion, Charts |
+| Applications | Business card, Letterhead, Email signature, App icon, Social media, Website, Presentations, Signage, Merchandise, Real application |
+| Delivery | Files and formats, Before you publish, Ownership and approval, Closing |
+
+- [Every slide type: what is on it, why, and what to write](references/guideline-slides.md)
+- [The workflow and every `brand.json` field](references/guidelines.md)
+- [A finished guide for a fictional brand (PDF)](examples/brand-guidelines/brand-guidelines.pdf) and [its files](examples/brand-guidelines/)
+
+The types follow what published brand guidelines of governments, universities and large companies contain, and contrast is measured with WCAG 2.2.
+
 ### Exams and worksheets
 
 Send a photo, a scan or the text: "Use kickoff-slides to type up this exam". You get one HTML file with A4 pages, equations as real math and figures redrawn as vector drawings. It works offline, and its bar saves the PDF or PowerPoint. `assets/example-exam.html` is a complete example.
@@ -77,8 +102,22 @@ Every deck has a **Save PDF** button in the control bar (or press **P**). It sho
 | Plan and checks | `plan-lint`, `scaffold` from the plan, `audit-deck` and a headless Chrome `check` (overflow, clipped text, contrast, fonts, density) |
 | Kickoff Slides Studio | A local visual editor for manual edits and pinned notes for the agent |
 | Exam pages (`references/exams.md`) | A4 components for questions, options, figures and answer space, with a layout check that names clipped pages |
+| Brand guidelines (`scripts/guidelines.py`) | 50 documented slide types, three looks, Arabic and English, a check that lists every missing field, file and colour |
 | PowerPoint and PDF (`scripts/build.py`) | One self-contained file with both downloads inside |
 | Showcase (`examples/showcase/`) | A 14-slide deck that uses every feature and passes every check |
+
+## Where things are
+
+| Folder | What is in it |
+| :--- | :--- |
+| `SKILL.md` | Start here: which workflow fits the request |
+| `references/` | One page per subject: [brand guidelines](references/guidelines.md), [their slide types](references/guideline-slides.md), [exams](references/exams.md), [PowerPoint](references/powerpoint.md), [deck plan](references/deck-plan.md), [motion](references/morph-and-motion.md), [diagrams](references/diagrams.md) and more |
+| `scripts/` | The commands: `deck_helper.py` (decks), `guidelines.py` (brand guides), `build.py` (one file with PDF and PowerPoint) |
+| `assets/` | Templates: exam, one-file deck, and `guidelines/catalog.json` (slide types and their default words) |
+| `examples/` | [`showcase/`](examples/showcase/) (a deck) and [`brand-guidelines/`](examples/brand-guidelines/) (a brand guide) |
+| `resources/` | Engine, fonts, icons, themes and the built editor |
+| `editor/` | Source of the visual editor |
+| `tests/` | Checks that run on every push |
 
 ## Requirements
 
@@ -101,6 +140,10 @@ python3 scripts/deck_helper.py edit --html-path /path/to/project/deck.html
 python3 scripts/deck_helper.py notes list --html-path /path/to/project/deck.html
 python3 scripts/build.py /path/to/exam.html --shots /path/to/shots
 python3 scripts/build.py /path/to/deck.html --pack /path/to/one-file.html
+python3 scripts/guidelines.py types
+python3 scripts/guidelines.py init /path/to/brand --set standard --lang ar
+python3 scripts/guidelines.py check /path/to/brand/brand.json
+python3 scripts/guidelines.py build /path/to/brand/brand.json --out guide.html --pdf guide.pdf --pptx guide.pptx
 python3 scripts/deck_helper.py uninstall
 ```
 

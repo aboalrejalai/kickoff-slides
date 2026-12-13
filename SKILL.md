@@ -1,15 +1,15 @@
 ---
 name: kickoff-slides
-description: "Builds cinematic HTML presentations and print-ready exams on one engine, each delivered with one-click PDF and an editable PowerPoint download. Slides: turns a topic, paper, article or existing deck into a story-driven 1920x1080 deck (Arabic RTL or English) with Morph, narrative transitions, spotlight and pin acts, diagrams, charts, tables, equations and isometric figures. Exams: turns photos, scans or text of an exam, worksheet or quiz into A4 pages (portrait or landscape) with real math and redrawn vector figures. Also any other page size (story, square, 4:3). Use for presentations, pitch decks, lessons, PowerPoint files, and for عرض, عرض تقديمي, شرائح, سلايدات, بوربوينت, اختبار, ورقة عمل, واجب, نموذج إجابة, رتّب الاختبار, طباعة الاختبار, even when the user never says HTML or PDF."
+description: "Builds cinematic HTML presentations, brand guidelines and print-ready exams on one engine, each delivered with one-click PDF and an editable PowerPoint download. Slides: turns a topic, paper, article or existing deck into a story-driven 1920x1080 deck (Arabic RTL or English) with Morph, narrative transitions, spotlight and pin acts, diagrams, charts, tables, equations and isometric figures. Exams: turns photos, scans or text of an exam, worksheet or quiz into A4 pages (portrait or landscape) with real math and redrawn vector figures. Brand guidelines: turns a logo, colours and a font into a complete brand book from 50 documented slide types. Also any other page size (story, square, 4:3). Use for presentations, pitch decks, lessons, PowerPoint files, brand books, style guides, and for عرض, عرض تقديمي, شرائح, سلايدات, بوربوينت, اختبار, ورقة عمل, واجب, نموذج إجابة, رتّب الاختبار, طباعة الاختبار, دليل الهوية, الدليل الإرشادي, جايدلاينز, قايدلاينز, even when the user never says HTML or PDF."
 user-invocable: true
 compatibility: codex, claude-code, opencode, antigravity
 metadata:
-  version: "0.0.6"
+  version: "0.0.7"
   author: "Mohammed Abo Alrejal"
   opencode/slash: "true"
 ---
 
-# Kickoff Slides (`kickoff-slides`) v0.0.6
+# Kickoff Slides (`kickoff-slides`) v0.0.7
 
 `<SKILL_DIR>` is the folder containing this file. Everything is bundled inside it: fonts with a redistributable license (`resources/fonts/`; Thmanyah and ZIAN are not bundled, see below), the motion runtime (`resources/engine/nm-runtime/`), the `anatomy` isometric engine (`resources/engine/anatomy/`), the layout presets the editor offers (`resources/layout-presets/`), templates (`resources/templates/`) and the Kickoff Slides Studio editor (`resources/nm-studio/nm-studio.mjs`).
 
@@ -23,6 +23,7 @@ All helper commands: `python3 "<SKILL_DIR>/scripts/deck_helper.py" <command>` (s
 |---|---|---|
 | Something to present: a deck, pitch, lesson, or an exam's solution on the board | 1920x1080 (or another size, below) | this file |
 | Something to print for students: exam, quiz, worksheet, homework, answer key. Photos of an exam always mean this | `A4`, or `A4 landscape` | `references/exams.md`, and nothing below this table |
+| A brand guide: brand book, identity guidelines, logo rules | 1920x1080 | `references/guidelines.md` (workflow) and `references/guideline-slides.md` (every slide type and what goes on it), and nothing below this table |
 | A finished deck as one file with PDF and PowerPoint buttons, or an older deck brought to the current engine | unchanged | "One file with PDF and PowerPoint" in Phase 4 |
 
 `<meta name="nm-stage" content="...">` sets the page for the screen, the PDF and PowerPoint: `A4`, `A4 landscape`, or any `WxH` in pixels such as `1920x1080`, `1080x1920` (story), `1080x1080` (square), `1440x1080` (4:3). The plan, the layouts and the gates below are made for 1920x1080; for another size start from `assets/deck-template.html` and check with `build.py --shots`.
@@ -70,12 +71,15 @@ Users are usually non-technical. Never ask them to run commands.
 | Tables, equations, derivations, TeX | `references/tables-and-equations.md` |
 | Images when no generator exists: search, crop, tone, credits | `references/web-images.md` |
 | Exams and worksheets on A4 | `references/exams.md` (then `components.md`, `figures.md` next to it) |
+| Brand guidelines: workflow, `brand.json`, commands | `references/guidelines.md` |
+| Brand guidelines: what each of the 50 slide types contains | `references/guideline-slides.md` |
 | What the PowerPoint button writes, page sizes, packing a deck | `references/powerpoint.md` |
 | Runtime contract (API for advanced use only) | `references/runtime-contract.md` |
 | Anatomy: choose the subject | `resources/engine/anatomy/references/subject-first.md` |
 | Anatomy: topic-native props (`scene.mjs`) | `resources/engine/anatomy/references/scene-kit.md` |
 | Anatomy: craft, API, verification | `resources/engine/anatomy/SKILL.md` and its `references/` |
 | Legacy v1 decks (old `SlidePresentation` class) | `references/motion-graphics-cookbook.md` |
+| A complete brand guide for a fictional brand | `examples/brand-guidelines/` (`brand.json`, logos, finished PDF) |
 | A complete worked deck to imitate (14 slides, every feature, passes every gate) | `examples/showcase/` (`deck.plan.json` then `deck.html`) |
 
 ---

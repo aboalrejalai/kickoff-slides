@@ -1,0 +1,128 @@
+{
+  "lang": "ar",
+  "name": { "ar": "لبنة", "en": "Labina" },
+  "tagline": "كل جدار يبدأ بقطعة",
+  "year": "2026",
+  "version": "1.0",
+  "look": "clean",
+  "corners": "square",
+  "logos": {
+    "primary": { "light": "logo/primary-light.svg", "dark": "logo/primary-dark.svg" },
+    "horizontal": { "light": "logo/horizontal-light.svg", "dark": "logo/horizontal-dark.svg" },
+    "vertical": { "light": "logo/vertical-light.svg", "dark": "logo/vertical-dark.svg" },
+    "mark": "logo/mark.svg"
+  },
+  "colors": {
+    "palette": [
+      { "name": "أزرق الخزف", "role": "primary", "hex": "#1F3FD6", "use": "الشعار والأغلفة والأزرار" },
+      { "name": "أصفر الفرن", "role": "accent", "hex": "#FFC53A", "use": "لمسة واحدة في كل تصميم" },
+      { "name": "حبر", "role": "dark", "hex": "#10142B", "use": "النصوص والخلفيات الداكنة" },
+      { "name": "أبيض الجبس", "role": "light", "hex": "#FFFFFF", "use": "الخلفية الأساسية" },
+      { "name": "سماوي", "role": "neutral", "hex": "#CFDDFF", "use": "الخلفيات الهادئة" }
+    ]
+  },
+  "contact": {
+    "name": "سارة المثال",
+    "role": "مديرة التصميم",
+    "rows": [
+      { "icon": "mail", "text": "sara@labina.example" },
+      { "icon": "globe", "text": "labina.example" },
+      { "icon": "map-pin", "text": "حي الخزف، المدينة" }
+    ]
+  },
+  "slides": [
+    { "type": "cover" },
+    { "type": "contents" },
+    { "type": "how-to" },
+
+    { "type": "divider", "title": "العلامة", "text": "من نحن وكيف نتكلم" },
+    { "type": "story", "headline": "بدأنا من بلاطة واحدة لم نجد مثلها في السوق", "text": ["كنا نرمّم بيتًا قديمًا، ونقصتنا بلاطة واحدة لإكمال الجدار. لم نجدها، فصنعناها بأيدينا.", "اليوم نصمّم البلاط ونصنعه في ورشة صغيرة، ونعامل كل جدار كأنه ذلك الجدار الأول."] },
+    { "type": "purpose", "items": [
+      { "name": "رسالتنا", "text": "نصنع بلاطًا يعيش أطول من الموضة" },
+      { "name": "رؤيتنا", "text": "أن يعود الجدار جزءًا من هوية البيت" },
+      { "name": "وعدنا", "text": "كل قطعة يمكن تعويضها بمثلها بعد عشر سنوات" } ] },
+    { "type": "values", "items": [
+      { "name": "الإتقان", "text": "نفحص كل قطعة باليد قبل تغليفها، ونعيد ما لا نرضاه لبيوتنا." },
+      { "name": "الوضوح", "text": "السعر والمدة مكتوبان من أول لقاء، ولا يتغيّران بعده." },
+      { "name": "الاستدامة", "text": "نعيد طحن القطع المكسورة ونستخدمها في الدفعة التالية." },
+      { "name": "الجوار", "text": "نشتري الطين والصبغات من أقرب مورّد يحقق الجودة." } ] },
+    { "type": "personality", "items": [
+      { "name": "حِرفي", "text": "يهتم بالتفاصيل الصغيرة ويشرحها ببساطة.", "not": "متعالٍ أو معقّد" },
+      { "name": "مرح", "text": "يحب اللون والتركيب واللعب بالأشكال.", "not": "طفولي أو صاخب" },
+      { "name": "صادق", "text": "يقول ما يناسبك وإن كان الأرخص.", "not": "جاف أو قاسٍ" } ] },
+    { "type": "audience", "items": [
+      { "name": "أصحاب البيوت", "text": "يريدون جدارًا يحبونه، ومن يرشدهم خطوة بخطوة.", "icon": "house" },
+      { "name": "المصممون والمعماريون", "text": "يحتاجون عينات سريعة ومقاسات دقيقة وملفات جاهزة.", "icon": "ruler" },
+      { "name": "المقاهي والمتاجر", "text": "يبحثون عن مساحة يتذكرها الزائر ويصوّرها.", "icon": "store" } ] },
+    { "type": "voice", "items": [
+      { "name": "واضح", "say": "توصلك البلاطات خلال عشرة أيام.", "avoid": "سيتم العمل على التوصيل في أقرب وقت." },
+      { "name": "قريب", "say": "صوّر لنا الجدار ونقترح عليك.", "avoid": "يُرجى تزويدنا بالبيانات المطلوبة." },
+      { "name": "محدد", "say": "تتحمل الحرارة حتى 200 درجة.", "avoid": "جودة عالية لا مثيل لها." } ] },
+    { "type": "messaging", "tagline": "كل جدار يبدأ بقطعة", "oneLiner": "لبنة ورشة تصمّم البلاط الملوّن وتصنعه للبيوت والمقاهي.", "paragraph": "لبنة ورشة لتصميم البلاط وصناعته. نبدأ من صورة الجدار ومقاسه، ثم نقترح تركيبة من قطعنا ونرسل عينة حقيقية قبل الإنتاج. كل قطعة لها رقم محفوظ، فيسهل تعويضها بعد سنوات." },
+    { "type": "naming", "right": ["لبنة", "Labina"], "wrong": ["لبنه", "اللبنة", "LABINA", "Labinah"] },
+
+    { "type": "divider", "title": "الشعار", "text": "رسمة واحدة، وأربع نسخ، وقواعد قليلة" },
+    { "type": "logo" },
+    { "type": "logo-versions" },
+    { "type": "logo-construction", "text": "الرمز مبني على شبكة من أربع وحدات في أربع. الوحدة X هي سماكة الزاوية، والمربع وحدتان في وحدتين، وبينهما فراغ بعرض وحدة. شكله قطعة تستقر في زاوية الجدار، وهي حرف اللام أيضًا." },
+    { "type": "logo-clear-space", "ratio": 0.25 },
+    { "type": "logo-min-size", "items": [
+      { "version": "primary", "print": 25, "screen": 120 },
+      { "version": "horizontal", "print": 18, "screen": 90 },
+      { "version": "vertical", "print": 12, "screen": 56 },
+      { "version": "mark", "print": 5, "screen": 16 } ] },
+    { "type": "logo-colors" },
+    { "type": "logo-placement" },
+    { "type": "logo-misuse" },
+    { "type": "logo-partners" },
+
+    { "type": "divider", "title": "الألوان", "text": "خمسة ألوان، ولكل لون دور" },
+    { "type": "colors" },
+    { "type": "color-scale" },
+    { "type": "color-balance", "items": [
+      { "color": "أبيض الجبس", "pct": 50 },
+      { "color": "أزرق الخزف", "pct": 30 },
+      { "color": "سماوي", "pct": 10 },
+      { "color": "حبر", "pct": 6 },
+      { "color": "أصفر الفرن", "pct": 4 } ] },
+    { "type": "color-contrast" },
+
+    { "type": "divider", "title": "الخطوط", "text": "عائلة واحدة للعربي والإنجليزي" },
+    { "type": "typeface", "heading": "الخط العربي", "glyph": "لـ", "note": "آي بي إم بلكس سانس عربي هو خط كل ما نكتبه: العناوين بالعريض، والنصوص بالعادي، والأزرار بالمتوسط." },
+    { "type": "typeface", "heading": "الخط الإنجليزي", "font": "latin", "glyph": "Aa", "note": "العائلة نفسها تحمل الحروف الإنجليزية، فيبقى شكل النص واحدًا في المستند الثنائي اللغة." },
+    { "type": "type-scale" },
+    { "type": "type-bilingual", "ar": "كل جدار يبدأ بقطعة", "en": "Every wall starts with one piece" },
+
+    { "type": "divider", "title": "اللغة البصرية", "text": "ما يجعلك تعرفنا قبل أن ترى الشعار" },
+    { "type": "graphic-element" },
+    { "type": "pattern" },
+    { "type": "photography", "do": ["جدار حقيقي في مكان مسكون", "ضوء نهار جانبي يُظهر ملمس البلاط", "لقطة قريبة يظهر فيها الفاصل بين القطع", "يد تعمل أو أثر استخدام"], "avoid": ["صور مولّدة تُعرض كأنها أعمال منفّذة", "فلاتر تغيّر لون البلاط الحقيقي", "غرف فارغة مثالية بلا حياة", "زوايا مائلة تشوّه التركيب"] },
+    { "type": "icons", "names": ["house", "brick-wall", "ruler", "paintbrush", "palette", "truck", "package", "hammer", "grid-2x-2", "flame", "recycle", "phone", "mail", "map-pin", "calendar", "camera", "shopping-bag", "search"], "stroke": 1.75 },
+    { "type": "grid", "base": 8 },
+    { "type": "motion" },
+    { "type": "charts" },
+
+    { "type": "divider", "title": "التطبيقات", "text": "الهوية كما يراها الناس" },
+    { "type": "business-card" },
+    { "type": "letterhead" },
+    { "type": "email-signature" },
+    { "type": "app-icon" },
+    { "type": "social", "posts": [
+      { "headline": "صوّر الجدار ونقترح لك", "text": "عينة حقيقية قبل الإنتاج" },
+      { "headline": "قطعة ناقصة؟ عندنا رقمها", "text": "نحفظ رقم كل لون" },
+      { "headline": "جدار المقهى يبدأ من هنا", "text": "مجموعة جديدة للمقاهي" } ] },
+    { "type": "website", "headline": "بلاط ملوّن يعيش معك", "text": "اختر التركيبة، ونرسل لك عينة.", "cta": "اطلب عينة", "nav": ["المجموعات", "المشاريع", "الورشة"] },
+    { "type": "presentation", "headline": "مجموعة المقاهي الجديدة", "point": "نرسل العينة قبل الإنتاج، فلا يفاجئك اللون على الجدار.", "number": { "value": "10", "label": "أيام من الطلب إلى التسليم" } },
+    { "type": "signage", "directions": [
+      { "text": "المعرض", "icon": "arrow-left" },
+      { "text": "الورشة", "icon": "arrow-up" },
+      { "text": "المواقف", "icon": "arrow-right" } ] },
+    { "type": "merch" },
+
+    { "type": "divider", "title": "النشر والمتابعة", "text": "أين الملفات، ومن تسأل" },
+    { "type": "files", "location": "labina.example/brand" },
+    { "type": "checklist" },
+    { "type": "governance", "owner": "مديرة التصميم", "approval": "تعديل الشعار، أو لون جديد، أو شعار مشترك مع جهة أخرى", "free": "كل تصميم يلتزم بهذا الدليل", "versions": [{ "version": "1.0", "date": "2026-12", "note": "الإصدار الأول" }] },
+    { "type": "closing", "text": "brand@labina.example" }
+  ]
+}
