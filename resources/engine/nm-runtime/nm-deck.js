@@ -45,6 +45,43 @@
   NM.speed = (!isFinite(speedParam) || speedParam < 0) ? 1 : speedParam;
   if (reduceMQ.matches || PRINT) NM.speed = 0;
 
+  /* A deck in more than one language holds every text once per language, marked data-l="ar", data-l="en", ...
+     The page shows one of them: ?lang=xx, or the language of <html lang>. This runs before anything reads the slides,
+     takes the other languages out and turns the page to the right direction. The control bar switches (key L).
+     data-title-en and <meta name="nm-title" lang="en" content="..."> carry the titles of the other languages. */
+  var LANGS = [], LANG = '';
+  function pickLanguage() {
+    var root = document.documentElement, main = (root.getAttribute('lang') || 'ar').toLowerCase();
+    document.querySelectorAll('[data-l]').forEach(function (n) { var l = n.getAttribute('data-l').toLowerCase(); if (l && LANGS.indexOf(l) < 0) LANGS.push(l); });
+    if (LANGS.length) {
+      if (LANGS.indexOf(main) < 0) main = LANGS[0];
+      LANGS.sort(function (a, b) { return (b === main) - (a === main); });
+      var want = (params.get('lang') || '').toLowerCase();
+      LANG = LANGS.indexOf(want) >= 0 ? want : main;
+      document.querySelectorAll('[data-l]').forEach(function (n) { if (n.getAttribute('data-l').toLowerCase() !== LANG) n.remove(); });
+      var dir = /^(ar|fa|ur|he|ps|ckb|sd|ug|yi|dv)\b/.test(LANG) ? 'rtl' : 'ltr';
+      root.lang = LANG; root.dir = dir;
+      if (document.body) document.body.dir = dir;
+      if (LANG !== main) document.querySelectorAll('[data-title-' + LANG + ']').forEach(function (s) { s.setAttribute('data-title', s.getAttribute('data-title-' + LANG)); });
+      var title = document.querySelector('meta[name="nm-title"][lang="' + LANG + '"]');
+      if (title) document.title = title.content;
+    }
+    root.classList.add('nm-lang-ready');
+  }
+  if (document.readyState !== 'loading' || document.querySelector('.slide')) pickLanguage();
+  function nextLanguage() { return LANGS.length > 1 ? LANGS[(LANGS.indexOf(LANG) + 1) % LANGS.length] : ''; }
+  function languageName(code) {
+    try { var n = new Intl.DisplayNames([code], { type: 'language' }).of(code); return n.charAt(0).toUpperCase() + n.slice(1); } catch (e) { return code.toUpperCase(); }
+  }
+  // The same slide and step, in the next language.
+  function switchLanguage() {
+    var to = nextLanguage();
+    if (!to) return;
+    var u = new URL(location.href);
+    u.searchParams.set('lang', to);
+    location.href = u.toString();
+  }
+
   var acts = {};
   var listeners = {};
   var deck = null;
@@ -256,6 +293,7 @@
       stage.parentNode.insertBefore(viewport, stage);
       viewport.appendChild(stage);
     }
+    if (!document.documentElement.classList.contains('nm-lang-ready')) pickLanguage();
     var dirAttr = (document.body.getAttribute('dir') || document.documentElement.getAttribute('dir') || '').toLowerCase();
     if (!dirAttr) { document.body.setAttribute('dir', 'rtl'); dirAttr = 'rtl'; }
     rtl = dirAttr !== 'ltr';
@@ -1915,6 +1953,7 @@
     grid: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
     full: '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
     help: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>',
+    lang: '<svg viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>',
     edit: '<svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
     pdf: '<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
     linkedin: '<svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>',
@@ -1930,7 +1969,7 @@
     ar: {
       modes: { 'morph-and-zoom': 'الحركة: تحويل وتقريب بالأسهم', 'morph-only': 'الحركة: تحويل فقط (التقريب بالنقر)', 'classic': 'الحركة: انتقال كلاسيكي' },
       nav: 'التحكم في الشرائح', prev: 'السابق', next: 'التالي', camera: 'الكاميرا (Z)', cameraOverview: 'الكاميرا: نظرة عامة', motion: 'نمط الحركة',
-      font: 'الخط', overview: 'نظرة شاملة (O)', edit: 'تعديل النصوص (E)', full: 'ملء الشاشة (F)', pdf: 'حفظ PDF (P)', pdfLabel: 'حفظ PDF', pptx: 'تحميل PowerPoint قابل للتعديل', pptxLabel: 'PowerPoint', pptxBusy: 'يجهّز الملف…', pptxMissing: 'تعذّر تحميل أداة PowerPoint (nm-pptx.js) من مجلد العرض.', pptxLinked: 'نزل الملف، لكن بعض الصور ما دخلته لأن العرض مفتوح كملف مرتبط بمجلد. اطلب العرض كملف واحد ليطلع كاملًا.', linkedin: 'محمد أبو الرجال على LinkedIn', site: 'موقع محمد أبو الرجال', keys: 'اختصارات المفاتيح (?)', keysTitle: 'اختصارات المفاتيح',
+      font: 'الخط', overview: 'نظرة شاملة (O)', edit: 'تعديل النصوص (E)', lang: 'تغيير اللغة (L)', full: 'ملء الشاشة (F)', pdf: 'حفظ PDF (P)', pdfLabel: 'حفظ PDF', pptx: 'تحميل PowerPoint قابل للتعديل', pptxLabel: 'PowerPoint', pptxBusy: 'يجهّز الملف…', pptxMissing: 'تعذّر تحميل أداة PowerPoint (nm-pptx.js) من مجلد العرض.', pptxLinked: 'نزل الملف، لكن بعض الصور ما دخلته لأن العرض مفتوح كملف مرتبط بمجلد. اطلب العرض كملف واحد ليطلع كاملًا.', linkedin: 'محمد أبو الرجال على LinkedIn', site: 'موقع محمد أبو الرجال', keys: 'اختصارات المفاتيح (?)', keysTitle: 'اختصارات المفاتيح',
       help: ['الخطوة أو الشريحة التالية', 'الخطوة أو الشريحة السابقة', 'تخطي الخطوات', 'الشريحة الأولى أو الأخيرة', 'نظرة شاملة على الشرائح',
         'تقريب الكاميرا أو إلغاؤه', 'إلغاء التقريب أو الإغلاق', 'ملء الشاشة', 'شاشة سوداء', 'تعديل النصوص مباشرة', 'هذه القائمة'],
       sheet: {
@@ -1942,7 +1981,7 @@
     en: {
       modes: { 'morph-and-zoom': 'Motion: morph and zoom with the arrows', 'morph-only': 'Motion: morph only (zoom on click)', 'classic': 'Motion: classic transitions' },
       nav: 'Slide controls', prev: 'Previous', next: 'Next', camera: 'Camera (Z)', cameraOverview: 'Camera: overview', motion: 'Motion mode',
-      font: 'Font', overview: 'Overview (O)', edit: 'Edit text (E)', full: 'Full screen (F)', pdf: 'Save PDF (P)', pdfLabel: 'Save PDF', pptx: 'Download an editable PowerPoint', pptxLabel: 'PowerPoint', pptxBusy: 'Preparing…', pptxMissing: 'The PowerPoint tool (nm-pptx.js) could not be loaded from the deck folder.', pptxLinked: 'The file was downloaded, but some pictures are missing because this deck links files in a folder. Ask for the deck as one file to get them all.', linkedin: 'Mohammed Abo Alrejal on LinkedIn', site: 'Mohammed Abo Alrejal, website', keys: 'Keyboard shortcuts (?)', keysTitle: 'Keyboard shortcuts',
+      font: 'Font', overview: 'Overview (O)', edit: 'Edit text (E)', lang: 'Change language (L)', full: 'Full screen (F)', pdf: 'Save PDF (P)', pdfLabel: 'Save PDF', pptx: 'Download an editable PowerPoint', pptxLabel: 'PowerPoint', pptxBusy: 'Preparing…', pptxMissing: 'The PowerPoint tool (nm-pptx.js) could not be loaded from the deck folder.', pptxLinked: 'The file was downloaded, but some pictures are missing because this deck links files in a folder. Ask for the deck as one file to get them all.', linkedin: 'Mohammed Abo Alrejal on LinkedIn', site: 'Mohammed Abo Alrejal, website', keys: 'Keyboard shortcuts (?)', keysTitle: 'Keyboard shortcuts',
       help: ['Next step or slide', 'Previous step or slide', 'Skip steps', 'First or last slide', 'Overview of all slides',
         'Zoom the camera in or out', 'Release zoom or close', 'Full screen', 'Black screen', 'Edit text in place', 'This list'],
       sheet: {
@@ -1994,6 +2033,11 @@
       nav.appendChild(el('span', 'nm-sep'));
       nav.appendChild(btn('nmOverviewBtn', 'nm-icon', ICON.grid, null, T.overview));
       nav.appendChild(btn('nmEditBtn', 'nm-icon', ICON.edit, null, T.edit));
+      if (nextLanguage()) {
+        var lb = btn('nmLangBtn', 'nm-lang', ICON.lang, languageName(nextLanguage()), T.lang);
+        lb.querySelector('span').lang = nextLanguage();
+        nav.appendChild(lb);
+      }
       nav.appendChild(btn('nmFullBtn', 'nm-icon', ICON.full, null, T.full));
       var credits = document.querySelector('meta[name="nm-credits"]');
       if (!credits || credits.content !== 'off') {
@@ -2020,6 +2064,7 @@
     bind('fontToggleBtn', function () { cycleFontMode(); });
     bind('nmOverviewBtn', function () { toggleOverview(); });
     bind('nmEditBtn', function () { toggleEdit(); });
+    bind('nmLangBtn', function () { switchLanguage(); });
     bind('nmFullBtn', function () { toggleFullscreen(); });
     bind('nmHelpBtn', function () { toggleHelp(); });
     bind('nmPdfBtn', function () { savePdf(); });
@@ -2039,6 +2084,7 @@
        ['<kbd>Esc</kbd>', T.help[6]],
        ['<kbd>F</kbd>', T.help[7]],
        ['<kbd>P</kbd>', T.pdf],
+       nextLanguage() ? ['<kbd>L</kbd>', T.lang] : null,
        SHEET ? null : ['<kbd>B</kbd>', T.help[8]],
        ['<kbd>E</kbd>', T.help[9]],
        ['<kbd>?</kbd>', T.help[10]]].filter(Boolean).map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') +
@@ -2423,6 +2469,7 @@
     if (key === '?' || key === '؟' || (code === 'Slash' && e.shiftKey)) { e.preventDefault(); toggleHelp(); return; }
     switch (code) {
       case 'KeyO': case 'KeyG': e.preventDefault(); openOverview(); return;
+      case 'KeyL': if (nextLanguage()) { e.preventDefault(); switchLanguage(); } return;
       case 'KeyF': e.preventDefault(); toggleFullscreen(); return;
       case 'KeyP': e.preventDefault(); savePdf(); return;
       case 'KeyB': case 'Period': if (SHEET) return; e.preventDefault(); toggleBlack(); return;

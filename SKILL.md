@@ -4,12 +4,12 @@ description: "Builds cinematic HTML presentations, brand guidelines and print-re
 user-invocable: true
 compatibility: codex, claude-code, opencode, antigravity
 metadata:
-  version: "0.0.7"
+  version: "0.0.8"
   author: "Mohammed Abo Alrejal"
   opencode/slash: "true"
 ---
 
-# Kickoff Slides (`kickoff-slides`) v0.0.7
+# Kickoff Slides (`kickoff-slides`) v0.0.8
 
 `<SKILL_DIR>` is the folder containing this file. Everything is bundled inside it: fonts with a redistributable license (`resources/fonts/`; Thmanyah and ZIAN are not bundled, see below), the motion runtime (`resources/engine/nm-runtime/`), the `anatomy` isometric engine (`resources/engine/anatomy/`), the layout presets the editor offers (`resources/layout-presets/`), templates (`resources/templates/`) and the Kickoff Slides Studio editor (`resources/nm-studio/nm-studio.mjs`).
 
@@ -218,6 +218,7 @@ This writes `<project_dir>/<slug>-slides.html`, stages fonts into `assets/fonts/
 Work slide by slide. Keep the generated structure; change content, not scaffolding.
 
 - **Text and layout:** use the type classes (`nm-t-display`, `nm-t-h1`..`nm-t-h3`, `nm-t-lead`, `nm-t-body`, `nm-t-caption`, `nm-t-num`) and the compositions scaffold already placed (`nm-l-title`, `nm-l-section`, `nm-l-split`, `nm-l-hero-figure`, `nm-l-figure-full`, `nm-l-bento-3..6`, `nm-l-cards-2..4`, `nm-l-rail`, `nm-l-quote`, `nm-l-stat-row`, `nm-l-compare`, `nm-l-steps`; details in `references/diagrams.md` section 6). Body text 28px or larger. One accent colour. No Tailwind: the deck works offline (`scaffold --tailwind` only if the user wants the editor's token panel).
+- **Two languages in one deck:** write each text once per language, next to each other, marked `data-l="ar"` and `data-l="en"`; add `data-title-en` to the slides and `<meta name="nm-title" lang="en" content="...">`. The engine shows one language, sets the direction and adds the switch to the control bar (key L). Never write a language button or script in the deck.
 - **Morph:** give an element the same `data-morph="id"` on two consecutive slides. Headings with identical text, identical images and diagram nodes pair automatically. Kinds: box, text, `words` (shared words fly individually), image, path, number. See `references/morph-and-motion.md`.
 - **Transition:** leave `data-transition="auto"` and set `data-rel`; set a name only for a deliberate effect (`fade-through`, `push`, `zoom-through`, `iris`, `wipe`, `curtain`, `depth`, `fold`, `dissolve`, `none`).
 - **Steps:** `data-step="N" data-act="reveal|zoom|highlight|focus|detail|lens|pins|slice|draw"`. Elements sharing N appear together. Arrows step first, then change slide. `data-focus-zoom` is a ceiling: the camera zooms only as far as the subject fits.

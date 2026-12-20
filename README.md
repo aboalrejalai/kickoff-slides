@@ -6,7 +6,7 @@ The same engine builds complete brand guidelines from a logo, colours and a font
 
 | | |
 | :--- | :--- |
-| Version | 0.0.7 (see [CHANGELOG](CHANGELOG.md)) |
+| Version | 0.0.8 (see [CHANGELOG](CHANGELOG.md)) |
 | Author | Mohammed Abo Alrejal ([@aboalrejalai](https://github.com/aboalrejalai)) |
 | License | MIT, see [LICENSE](LICENSE) |
 | Works with | Claude Code, Codex, OpenCode, Antigravity |
@@ -81,6 +81,10 @@ Finish a deck with `--pack` before sharing it: a deck that still links its pictu
 ### Page sizes
 
 `1920x1080`, `A4`, `A4 landscape`, or any `WxH` in pixels (story, square, 4:3), the same on screen, in the PDF and in PowerPoint.
+
+### Two languages in one deck
+
+Mark each text with its language, `data-l="ar"` and `data-l="en"`. The control bar then has a translate button between the edit and full-screen buttons (or press **L**). It opens the same slide in the other language, in the right direction. `?lang=en` in the address opens a language directly. A deck in one language has no button.
 
 ### Author links
 

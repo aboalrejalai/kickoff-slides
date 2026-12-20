@@ -237,6 +237,9 @@ html, body {
 .nm-btn.nm-author { text-decoration: none; }
 .nm-btn.nm-author svg { fill: currentColor; stroke: none; }
 .nm-btn:disabled { opacity: 0.6; cursor: progress; }
+.nm-btn.nm-lang { padding: 6px 10px; }
+/* a deck in several languages: nothing shows until the engine has picked one */
+html:not(.nm-lang-ready) [data-l] { visibility: hidden; }
 .nm-sep { width: 1px; height: 18px; background: rgba(255, 255, 255, 0.18); margin: 0 2px; }
 /* a slide deck's bar on narrow windows: labels go first, then the buttons a phone can do without */
 @media (max-width: 1400px) {
@@ -252,6 +255,7 @@ html, body {
   html:not(.nm-sheet) .deck-controls { font-size: 12px; gap: 0; }
   html:not(.nm-sheet) :is(#nmEditBtn, #motionModeBtn, #cameraStatusBtn, #fontToggleBtn, #nmFullBtn, #nmHelpBtn, #nmOverviewBtn) { display: none; }
   html:not(.nm-sheet) :is(.nm-pdf, .nm-pptx) svg { display: none; }
+  html:not(.nm-sheet) .nm-lang span { display: none; }
 }
 #slideCounter { font-variant-numeric: tabular-nums; padding: 0 6px; opacity: 0.9; direction: ltr; unicode-bidi: isolate; }
 .nm-progress {

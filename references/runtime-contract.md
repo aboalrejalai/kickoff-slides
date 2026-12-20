@@ -44,6 +44,10 @@ Load order in a deck (end of `<body>`): `nm-pptx.js`, `nm-deck.js`, then plugins
 <script src="assets/nm/nm-diagram.js"></script>
 ```
 
+### Languages
+
+A deck in several languages holds every text once per language, marked `data-l="<code>"`. Before anything reads the slides, `nm-deck.js` keeps one language (`?lang=<code>`, otherwise `<html lang>`), removes the others from the page, and sets `lang`, `dir`, `data-title` (from `data-title-<code>`) and the page title (from `<meta name="nm-title" lang="<code>" content="...">`). `#nmLangBtn` and the L key reopen the same slide in the next language. Decks with fewer than two languages have no button.
+
 ## 2. DOM skeleton
 
 ```html

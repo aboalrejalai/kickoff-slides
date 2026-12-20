@@ -6,6 +6,7 @@ All notable changes to Kickoff Slides, newest first. Every set of changes raises
 
 | Version | Date | Highlights |
 | :--- | :--- | :--- |
+| [0.0.8](#008) | 2026-12-20 | Language button in the control bar for decks in two languages. |
 | [0.0.7](#007) | 2026-12-13 | Brand guidelines: 50 slide types, HTML, PDF and PowerPoint. |
 | [0.0.6](#006) | 2026-12-13 | Control bar fits phones with any system font. |
 | [0.0.5](#005) | 2026-12-13 | PowerPoint button in every deck, author links, bar on small screens. |
@@ -13,6 +14,11 @@ All notable changes to Kickoff Slides, newest first. Every set of changes raises
 | [0.0.3](#003) | 2026-12-09 | English documentation, cleaned notices. |
 | [0.0.2](#002) | 2026-12-09 | Save PDF button and P key in every deck. |
 | [0.0.1](#001) | 2026-12-06 | First release. |
+
+## 0.0.8
+
+- Decks in more than one language: mark each text with `data-l="ar"` or `data-l="en"` and the engine shows one language, sets the direction and the titles, and adds a translate button to the control bar, between edit and full screen. The **L** key does the same, and `?lang=en` opens a language directly. The button keeps the current slide and step; a deck in one language has no button.
+- The one-click PDF inside a finished file belongs to the deck's main language; in another language the button prints the page that is open.
 
 ## 0.0.7
 
