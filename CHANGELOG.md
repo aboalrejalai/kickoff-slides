@@ -6,6 +6,7 @@ All notable changes to Kickoff Slides, newest first. Every set of changes raises
 
 | Version | Date | Highlights |
 | :--- | :--- | :--- |
+| [0.0.9](#009) | 2026-12-20 | The language button is an icon only. |
 | [0.0.8](#008) | 2026-12-20 | Language button in the control bar for decks in two languages. |
 | [0.0.7](#007) | 2026-12-13 | Brand guidelines: 50 slide types, HTML, PDF and PowerPoint. |
 | [0.0.6](#006) | 2026-12-13 | Control bar fits phones with any system font. |
@@ -14,6 +15,10 @@ All notable changes to Kickoff Slides, newest first. Every set of changes raises
 | [0.0.3](#003) | 2026-12-09 | English documentation, cleaned notices. |
 | [0.0.2](#002) | 2026-12-09 | Save PDF button and P key in every deck. |
 | [0.0.1](#001) | 2026-12-06 | First release. |
+
+## 0.0.9
+
+- The language button shows only the translate icon. The name of the other language is its tooltip and its label for screen readers.
 
 ## 0.0.8
 

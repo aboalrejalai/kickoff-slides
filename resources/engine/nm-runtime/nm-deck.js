@@ -2034,8 +2034,8 @@
       nav.appendChild(btn('nmOverviewBtn', 'nm-icon', ICON.grid, null, T.overview));
       nav.appendChild(btn('nmEditBtn', 'nm-icon', ICON.edit, null, T.edit));
       if (nextLanguage()) {
-        var lb = btn('nmLangBtn', 'nm-lang', ICON.lang, languageName(nextLanguage()), T.lang);
-        lb.querySelector('span').lang = nextLanguage();
+        var lb = btn('nmLangBtn', 'nm-icon', ICON.lang, null, languageName(nextLanguage()) + ' (L)');
+        lb.setAttribute('aria-label', languageName(nextLanguage()));
         nav.appendChild(lb);
       }
       nav.appendChild(btn('nmFullBtn', 'nm-icon', ICON.full, null, T.full));

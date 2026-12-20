@@ -6,7 +6,7 @@ The same engine builds complete brand guidelines from a logo, colours and a font
 
 | | |
 | :--- | :--- |
-| Version | 0.0.8 (see [CHANGELOG](CHANGELOG.md)) |
+| Version | 0.0.9 (see [CHANGELOG](CHANGELOG.md)) |
 | Author | Mohammed Abo Alrejal ([@aboalrejalai](https://github.com/aboalrejalai)) |
 | License | MIT, see [LICENSE](LICENSE) |
 | Works with | Claude Code, Codex, OpenCode, Antigravity |

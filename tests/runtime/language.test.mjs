@@ -25,7 +25,7 @@ const open = async (t, en, query = '') => {
 };
 const state = (page) => page.evaluate(() => ({
   lang: document.documentElement.lang, dir: document.body.dir, slide: NM.deck.index + 1, title: document.title,
-  name: NM.deck.slides[1].dataset.title, text: document.querySelector('#deckStage').textContent, button: document.getElementById('nmLangBtn')?.textContent ?? null,
+  name: NM.deck.slides[1].dataset.title, text: document.querySelector('#deckStage').textContent, button: document.getElementById('nmLangBtn')?.getAttribute('aria-label') ?? null,
 }));
 const reloaded = (page, lang) => page.waitForFunction((l) => document.documentElement.lang === l && document.body.classList.contains('nm-ready'), lang);
 
