@@ -24,9 +24,23 @@
     @font-face { font-family: 'Alkhalil Kufi'; src: url('assets/fonts/Alkhalil-Kufi.otf') format('opentype'); font-weight: 400 800; font-display: swap; }
     @font-face { font-family: 'IBM Plex Sans Arabic'; src: url('assets/fonts/IBMPlexSansArabic-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
     @font-face { font-family: 'IBM Plex Sans Arabic'; src: url('assets/fonts/IBMPlexSansArabic-Medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
-    @font-face { font-family: 'IBM Plex Sans Arabic'; src: url('assets/fonts/IBMPlexSansArabic-SemiBold.ttf') format('truetype'); font-weight: 600 700; font-display: swap; }
+    @font-face { font-family: 'IBM Plex Sans Arabic'; src: url('assets/fonts/IBMPlexSansArabic-SemiBold.ttf') format('truetype'); font-weight: 600; font-display: swap; }
+    @font-face { font-family: 'IBM Plex Sans Arabic'; src: url('assets/fonts/IBMPlexSansArabic-Bold.ttf') format('truetype'); font-weight: 700 900; font-display: swap; }
     @font-face { font-family: 'Zain Rounded'; src: url('assets/fonts/ZainRounded-VF.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
-    @font-face { font-family: 'Readex Pro'; src: url('assets/fonts/ReadexPro-VF.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
+    @font-face { font-family: 'Readex Pro'; src: url('assets/fonts/ReadexPro-VF.ttf') format('truetype'); font-weight: 100 600; font-display: swap; }
+    @font-face { font-family: 'Readex Pro'; src: url('assets/fonts/ReadexPro-Bold.ttf') format('truetype'); font-weight: 700 900; font-display: swap; }
+    @font-face { font-family: 'Cairo'; src: url('assets/fonts/Cairo-Regular.ttf') format('truetype'); font-weight: 400 500; font-display: swap; }
+    @font-face { font-family: 'Cairo'; src: url('assets/fonts/Cairo-Bold.ttf') format('truetype'); font-weight: 600 900; font-display: swap; }
+    @font-face { font-family: 'Alexandria'; src: url('assets/fonts/Alexandria-Regular.ttf') format('truetype'); font-weight: 400 500; font-display: swap; }
+    @font-face { font-family: 'Alexandria'; src: url('assets/fonts/Alexandria-Bold.ttf') format('truetype'); font-weight: 600 900; font-display: swap; }
+    @font-face { font-family: 'Almarai'; src: url('assets/fonts/Almarai-Regular.ttf') format('truetype'); font-weight: 400 500; font-display: swap; }
+    @font-face { font-family: 'Almarai'; src: url('assets/fonts/Almarai-Bold.ttf') format('truetype'); font-weight: 600 900; font-display: swap; }
+    @font-face { font-family: 'Tajawal'; src: url('assets/fonts/Tajawal-Regular.ttf') format('truetype'); font-weight: 400 500; font-display: swap; }
+    @font-face { font-family: 'Tajawal'; src: url('assets/fonts/Tajawal-Bold.ttf') format('truetype'); font-weight: 600 900; font-display: swap; }
+    @font-face { font-family: 'Noto Sans Arabic'; src: url('assets/fonts/NotoSansArabic-Regular.ttf') format('truetype'); font-weight: 400 500; font-display: swap; }
+    @font-face { font-family: 'Noto Sans Arabic'; src: url('assets/fonts/NotoSansArabic-Bold.ttf') format('truetype'); font-weight: 600 900; font-display: swap; }
+    @font-face { font-family: 'Rubik'; src: url('assets/fonts/Rubik-Regular.ttf') format('truetype'); font-weight: 400 500; font-display: swap; }
+    @font-face { font-family: 'Rubik'; src: url('assets/fonts/Rubik-Bold.ttf') format('truetype'); font-weight: 600 900; font-display: swap; }
 
     /* ==== 2. THEME TOKENS (generated from deck.plan.json; edit the plan, not this block) ==== */
     :root {
@@ -52,10 +66,17 @@
     }
 
     /* Live font pairing classes on <body> */
+    body.font-mode-open { --nm-font-display: 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif; --nm-font-body: 'IBM Plex Sans Arabic', 'Readex Pro', sans-serif; }
+    body.font-mode-plex { --nm-font-display: 'IBM Plex Sans Arabic', sans-serif; --nm-font-body: 'IBM Plex Sans Arabic', sans-serif; }
+    body.font-mode-cairo { --nm-font-display: 'Cairo', 'IBM Plex Sans Arabic', sans-serif; --nm-font-body: 'Cairo', 'IBM Plex Sans Arabic', sans-serif; }
+    body.font-mode-alexandria { --nm-font-display: 'Alexandria', 'IBM Plex Sans Arabic', sans-serif; --nm-font-body: 'IBM Plex Sans Arabic', 'Alexandria', sans-serif; }
+    body.font-mode-almarai { --nm-font-display: 'Almarai', 'IBM Plex Sans Arabic', sans-serif; --nm-font-body: 'Almarai', 'IBM Plex Sans Arabic', sans-serif; }
+    body.font-mode-tajawal { --nm-font-display: 'Tajawal', 'IBM Plex Sans Arabic', sans-serif; --nm-font-body: 'Tajawal', 'IBM Plex Sans Arabic', sans-serif; }
+    body.font-mode-noto { --nm-font-display: 'Noto Sans Arabic', 'IBM Plex Sans Arabic', sans-serif; --nm-font-body: 'Noto Sans Arabic', 'IBM Plex Sans Arabic', sans-serif; }
+    body.font-mode-rubik { --nm-font-display: 'Rubik', 'IBM Plex Sans Arabic', sans-serif; --nm-font-body: 'IBM Plex Sans Arabic', 'Rubik', sans-serif; }
     body.font-mode-qahwa { --nm-font-display: 'Qahwa Arabic', 'Readex Pro', sans-serif; --nm-font-body: 'IBM Plex Sans Arabic', 'Zain Rounded', sans-serif; }
     body.font-mode-setabr { --nm-font-display: 'Setabr Display', 'ZIAN', 'Readex Pro', sans-serif; --nm-font-body: 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif; }
     body.font-mode-kufi { --nm-font-display: 'Alkhalil Kufi', 'Readex Pro', sans-serif; --nm-font-body: 'IBM Plex Sans Arabic', sans-serif; }
-    body.font-mode-open { --nm-font-display: 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif; --nm-font-body: 'IBM Plex Sans Arabic', 'Readex Pro', sans-serif; }
     body[class*="font-mode-"] { --lp-font-display: var(--nm-font-display); --lp-font-body: var(--nm-font-body); }
 
     html, body { margin: 0; height: 100%; background: var(--nm-paper); color: var(--nm-ink); font-family: var(--nm-font-body); }
@@ -70,7 +91,7 @@
 <body dir="ltr" class="font-mode-open" data-nm-mode="morph-and-zoom" data-nm-choreo="2">
 <script>
   window.NM_CONFIG = {
-    fontModes: [{"className": "font-mode-qahwa", "label": "Qahwa"}, {"className": "font-mode-setabr", "label": "Setabr"}, {"className": "font-mode-kufi", "label": "Kufi"}, {"className": "font-mode-open", "label": "Readex + Plex"}]
+    fontModes: [{"className": "font-mode-open", "label": "Readex Pro + IBM Plex"}, {"className": "font-mode-plex", "label": "IBM Plex Sans Arabic"}, {"className": "font-mode-cairo", "label": "Cairo"}, {"className": "font-mode-alexandria", "label": "Alexandria + IBM Plex"}, {"className": "font-mode-almarai", "label": "Almarai"}, {"className": "font-mode-tajawal", "label": "Tajawal"}, {"className": "font-mode-noto", "label": "Noto Sans Arabic"}, {"className": "font-mode-rubik", "label": "Rubik + IBM Plex"}, {"className": "font-mode-qahwa", "label": "Qahwa Arabic + IBM Plex"}, {"className": "font-mode-setabr", "label": "Setabr Display + Readex Pro"}, {"className": "font-mode-kufi", "label": "Alkhalil Kufi + IBM Plex"}]
   };
 </script>
 <div class="deck-viewport">

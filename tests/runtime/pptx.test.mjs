@@ -170,3 +170,43 @@ test('a drawing is cut at the edge of a box that hides its overflow', async (t) 
   assert.equal(boxes.length, 2);
   for (const [x, y, w, h] of boxes) assert.ok(x >= 599 && y >= 399 && x + w <= 801 && y + h <= 601, [x, y, w, h].join(' '));
 });
+
+test('switching fonts in the bar updates stageHash, print mode and the downloaded PowerPoint', async (t) => {
+  const nm = join(root, 'resources', 'engine', 'nm-runtime');
+  const fontsDir = join(root, 'resources', 'fonts');
+  const src = join(dir, 'font-switch.html'), out = join(dir, 'font-switch-packed.html');
+  mkdirSync(join(dir, 'assets', 'nm'), { recursive: true });
+  mkdirSync(join(dir, 'assets', 'fonts'), { recursive: true });
+  for (const f of ['nm-deck.css', 'nm-deck.js', 'nm-pptx.js']) copyFileSync(join(nm, f), join(dir, 'assets', 'nm', f));
+  for (const f of ['Cairo-Regular.ttf', 'Cairo-Bold.ttf', 'Almarai-Regular.ttf', 'Almarai-Bold.ttf']) {
+    copyFileSync(join(fontsDir, f), join(dir, 'assets', 'fonts', f));
+  }
+  writeFileSync(src, `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="nm-runtime" content="2"><meta name="nm-stage" content="1920x1080"><title>Fonts</title>
+<link rel="stylesheet" href="assets/nm/nm-deck.css"><style>
+@font-face { font-family: 'Cairo'; src: url('assets/fonts/Cairo-Regular.ttf') format('truetype'); font-weight: 400 500; }
+@font-face { font-family: 'Cairo'; src: url('assets/fonts/Cairo-Bold.ttf') format('truetype'); font-weight: 600 900; }
+@font-face { font-family: 'Almarai'; src: url('assets/fonts/Almarai-Regular.ttf') format('truetype'); font-weight: 400 500; }
+@font-face { font-family: 'Almarai'; src: url('assets/fonts/Almarai-Bold.ttf') format('truetype'); font-weight: 600 900; }
+:root { --nm-font-display: 'Almarai', sans-serif; --nm-font-body: 'Almarai', sans-serif; }
+body.font-mode-almarai { --nm-font-display: 'Almarai', sans-serif; --nm-font-body: 'Almarai', sans-serif; }
+body.font-mode-cairo { --nm-font-display: 'Cairo', sans-serif; --nm-font-body: 'Cairo', sans-serif; }
+body { font-family: var(--nm-font-body); } h1 { font-family: var(--nm-font-display); font-weight: 700; }
+</style></head><body dir="rtl" class="font-mode-almarai"><script>window.NM_CONFIG={fontModes:[{className:'font-mode-cairo',label:'Cairo'},{className:'font-mode-almarai',label:'Almarai'}]};</script>
+<div class="deck-viewport"><main class="deck-stage" id="deckStage"><section class="slide"><h1>عنوان تجريبي</h1><p>نص الفقرة</p></section></main></div>
+<script src="assets/nm/nm-pptx.js"></script><script src="assets/nm/nm-deck.js"></script></body></html>`);
+  execFileSync('python3', [join(root, 'scripts', 'build.py'), src, '--pack', out], { stdio: 'pipe' });
+  const page = await open(t, out);
+  assert.equal(await page.evaluate(() => document.getElementById('fontModeLabel').textContent), 'Almarai', 'label starts on the active body class');
+  const hashBefore = await page.evaluate(() => NM.stageHash());
+  await page.evaluate(() => document.getElementById('fontToggleBtn').click());
+  assert.equal(await page.evaluate(() => document.getElementById('fontModeLabel').textContent), 'Cairo');
+  assert.notEqual(await page.evaluate(() => NM.stageHash()), hashBefore, 'switching font invalidates cached PDF snapshot');
+  const z = await save(page);
+  assert.match(z['ppt/slides/slide1.xml'], /typeface="Cairo"/, 'PowerPoint text uses switched Cairo font');
+  assert.doesNotMatch(z['ppt/slides/slide1.xml'], /typeface="Almarai"/, 'original Almarai font is replaced');
+  assert.match(z['ppt/theme/theme1.xml'], /typeface="Cairo"/, 'theme font scheme follows switched font');
+  assert.match(z['ppt/presentation.xml'], /typeface="Cairo"/, 'switched Cairo TTF is embedded');
+  await page.goto(pathToFileURL(out).href + '?nm-print&nm-font=font-mode-cairo');
+  await page.waitForFunction(() => document.body.classList.contains('nm-ready'));
+  assert.equal(await page.evaluate(() => document.body.classList.contains('font-mode-cairo')), true, 'nm-font applies in print mode');
+});

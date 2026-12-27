@@ -324,9 +324,23 @@ FONT_CATALOGUE: tuple[tuple[str, str, str, str], ...] = (
     ("ZIAN", "ZIAN-VF.ttf", "truetype", "100 900"),
     ("IBM Plex Sans Arabic", "IBMPlexSansArabic-Regular.ttf", "truetype", "400"),
     ("IBM Plex Sans Arabic", "IBMPlexSansArabic-Medium.ttf", "truetype", "500"),
-    ("IBM Plex Sans Arabic", "IBMPlexSansArabic-SemiBold.ttf", "truetype", "600 700"),
+    ("IBM Plex Sans Arabic", "IBMPlexSansArabic-SemiBold.ttf", "truetype", "600"),
+    ("IBM Plex Sans Arabic", "IBMPlexSansArabic-Bold.ttf", "truetype", "700 900"),
     ("Zain Rounded", "ZainRounded-VF.ttf", "truetype", "100 900"),
-    ("Readex Pro", "ReadexPro-VF.ttf", "truetype", "100 900"),
+    ("Readex Pro", "ReadexPro-VF.ttf", "truetype", "100 600"),
+    ("Readex Pro", "ReadexPro-Bold.ttf", "truetype", "700 900"),
+    ("Cairo", "Cairo-Regular.ttf", "truetype", "400 500"),
+    ("Cairo", "Cairo-Bold.ttf", "truetype", "600 900"),
+    ("Alexandria", "Alexandria-Regular.ttf", "truetype", "400 500"),
+    ("Alexandria", "Alexandria-Bold.ttf", "truetype", "600 900"),
+    ("Almarai", "Almarai-Regular.ttf", "truetype", "400 500"),
+    ("Almarai", "Almarai-Bold.ttf", "truetype", "600 900"),
+    ("Tajawal", "Tajawal-Regular.ttf", "truetype", "400 500"),
+    ("Tajawal", "Tajawal-Bold.ttf", "truetype", "600 900"),
+    ("Noto Sans Arabic", "NotoSansArabic-Regular.ttf", "truetype", "400 500"),
+    ("Noto Sans Arabic", "NotoSansArabic-Bold.ttf", "truetype", "600 900"),
+    ("Rubik", "Rubik-Regular.ttf", "truetype", "400 500"),
+    ("Rubik", "Rubik-Bold.ttf", "truetype", "600 900"),
 )
 # Families the user must install themselves: name, where to get them.
 USER_INSTALLED_FONTS = {
@@ -337,6 +351,30 @@ USER_INSTALLED_FONTS = {
 OPEN_PAIRING = "open"
 # pairing: (display stack, body stack, families that must be present)
 PAIRING_FONTS: dict[str, tuple[str, str, tuple[str, ...]]] = {
+    OPEN_PAIRING: ("'Readex Pro', 'IBM Plex Sans Arabic', sans-serif",
+                   "'IBM Plex Sans Arabic', 'Readex Pro', sans-serif",
+                   ("Readex Pro", "IBM Plex Sans Arabic")),
+    "plex": ("'IBM Plex Sans Arabic', sans-serif",
+             "'IBM Plex Sans Arabic', sans-serif",
+             ("IBM Plex Sans Arabic",)),
+    "cairo": ("'Cairo', 'IBM Plex Sans Arabic', sans-serif",
+              "'Cairo', 'IBM Plex Sans Arabic', sans-serif",
+              ("Cairo",)),
+    "alexandria": ("'Alexandria', 'IBM Plex Sans Arabic', sans-serif",
+                   "'IBM Plex Sans Arabic', 'Alexandria', sans-serif",
+                   ("Alexandria", "IBM Plex Sans Arabic")),
+    "almarai": ("'Almarai', 'IBM Plex Sans Arabic', sans-serif",
+                "'Almarai', 'IBM Plex Sans Arabic', sans-serif",
+                ("Almarai",)),
+    "tajawal": ("'Tajawal', 'IBM Plex Sans Arabic', sans-serif",
+                "'Tajawal', 'IBM Plex Sans Arabic', sans-serif",
+                ("Tajawal",)),
+    "noto": ("'Noto Sans Arabic', 'IBM Plex Sans Arabic', sans-serif",
+             "'Noto Sans Arabic', 'IBM Plex Sans Arabic', sans-serif",
+             ("Noto Sans Arabic",)),
+    "rubik": ("'Rubik', 'IBM Plex Sans Arabic', sans-serif",
+              "'IBM Plex Sans Arabic', 'Rubik', sans-serif",
+              ("Rubik", "IBM Plex Sans Arabic")),
     "thmanyah": ("'Thmanyah Display', 'Readex Pro', sans-serif",
                  "'KOMission', 'Thmanyah Sans', 'IBM Plex Sans Arabic', sans-serif",
                  ("Thmanyah Display", "Thmanyah Sans")),
@@ -352,9 +390,6 @@ PAIRING_FONTS: dict[str, tuple[str, str, tuple[str, ...]]] = {
     "kufi": ("'Alkhalil Kufi', 'Readex Pro', sans-serif",
              "'IBM Plex Sans Arabic', sans-serif",
              ("Alkhalil Kufi", "IBM Plex Sans Arabic")),
-    OPEN_PAIRING: ("'Readex Pro', 'IBM Plex Sans Arabic', sans-serif",
-                   "'IBM Plex Sans Arabic', 'Readex Pro', sans-serif",
-                   ("Readex Pro", "IBM Plex Sans Arabic")),
 }
 FONT_EXTENSIONS = (".otf", ".ttf", ".woff2")
 
@@ -487,7 +522,10 @@ MODES = ("morph-and-zoom", "morph-only", "classic")
 ROLES = ("cover", "section", "concept", "mechanism", "evidence", "comparison", "process", "quote", "summary", "closing")
 VISUAL_TYPES = ("anatomy", "image", "diagram", "chart", "motion", "table", "equation", "none")
 VISUAL_MODES = ("static", "animated")
-PAIRINGS = ("thmanyah", "qahwa", "setabr", "kufi", "sans", "open")
+PAIRINGS = (
+    "open", "plex", "cairo", "alexandria", "almarai", "tajawal", "noto", "rubik",
+    "thmanyah", "sans", "qahwa", "setabr", "kufi",
+)
 IMAGE_SOURCES = ("generate", "web", "none")
 # Types nm-diagram.js renders (LAYOUTS.<name> in nm-diagram.js); the HTML must use these.
 BASE_DIAGRAM_TYPES = (
@@ -508,15 +546,23 @@ RUNTIME_CSS_ORDER = ("nm-deck.css", "nm-focus.css", "nm-diagram.css", "nm-media.
 # scaffold when the plan holds TeX; never loaded from the network.
 MATH_VENDOR_FILES = ("temml.min.js", "temml.LICENSE.txt")
 
+# Original English typeface names everywhere so fonts are unmistakable across screen, PDF and PowerPoint.
 FONT_MODE_LABELS = {
-    "thmanyah": "ثمانية + كومشن",
-    "sans": "ثمانية سانس",
-    "qahwa": "قهوة",
-    "setabr": "ستابر",
-    "kufi": "كوفي",
-    "open": "ريدكس + بلكس",
+    "open": "Readex Pro + IBM Plex",
+    "plex": "IBM Plex Sans Arabic",
+    "cairo": "Cairo",
+    "alexandria": "Alexandria + IBM Plex",
+    "almarai": "Almarai",
+    "tajawal": "Tajawal",
+    "noto": "Noto Sans Arabic",
+    "rubik": "Rubik + IBM Plex",
+    "thmanyah": "Thmanyah + KOMission",
+    "sans": "Thmanyah Sans",
+    "qahwa": "Qahwa Arabic + IBM Plex",
+    "setabr": "Setabr Display + Readex Pro",
+    "kufi": "Alkhalil Kufi + IBM Plex",
 }
-FONT_MODE_LABELS_EN = {"thmanyah": "Thmanyah + KOMission", "sans": "Thmanyah Sans", "qahwa": "Qahwa", "setabr": "Setabr", "kufi": "Kufi", "open": "Readex + Plex"}
+FONT_MODE_LABELS_EN = dict(FONT_MODE_LABELS)
 
 DIGIT_GROUPS = {
     "western": re.compile(r"[0-9]"),

@@ -176,7 +176,12 @@
     [].forEach.call(document.styleSheets, function (sh) {
       var rules; try { rules = sh.cssRules; } catch (e) { return; }
       [].forEach.call(rules || [], function (r) {
-        if (r.type === 5) fn(r.style.getPropertyValue('font-family').replace(/["']/g, '').trim(), num(r.style.getPropertyValue('font-weight')) || 400, r.style.getPropertyValue('src'));
+        if (r.type !== 5) return;
+        var fam = r.style.getPropertyValue('font-family').replace(/["']/g, '').trim();
+        var raw = (r.style.getPropertyValue('font-weight') || '400').trim();
+        var parts = raw.split(/\s+/).map(function (x) { return x === 'bold' ? 700 : x === 'normal' ? 400 : (parseInt(x, 10) || 400); });
+        var lo = parts[0] || 400, hi = parts[1] || lo;
+        fn(fam, lo, hi, r.style.getPropertyValue('src'));
       });
     });
   }
@@ -871,10 +876,25 @@
     return mids.length;
   }
   var faces = {}; // "family|weight" -> how Office lists that font file: its own family name, and bold or not
+  function rawFamily(v) {
+    var f = (v || '').split(',')[0].replace(/["']/g, '').trim();
+    return /^(system-ui|sans-serif|-apple-system|ui-sans-serif|)$/.test(f) ? 'Arial' : /^(serif|math)$/.test(f) ? 'Cambria' : f;
+  }
+  function lookupFace(v, weight) {
+    var f = rawFamily(v), w = Math.max(100, Math.min(900, Math.round((num(weight) || 400) / 100) * 100));
+    if (faces[f + '|' + w]) return faces[f + '|' + w];
+    var best = null, bestD = 9999;
+    Object.keys(faces).forEach(function (k) {
+      var sep = k.lastIndexOf('|');
+      if (k.slice(0, sep) !== f) return;
+      var d = Math.abs(parseInt(k.slice(sep + 1), 10) - w);
+      if (d < bestD) { bestD = d; best = faces[k]; }
+    });
+    return best;
+  }
   function family(v, weight) {
-    var f = v.split(',')[0].replace(/["']/g, '').trim();
-    if (weight && faces[f + '|' + weight]) return faces[f + '|' + weight].name;
-    return /^(system-ui|sans-serif|-apple-system|ui-sans-serif)$/.test(f) ? 'Arial' : /^(serif|math)$/.test(f) ? 'Cambria' : f;
+    var hit = weight ? lookupFace(v, weight) : null;
+    return hit ? hit.name : rawFamily(v);
   }
   /* paragraphs of styled runs; scale is for SVG text, whose size is in drawing units */
   function runs(root, op, scale, zoom) { // scale: an SVG label; zoom: HTML inside a scaled page
@@ -882,7 +902,9 @@
     if (root.localName === 'math') return [[Object.assign(style(getComputedStyle(root), op), { math: root })]];
     function style(cs, o, svg) {
       var px = num(cs.fontSize) * (scale || zoom || 1), deco = cs.textDecorationLine || '', va = cs.verticalAlign;
-      return { font: family(cs.fontFamily, cs.fontWeight), sz: Math.max(100, Math.round(px * pt)), b: faces[family(cs.fontFamily) + '|' + cs.fontWeight] ? faces[family(cs.fontFamily) + '|' + cs.fontWeight].bold : num(cs.fontWeight) >= 600, i: cs.fontStyle === 'italic', u: /underline/.test(deco) ? 'sng' : '', strike: /line-through/.test(deco),
+      var raw = rawFamily(cs.fontFamily), hit = lookupFace(cs.fontFamily, cs.fontWeight);
+      var isBold = hit ? (hit.name === raw ? (hit.bold || num(cs.fontWeight) >= 600) : hit.bold) : num(cs.fontWeight) >= 600;
+      return { font: hit ? hit.name : raw, sz: Math.max(100, Math.round(px * pt)), b: isBold, i: cs.fontStyle === 'italic', u: /underline/.test(deco) ? 'sng' : '', strike: /line-through/.test(deco),
         spc: Math.round(num(cs.letterSpacing) * pt), base: va === 'super' ? 30000 : va === 'sub' ? -25000 : 0, color: color(svg ? cs.fill : cs.color) || { hex: '000000', a: 1 }, op: o };
     }
     (function visit(node, o, href, deco) {
@@ -1035,9 +1057,11 @@
     theme = themeOf();
     api.lost = 0;
     faces = {};
-    fontFaces(function (fam, w, src) {
+    fontFaces(function (fam, lo, hi, src) {
       var m = /url\(["']?(data:[^"')]+)/.exec(src), e = m && eot(bytesOf(m[1]));
-      if (e) faces[fam + '|' + w] = e;
+      if (!e) return;
+      var a = Math.max(100, Math.round(lo / 100) * 100), b = Math.min(900, Math.round(hi / 100) * 100);
+      for (var w = a; w <= b; w += 100) faces[fam + '|' + w] = e;
     });
     var pkg = new Package(), holder = document.createElement('div'), css = document.createElement('style');
     css.textContent = '.nm-pptx-real::before,.nm-pptx-real::after{content:none!important}.nm-pptx-host,.nm-pptx-host *{animation:none!important;transition:none!important}';
@@ -1086,7 +1110,11 @@
 
   function pack(slides, pkg, st, dir, plain) {
     var wide = st.w > st.h, W = st.sheet ? (wide ? 10692000 : 7560000) : 12192000, H = st.sheet ? (wide ? 7560000 : 10692000) : Math.round(st.h * K), files = [], t = theme.colors;
-    var body = Object.keys(pkg.used)[0] || 'Arial', root = document.documentElement.getAttribute('data-pptx-font') || family(getComputedStyle(document.querySelector('#deckStage > .slide')).fontFamily) || body;
+    var body = Object.keys(pkg.used)[0] || 'Arial';
+    var bcs = getComputedStyle(document.body);
+    var minor = document.documentElement.getAttribute('data-pptx-font') || family(bcs.getPropertyValue('--nm-font-body') || getComputedStyle(document.querySelector('#deckStage > .slide')).fontFamily, 400) || body;
+    var major = document.documentElement.getAttribute('data-pptx-font') || family(bcs.getPropertyValue('--nm-font-display') || bcs.fontFamily, 700) || minor;
+    var root = minor;
     var fonts = pageFonts(pkg.used), fontRels = [], fontList = '';
     Object.keys(fonts).forEach(function (f) {
       fontList += '<p:embeddedFont><p:font typeface="' + esc(f) + '"/>' + ['regular', 'bold'].map(function (v) {
@@ -1111,10 +1139,10 @@
     put('ppt/_rels/presentation.xml.rels', rels([['rId1', 'slideMaster', 'slideMasters/slideMaster1.xml'], ['rId2', 'theme', 'theme/theme1.xml'], ['rId3', 'presProps', 'presProps.xml']]
       .concat(slides.map(function (s) { return ['rId' + (s.index + 3), 'slide', 'slides/slide' + s.index + '.xml']; }), fontRels.map(function (f, i) { return ['rIdF' + (i + 1), 'font', 'fonts/font' + (i + 1) + '.fntdata']; }))));
     fontRels.forEach(function (f, i) { put('ppt/fonts/font' + (i + 1) + '.fntdata', f); });
-    var face = function (tag) { return '<a:' + tag + '><a:latin typeface="' + esc(root) + '"/><a:ea typeface=""/><a:cs typeface="' + esc(root) + '"/></a:' + tag + '>'; };
+    var face = function (tag, f) { return '<a:' + tag + '><a:latin typeface="' + esc(f) + '"/><a:ea typeface=""/><a:cs typeface="' + esc(f) + '"/></a:' + tag + '>'; };
     var ph = '<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>', rep = function (s) { return s + s + s; };
     put('ppt/theme/theme1.xml', HEAD + '<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="' + esc(title) + '"><a:themeElements><a:clrScheme name="' + esc(title) + '">' + ['dk1', 'lt1', 'dk2', 'lt2', 'accent1', 'accent2', 'accent3', 'accent4', 'accent5', 'accent6', 'hlink', 'folHlink'].map(function (k) { return '<a:' + k + '><a:srgbClr val="' + t[k] + '"/></a:' + k + '>'; }).join('') +
-      '</a:clrScheme><a:fontScheme name="' + esc(root) + '">' + face('majorFont') + face('minorFont') + '</a:fontScheme><a:fmtScheme name="Office"><a:fillStyleLst>' + rep(ph) + '</a:fillStyleLst><a:lnStyleLst>' + rep('<a:ln w="9525">' + ph + '</a:ln>') + '</a:lnStyleLst><a:effectStyleLst>' + rep('<a:effectStyle><a:effectLst/></a:effectStyle>') + '</a:effectStyleLst><a:bgFillStyleLst>' + rep(ph) + '</a:bgFillStyleLst></a:fmtScheme></a:themeElements></a:theme>');
+      '</a:clrScheme><a:fontScheme name="' + esc(root) + '">' + face('majorFont', major) + face('minorFont', minor) + '</a:fontScheme><a:fmtScheme name="Office"><a:fillStyleLst>' + rep(ph) + '</a:fillStyleLst><a:lnStyleLst>' + rep('<a:ln w="9525">' + ph + '</a:ln>') + '</a:lnStyleLst><a:effectStyleLst>' + rep('<a:effectStyle><a:effectLst/></a:effectStyle>') + '</a:effectStyleLst><a:bgFillStyleLst>' + rep(ph) + '</a:bgFillStyleLst></a:fmtScheme></a:themeElements></a:theme>');
     var titleSp = '<p:sp><p:nvSpPr><p:cNvPr id="2" name="Title 1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr><a:xfrm><a:off x="' + Math.round(W * 0.06) + '" y="' + Math.round(H * 0.06) + '"/><a:ext cx="' + Math.round(W * 0.88) + '" cy="' + Math.round(H * 0.12) + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr><p:txBody><a:bodyPr anchor="ctr"/><a:lstStyle/><a:p><a:r><a:rPr lang="ar-SA"/><a:t>' + (dir === 'rtl' ? 'العنوان' : 'Title') + '</a:t></a:r></a:p></p:txBody></p:sp>';
     var lvl = function (n, sz, b) { return '<a:lvl' + n + 'pPr algn="' + (dir === 'rtl' ? 'r' : 'l') + '" rtl="' + (dir === 'rtl' ? 1 : 0) + '"><a:buNone/><a:defRPr sz="' + sz + '"' + (b ? ' b="1"' : '') + '><a:solidFill><a:schemeClr val="tx1"/></a:solidFill><a:latin typeface="+m' + (b ? 'j' : 'n') + '-lt"/><a:cs typeface="+m' + (b ? 'j' : 'n') + '-cs"/></a:defRPr></a:lvl' + n + 'pPr>'; };
     var map = '<p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>';

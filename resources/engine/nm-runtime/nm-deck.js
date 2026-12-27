@@ -2024,7 +2024,7 @@
       else { nav.appendChild(el('span', 'nm-sep')); nav.appendChild(cam); nav.appendChild(mode); }
       if (fontModes().length) {
         var fb = btn('fontToggleBtn', '', ICON.font, null, T.font);
-        fb.insertAdjacentHTML('beforeend', '<span id="fontModeLabel"></span>');
+        fb.insertAdjacentHTML('beforeend', '<span id="fontModeLabel" dir="ltr"></span>');
         nav.appendChild(el('span', 'nm-sep')); nav.appendChild(fb);
       }
       nav.appendChild(el('span', 'nm-sep'));
@@ -2110,12 +2110,43 @@
     hot.addEventListener('mouseleave', hide);
     nav.addEventListener('mouseenter', show);
     nav.addEventListener('mouseleave', hide);
-    if (hud.font) hud.font.textContent = (fontModes()[0] || {}).label || '';
+    syncFontIndex();
+    if (hud.font) hud.font.textContent = (fontModes()[fontIndex] || fontModes()[0] || {}).label || '';
   }
   function fontModes() { var f = (window.NM_CONFIG || CONFIG).fontModes; return Array.isArray(f) ? f : []; }
+  function activeFontClass() {
+    var b = body || document.body;
+    if (!b) return '';
+    var modes = fontModes();
+    for (var i = 0; i < modes.length; i++) {
+      if (modes[i].className && b.classList.contains(modes[i].className)) return modes[i].className;
+    }
+    var m = /(?:^|\s)(font-mode-[\w-]+)/.exec(b.className || '');
+    return m ? m[1] : '';
+  }
+  var initialFontClass = '';
+  function syncFontIndex() {
+    var modes = fontModes(), cur = activeFontClass();
+    var idx = cur ? modes.findIndex(function (m) { return m.className === cur; }) : -1;
+    fontIndex = idx >= 0 ? idx : 0;
+    return fontIndex;
+  }
+  function applyFontMode(cls) {
+    var b = body || document.body;
+    var modes = fontModes();
+    if (!b || !modes.length || !cls) return false;
+    var idx = modes.findIndex(function (m) { return m.className === cls; });
+    if (idx < 0) return false;
+    modes.forEach(function (m) { if (m.className) b.classList.remove(m.className); });
+    b.classList.add(cls);
+    fontIndex = idx;
+    if (hud.font) hud.font.textContent = modes[fontIndex].label || '';
+    return true;
+  }
   function cycleFontMode() {
     var modes = fontModes();
     if (!modes.length) return;
+    syncFontIndex();
     modes.forEach(function (m) { if (m.className) body.classList.remove(m.className); });
     fontIndex = (fontIndex + 1) % modes.length;
     if (modes[fontIndex].className) body.classList.add(modes[fontIndex].className);
@@ -2181,7 +2212,9 @@
   function hashOf(t, h) { for (var i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h; }
   var written = SHEET ? '' : hashOf([].map.call(document.querySelectorAll('.deck-stage > .slide'), function (s) { return s.innerHTML; }).join('').replace(/\s+/g, ' '), 5381).toString(36), reworded = false;
   NM.stageHash = function () {
-    if (!SHEET) return written + (reworded ? '-edited' : '');
+    var curFont = activeFontClass();
+    var fontTag = curFont && curFont !== initialFontClass ? '-font:' + curFont : '';
+    if (!SHEET) return written + (reworded ? '-edited' : '') + fontTag;
     var h = 5381;
     slides.forEach(function (s) {
       var c = rigOf(s).cloneNode(true);
@@ -2189,7 +2222,7 @@
       var t = c.innerHTML.replace(/ data-nid="[^"]*"/g, '').replace(/\s+/g, ' ');
       h = hashOf(t, h);
     });
-    return h.toString(36);
+    return h.toString(36) + fontTag;
   };
   function toggleHelp(force) { body.classList.toggle('nm-help-open', force); }
   function toggleBlack(force) { body.classList.toggle('nm-black', force); }
@@ -2216,6 +2249,8 @@
     var u = new URL(location.href);
     u.searchParams.set('nm-print', '');
     u.searchParams.set('nm-pdf', '1');
+    var curFont = activeFontClass();
+    if (curFont) u.searchParams.set('nm-font', curFont);
     u.hash = '';
     location.href = u.toString();
   }
@@ -2676,6 +2711,9 @@
   function init() {
     if (ready) return;
     setupDom();
+    initialFontClass = activeFontClass();
+    if (params.get('nm-font')) applyFontMode(params.get('nm-font'));
+    syncFontIndex();
     registerCoreActs();
     buildController();
     body.setAttribute('data-nm-mode', deck.mode);

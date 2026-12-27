@@ -6,6 +6,7 @@ All notable changes to Kickoff Slides, newest first. Every set of changes raises
 
 | Version | Date | Highlights |
 | :--- | :--- | :--- |
+| [0.0.10](#0010) | 2026-12-27 | OCR-clear Arabic fonts with original English names, and font persistence across PDF and PowerPoint exports. |
 | [0.0.9](#009) | 2026-12-20 | The language button is an icon only. |
 | [0.0.8](#008) | 2026-12-20 | Language button in the control bar for decks in two languages. |
 | [0.0.7](#007) | 2026-12-13 | Brand guidelines: 50 slide types, HTML, PDF and PowerPoint. |
@@ -15,6 +16,12 @@ All notable changes to Kickoff Slides, newest first. Every set of changes raises
 | [0.0.3](#003) | 2026-12-09 | English documentation, cleaned notices. |
 | [0.0.2](#002) | 2026-12-09 | Save PDF button and P key in every deck. |
 | [0.0.1](#001) | 2026-12-06 | First release. |
+
+## 0.0.10
+
+- Bundled seven classic, executive, OCR-clear SIL OFL Arabic TrueType families (`IBM Plex Sans Arabic Bold`, `Readex Pro Bold`, `Cairo`, `Alexandria`, `Almarai`, `Tajawal`, `Noto Sans Arabic`, `Rubik`) with dedicated Regular and Bold static TTF weights so PDFs, PowerPoint slides and AI screening pipelines read every heading cleanly.
+- The font switcher in the control bar always displays each typeface's original English name (`Readex Pro + IBM Plex`, `IBM Plex Sans Arabic`, `Cairo`, `Alexandria + IBM Plex`, `Almarai`, `Tajawal`, `Noto Sans Arabic`, `Rubik + IBM Plex`, etc.) so fonts are easy to tell apart.
+- Switching fonts in the browser now invalidates the cached PDF snapshot, forwards `?nm-font=<class>` into `?nm-print` so Save PDF prints the chosen font, initializes the switcher label from the active `font-mode-*` class, and fixes `nm-pptx.js` weight-range matching (`100 600`, `600 900`, `700 900`) and theme `majorFont`/`minorFont` so PowerPoint downloads embed and use the switched font.
 
 ## 0.0.9
 

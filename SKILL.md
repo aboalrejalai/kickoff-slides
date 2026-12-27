@@ -4,12 +4,12 @@ description: "Builds cinematic HTML presentations, brand guidelines and print-re
 user-invocable: true
 compatibility: codex, claude-code, opencode, antigravity
 metadata:
-  version: "0.0.9"
+  version: "0.0.10"
   author: "Mohammed Abo Alrejal"
   opencode/slash: "true"
 ---
 
-# Kickoff Slides (`kickoff-slides`) v0.0.9
+# Kickoff Slides (`kickoff-slides`) v0.0.10
 
 `<SKILL_DIR>` is the folder containing this file. Everything is bundled inside it: fonts with a redistributable license (`resources/fonts/`; Thmanyah and ZIAN are not bundled, see below), the motion runtime (`resources/engine/nm-runtime/`), the `anatomy` isometric engine (`resources/engine/anatomy/`), the layout presets the editor offers (`resources/layout-presets/`), templates (`resources/templates/`) and the Kickoff Slides Studio editor (`resources/nm-studio/nm-studio.mjs`).
 
@@ -181,7 +181,9 @@ python3 "<SKILL_DIR>/scripts/deck_helper.py" theme-derive --plan "<project_dir>/
 2. **الطول:** قصير 5-7 / متوسط 8-12 (موصى به) / طويل 12-18
 3. **الكثافة:** متوازن (موصى به) / بصري أولاً / بطاقات مرجعية مفصّلة
 4. **مجسمات anatomy:** اعتماد المقترح (موصى به) / متحركة في كل الشروحات / ثابتة فقط / بدون anatomy
-5. **الخطوط:** ريدكس + IBM Plex (مفتوحة، موصى به) / ثمانية Display + KOMission (إن كانت مثبّتة لدى المستخدم) / قهوة + IBM Plex / سطبر + Readex Pro / الخليل الكوفي + IBM Plex
+5. **الخطوط (بالأسماء الأصلية، كلها واضحة وقابلة لقراءة الذكاء الاصطناعي والـOCR):**
+   - **واضحة وكلاسيكية (موصى به للعروض والتحكيم):** `Readex Pro + IBM Plex` (`open`) / `IBM Plex Sans Arabic` (`plex`) / `Cairo` (`cairo`) / `Alexandria + IBM Plex` (`alexandria`) / `Almarai` (`almarai`) / `Tajawal` (`tajawal`) / `Noto Sans Arabic` (`noto`) / `Rubik + IBM Plex` (`rubik`)
+   - **خطوط عرض فنية (اختيارية):** `Qahwa Arabic + IBM Plex` (`qahwa`) / `Setabr Display + Readex Pro` (`setabr`) / `Alkhalil Kufi + IBM Plex` (`kufi`) / `Thmanyah + KOMission` (`thmanyah`، إن كانت مثبّتة لدى المستخدم)
 6. **الحركة:** Morph + تقريب الكاميرا بالأسهم (موصى به، `morph-and-zoom`) / Morph فقط (`morph-only`) / انتقال هادئ (`classic`)
 7. **النمط:** A / B / C من المعاينات المفتوحة
 

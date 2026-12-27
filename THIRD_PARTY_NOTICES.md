@@ -47,8 +47,14 @@ License text as stated in each font file's OpenType `name` table.
 
 | Family | Files | License stated in the font |
 |---|---|---|
-| IBM Plex Sans Arabic | `IBMPlexSansArabic-{Regular,Medium,SemiBold}.ttf` | SIL Open Font License 1.1, © 2019 IBM Corp. |
-| Readex Pro | `ReadexPro-VF.ttf` | SIL Open Font License 1.1, © 2019 The Readex Pro Project Authors |
+| IBM Plex Sans Arabic | `IBMPlexSansArabic-{Regular,Medium,SemiBold,Bold}.ttf` | SIL Open Font License 1.1, © 2019 IBM Corp. |
+| Readex Pro | `ReadexPro-VF.ttf`, `ReadexPro-Bold.ttf` | SIL Open Font License 1.1, © 2019 The Readex Pro Project Authors |
+| Cairo | `Cairo-{Regular,Bold}.ttf` | SIL Open Font License 1.1, © Mohamed Gaber / The Cairo Project Authors |
+| Alexandria | `Alexandria-{Regular,Bold}.ttf` | SIL Open Font License 1.1, © The Alexandria Project Authors |
+| Almarai | `Almarai-{Regular,Bold}.ttf` | SIL Open Font License 1.1, © The Almarai Project Authors |
+| Tajawal | `Tajawal-{Regular,Bold}.ttf` | SIL Open Font License 1.1, © Boutros International / The Tajawal Project Authors |
+| Noto Sans Arabic | `NotoSansArabic-{Regular,Bold}.ttf` | SIL Open Font License 1.1, © Google LLC / The Noto Project Authors |
+| Rubik | `Rubik-{Regular,Bold}.ttf` | SIL Open Font License 1.1, © Philipp Hubert & Sebastian Fischer / The Rubik Project Authors |
 | MT Alkhalil (Kufi) | `Alkhalil-Kufi.otf` | "OFL free open source", © Mahbara / MT Type Foundry |
 | Setabr Display | `SetabrDisplay-Regular.otf` | Sakk Type Free Font License 1.0 (redistribution of the unmodified files with the license) |
 | Qahwa Arabic | `Qahwa-Arabic-Black.otf` | "Completely free, for both personal and commercial use" |
